@@ -1,0 +1,154 @@
+{
+  "experiments": {
+    "longbench_accuracy": {
+      "description": "LongBench accuracy preservation for long-context serving, reported in Table 2.",
+      "weight": 0.35,
+      "primary_metric": "average_score",
+      "metrics": {
+        "average_score": {
+          "higher_is_better": true,
+          "coefficient": 1.0
+        },
+        "attention_head_sparsity_percent": {
+          "higher_is_better": true,
+          "coefficient": 0.2
+        },
+        "dynamic_kv_token_budget": {
+          "higher_is_better": false,
+          "coefficient": -0.2
+        }
+      },
+      "results": {
+        "llama3_8b_dense": {
+          "type": "baseline",
+          "average_score": 38.9,
+          "attention_head_sparsity_percent": 0.0,
+          "dynamic_kv_token_budget": 0
+        },
+        "llama3_8b_lserve": {
+          "type": "proposed",
+          "average_score": 38.6,
+          "attention_head_sparsity_percent": 50.0,
+          "dynamic_kv_token_budget": 4096
+        },
+        "llama2_7b_dense": {
+          "type": "baseline",
+          "average_score": 39.5,
+          "attention_head_sparsity_percent": 0.0,
+          "dynamic_kv_token_budget": 0
+        },
+        "llama2_7b_lserve": {
+          "type": "proposed",
+          "average_score": 39.4,
+          "attention_head_sparsity_percent": 50.0,
+          "dynamic_kv_token_budget": 4096
+        }
+      }
+    },
+    "ruler_accuracy": {
+      "description": "RULER long-context accuracy across 32K-256K context lengths, reported in Table 3.",
+      "weight": 0.25,
+      "primary_metric": "average_score",
+      "metrics": {
+        "average_score": {
+          "higher_is_better": true,
+          "coefficient": 1.0
+        },
+        "attention_head_sparsity_percent": {
+          "higher_is_better": true,
+          "coefficient": 0.2
+        },
+        "dynamic_kv_token_budget": {
+          "higher_is_better": false,
+          "coefficient": -0.2
+        }
+      },
+      "results": {
+        "llama3_8b_dense": {
+          "type": "baseline",
+          "average_score": 83.3,
+          "attention_head_sparsity_percent": 0.0,
+          "dynamic_kv_token_budget": 0
+        },
+        "llama3_8b_lserve_4096": {
+          "type": "proposed",
+          "average_score": 81.2,
+          "attention_head_sparsity_percent": 50.0,
+          "dynamic_kv_token_budget": 4096
+        },
+        "llama3_8b_lserve_8192": {
+          "type": "proposed",
+          "average_score": 83.3,
+          "attention_head_sparsity_percent": 50.0,
+          "dynamic_kv_token_budget": 8192
+        }
+      }
+    },
+    "reasoning_accuracy": {
+      "description": "Complex reasoning accuracy on AIME 2024 and MATH500, reported in Table 4.",
+      "weight": 0.15,
+      "primary_metric": "average_score",
+      "metrics": {
+        "average_score": {
+          "higher_is_better": true,
+          "coefficient": 1.0
+        },
+        "attention_head_sparsity_percent": {
+          "higher_is_better": true,
+          "coefficient": 0.2
+        },
+        "dynamic_kv_token_budget": {
+          "higher_is_better": false,
+          "coefficient": -0.2
+        }
+      },
+      "results": {
+        "ds_r1_llama8b_dense": {
+          "type": "baseline",
+          "average_score": 63.8,
+          "attention_head_sparsity_percent": 0.0,
+          "dynamic_kv_token_budget": 0
+        },
+        "ds_r1_llama8b_lserve": {
+          "type": "proposed",
+          "average_score": 64.4,
+          "attention_head_sparsity_percent": 50.0,
+          "dynamic_kv_token_budget": 4096
+        }
+      }
+    },
+    "quest_latency": {
+      "description": "Llama-2-7B latency comparison against Quest at 4K-32K sequence lengths, reported in Table 5.",
+      "weight": 0.25,
+      "primary_metric": "prefilling_latency_s_avg",
+      "metrics": {
+        "prefilling_latency_s_avg": {
+          "higher_is_better": false,
+          "coefficient": -1.0
+        },
+        "decoding_latency_ms_avg": {
+          "higher_is_better": false,
+          "coefficient": -1.0
+        },
+        "max_supported_sequence_k": {
+          "higher_is_better": true,
+          "coefficient": 0.2
+        }
+      },
+      "results": {
+        "quest": {
+          "type": "baseline",
+          "prefilling_latency_s_avg": 1.76,
+          "decoding_latency_ms_avg": 13.92,
+          "max_supported_sequence_k": 32
+        },
+        "lserve": {
+          "type": "proposed",
+          "prefilling_latency_s_avg": 1.29,
+          "decoding_latency_ms_avg": 10.19,
+          "max_supported_sequence_k": 64
+        }
+      }
+    }
+  }
+}
