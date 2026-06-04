@@ -9,6 +9,14 @@
           "sparse_attention_tokens": 1048576.0,
           "dense_attention_tokens": 1048576.0,
           "selector_calls": 0.0
+        },
+        "lserve": {
+          "output_cosine": 0.452994167804718,
+          "relative_mse": 4.447688914018423,
+          "attention_token_reduction": 0.8984375,
+          "sparse_attention_tokens": 106496.0,
+          "dense_attention_tokens": 1048576.0,
+          "selector_calls": 32.0
         }
       }
     }
