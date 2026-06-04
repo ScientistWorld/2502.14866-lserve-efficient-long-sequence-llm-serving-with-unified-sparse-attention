@@ -1,17 +1,33 @@
 # Problem Definition
 
-What problem does this paper address? Write this so that someone with no knowledge of the paper can understand what needs to be solved and how success is measured.
-
-Do NOT describe the paper's method or solution here — only the problem itself. Think about if a future scientist agent try to solve this problem from scratch without knowing what approach the paper took. If you leak the solution, you compromise the benchmark.
-
 ## Research Question
 
-<!-- What problem or challenge does this paper tackle? What gap in existing work does it address? -->
+Long-context language models are useful only if they can serve long prompts and
+long generations without making inference prohibitively slow or memory hungry.
+The research question for this gym is: can a serving system reduce the amount of
+attention-related work needed during inference while preserving the model's
+answers on long-context understanding, synthetic long-context stress tests, and
+reasoning tasks?
+
+The benchmark is intentionally scaled for repeatable experimentation. It should
+still expose the same tradeoff as full-scale long-context serving: a scientist
+must improve efficiency without degrading output fidelity.
 
 ## Why It Matters
 
-<!-- Why is this problem important? What would a good solution enable? Make it short -->
+Long-context workloads stress GPU memory, prefill latency, and decode latency.
+If serving systems can remove unnecessary attention work while keeping answers
+stable, they can support longer documents, larger batches, and cheaper
+interactive deployments without changing the user-visible model behavior.
 
 ## Success Criteria
 
-<!-- What would a successful solution look like? What properties should it have? This is about the goal, not the paper's specific approach. Make it short -->
+A successful system should:
+
+- Preserve task accuracy and output fidelity relative to a dense reference run.
+- Reduce attention-work proxies such as active attention coverage, retained
+  context budget, or per-token attention cost.
+- Improve practical serving metrics such as prefill latency, decode latency, or
+  maximum supported context length under the same model and prompt conditions.
+- Remain robust across natural long-context benchmarks, synthetic context-length
+  stress tests, and reasoning workloads.

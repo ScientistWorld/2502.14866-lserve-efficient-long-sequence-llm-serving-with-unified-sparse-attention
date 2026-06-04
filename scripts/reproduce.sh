@@ -18,7 +18,10 @@ set -e
 
 cd /home/user
 
-# TODO: implement full reproduction pipeline
+bash scripts/download.sh
+python data/synthetic_attention.py --output data/fixtures/synthetic_attention.pt
+bash scripts/baseline.sh
+bash scripts/method.sh
 # e.g.:
 #   bash scripts/baseline.sh
 #   bash scripts/method.sh

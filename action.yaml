@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: done
+action: submit
 gpus: 0
-test: false
+test: true
 milestone: none
-notes: "Fixed validation failure by adding scoring/reference.json from paper-reported results and removing a forbidden shared/ reference from scripts/download.sh. python validate.py now passes."
+notes: "CPU test-node job to install PyTorch via setup.sh and run the scaled LServe attention reproduction end-to-end, producing scoring/scores.json."

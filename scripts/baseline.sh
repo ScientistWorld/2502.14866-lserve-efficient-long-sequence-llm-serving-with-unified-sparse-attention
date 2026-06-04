@@ -17,4 +17,8 @@ set -e
 
 cd /home/user
 
-# TODO: run baseline
+python baseline/run_dense.py \
+  --fixture data/fixtures/synthetic_attention.pt \
+  --output checkpoints/dense_outputs.pt
+
+bash scripts/evaluate.sh

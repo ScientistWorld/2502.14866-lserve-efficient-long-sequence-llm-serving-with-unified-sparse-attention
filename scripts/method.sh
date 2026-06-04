@@ -10,5 +10,10 @@ set -e
 
 cd /home/user
 
-# TODO: run the paper's method
-# TODO: call scripts/evaluate.sh to score
+python method/run_lserve.py \
+  --fixture data/fixtures/synthetic_attention.pt \
+  --output checkpoints/lserve_outputs.pt \
+  --token-budget 512 \
+  --reuse-interval 4
+
+bash scripts/evaluate.sh

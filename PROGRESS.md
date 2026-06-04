@@ -2,19 +2,32 @@
 
 ## What Works
 
-<!-- What has been successfully reproduced so far. -->
+- Paper analysis completed for LServe.
+- Added a scaled PyTorch implementation of the paper's attention-level method:
+  static streaming heads, hierarchical logical/physical page scoring, top-K
+  physical page pruning, and reusable page selection.
+- Added a dense attention baseline, method artifacts, and method-agnostic
+  evaluation code that reads artifacts from `checkpoints/`.
+- `python validate.py` passes before job submission.
 
 ## Results
 
-<!-- Reproduced numbers compared to the paper's reported numbers. -->
+- No reproduced scores yet. The first compute job will run
+  `bash scripts/reproduce.sh` and write `scoring/scores.json`.
 
 ## Remaining
 
-<!-- What still needs to be done to reach higher milestones. -->
+- Run the reproduction inside the container so PyTorch dependencies are
+  installed through `environment/setup.sh`.
+- Inspect `scoring/scores.json`; if sparse output fidelity is too low, adjust
+  the scaled fixture or token budget while preserving the algorithm.
+- After a successful run, update milestones and compare scores with
+  `python validate.py --compare`.
 
 ## Issues
 
-<!-- Blockers, bugs, or difficulties encountered. -->
+- Local login-node Python does not have PyTorch, so the full script was not run
+  locally. This should be resolved by the container setup step.
 
 ## Deviations from Paper
 
@@ -35,3 +48,11 @@
      The test: could someone reading your code identify which algorithm from
      the paper you implemented? If not, you replaced the method. -->
 
+- The paper implements fused CUDA/PTX kernels inside a production serving stack
+  and evaluates full LLM benchmarks. This workspace implements the same
+  attention-level sparse computation in PyTorch on a deterministic scaled
+  fixture because reproducing the full CUDA serving system and 7B/8B model
+  benchmarks is outside the initial test-node scope.
+- The current scored metric is output fidelity against dense attention plus
+  attention-token work reduction, rather than wall-clock speed. This follows the
+  gym instruction to avoid hardware-dependent speed scoring.
