@@ -1,0 +1,16 @@
+{
+  "experiments": {
+    "attention_fidelity_efficiency": {
+      "results": {
+        "dense": {
+          "output_cosine": 1.0,
+          "relative_mse": 0.0,
+          "attention_token_reduction": 0.0,
+          "sparse_attention_tokens": 1048576.0,
+          "dense_attention_tokens": 1048576.0,
+          "selector_calls": 0.0
+        }
+      }
+    }
+  }
+}
