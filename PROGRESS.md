@@ -9,6 +9,10 @@
 - Added a dense attention baseline, method artifacts, and method-agnostic
   evaluation code that reads artifacts from `checkpoints/`.
 - `python validate.py` passes before job submission.
+- Continuation audit on 2026-06-04 confirmed that `eval/` and `data/` do not
+  import from `method/`, the method code contains the paper-specific sparse
+  attention computation rather than a learned surrogate, and no score artifacts
+  have been produced yet.
 
 ## Results
 

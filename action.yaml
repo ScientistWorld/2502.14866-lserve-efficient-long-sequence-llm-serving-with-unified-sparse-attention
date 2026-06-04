@@ -5,4 +5,4 @@ action: submit
 gpus: 0
 test: true
 milestone: none
-notes: "CPU test-node job to install PyTorch via setup.sh and run the scaled LServe attention reproduction end-to-end, producing scoring/scores.json."
+notes: "Continuation audit found no score artifacts yet. CPU test-node job will install PyTorch via setup.sh and run scripts/reproduce.sh end-to-end to produce scoring/scores.json."
