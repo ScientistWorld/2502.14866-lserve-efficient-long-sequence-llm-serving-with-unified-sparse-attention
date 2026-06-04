@@ -18,6 +18,8 @@ def make_fixture(
     head_dim: int = 32,
     physical_page_size: int = 64,
     seed: int = 13,
+    streaming_head_fraction: float = 0.5,
+    reuse_interval: int = 4,
 ) -> None:
     generator = torch.Generator().manual_seed(seed)
     key = torch.randn(batch_size, num_heads, seq_len, head_dim, generator=generator) * 0.25
@@ -27,12 +29,23 @@ def make_fixture(
     num_pages = seq_len // physical_page_size
     retrieval_pages = torch.zeros(batch_size, num_heads, query_len, dtype=torch.long)
     retrieval_positions = torch.zeros(batch_size, num_heads, query_len, dtype=torch.long)
+    streaming_heads = int(round(num_heads * streaming_head_fraction))
 
     for b in range(batch_size):
         for h in range(num_heads):
             for t in range(query_len):
-                page = (7 * t + 5 * h + 3 * b) % max(1, num_pages - 3)
-                pos = page * physical_page_size + (11 * t + 3 * h) % physical_page_size
+                if h < streaming_heads:
+                    if t % 2 == 0:
+                        page = 0
+                        offset = (11 * t + 3 * h) % physical_page_size
+                    else:
+                        page = num_pages - 1
+                        offset = (7 * t + 5 * h) % physical_page_size
+                else:
+                    group = t // reuse_interval
+                    page = (9 * group + 5 * h + 3 * b) % max(1, num_pages - 3)
+                    offset = (11 * t + 3 * h) % physical_page_size
+                pos = page * physical_page_size + offset
                 anchor = torch.randn(head_dim, generator=generator)
                 anchor = anchor / anchor.norm().clamp_min(1e-6) * 6.0
                 key[b, h, pos] = anchor
@@ -57,6 +70,8 @@ def make_fixture(
                 "head_dim": head_dim,
                 "physical_page_size": physical_page_size,
                 "seed": seed,
+                "streaming_head_fraction": streaming_head_fraction,
+                "reuse_interval": reuse_interval,
             },
         },
         path,
@@ -72,6 +87,8 @@ def main() -> None:
     parser.add_argument("--head-dim", type=int, default=32)
     parser.add_argument("--page-size", type=int, default=64)
     parser.add_argument("--seed", type=int, default=13)
+    parser.add_argument("--streaming-head-fraction", type=float, default=0.5)
+    parser.add_argument("--reuse-interval", type=int, default=4)
     args = parser.parse_args()
     make_fixture(
         args.output,
@@ -81,6 +98,8 @@ def main() -> None:
         head_dim=args.head_dim,
         physical_page_size=args.page_size,
         seed=args.seed,
+        streaming_head_fraction=args.streaming_head_fraction,
+        reuse_interval=args.reuse_interval,
     )
 
 

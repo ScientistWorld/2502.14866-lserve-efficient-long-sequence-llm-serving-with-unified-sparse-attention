@@ -19,7 +19,10 @@ set -e
 cd /home/user
 
 bash scripts/download.sh
-python data/synthetic_attention.py --output data/fixtures/synthetic_attention.pt
+python data/synthetic_attention.py \
+  --output data/fixtures/synthetic_attention.pt \
+  --streaming-head-fraction 0.5 \
+  --reuse-interval 4
 bash scripts/baseline.sh
 bash scripts/method.sh
 # e.g.:

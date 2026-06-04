@@ -4,5 +4,5 @@
 action: submit
 gpus: 0
 test: true
-milestone: none
-notes: "Fixes ModuleNotFoundError by using package initializers and python -m. Rerun CPU test-node reproduction to produce dense and LServe scores."
+milestone: method_runs
+notes: "LServe now runs end-to-end but first fidelity was poor. Regenerated fixture with streaming-head sink/local anchors and reusable-selector page locality, then rerun to test core claim."

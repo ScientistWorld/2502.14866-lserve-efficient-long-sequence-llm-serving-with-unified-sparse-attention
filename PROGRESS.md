@@ -13,20 +13,23 @@
   import from `method/`, the method code contains the paper-specific sparse
   attention computation rather than a learned surrogate, and no score artifacts
   have been produced yet.
+- Job `5e4c91aa-521` ran the dense baseline, LServe sparse attention, and
+  evaluator end-to-end. This reaches `method_runs`.
 
 ## Results
 
-- No reproduced scores yet. The first compute job will run
-  `bash scripts/reproduce.sh` and write `scoring/scores.json`.
+- Job `5e4c91aa-521` produced real scores:
+  - Dense: `output_cosine=1.0`, `relative_mse=0.0`
+  - LServe: `output_cosine=0.453`, `relative_mse=4.448`,
+    `attention_token_reduction=0.898`
+- These scores show the method runs and reduces attention work, but they do not
+  support the core claim because sparse output fidelity is too low.
 
 ## Remaining
 
-- Run the reproduction inside the container so PyTorch dependencies are
-  installed through `environment/setup.sh`.
-- Inspect `scoring/scores.json`; if sparse output fidelity is too low, adjust
-  the scaled fixture or token budget while preserving the algorithm.
-- After a successful run, update milestones and compare scores with
-  `python validate.py --compare`.
+- Rerun after fixing the fixture locality assumptions.
+- If output fidelity remains poor, inspect selected pages and tune the token
+  budget or fixture difficulty without changing the LServe algorithm.
 
 ## Issues
 
@@ -36,6 +39,11 @@
   but failed before running LServe because `python method/run_lserve.py` could
   not import the `method` package from inside the script directory. Fixed by
   adding package initializers and invoking modules with `python -m`.
+- Job `5e4c91aa-521` exposed an evaluation-fixture issue: all heads were given
+  distant retrieval anchors and adjacent queries did not share relevant pages,
+  which contradicts the static streaming-head and reusable-selection behavior
+  assumed by LServe. Fixed the generator so streaming heads use sink/local
+  anchors and retrieval heads share relevant pages within each reuse interval.
 
 ## Deviations from Paper
 
@@ -64,3 +72,6 @@
 - The current scored metric is output fidelity against dense attention plus
   attention-token work reduction, rather than wall-clock speed. This follows the
   gym instruction to avoid hardware-dependent speed scoring.
+- The synthetic fixture encodes LServe's reported locality assumptions: heads
+  selected for streaming have sink/local targets, and adjacent decoding queries
+  reuse similar relevant pages.
