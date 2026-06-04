@@ -17,9 +17,9 @@
     ]
   },
   "reproduction": {
-    "milestone": "none",
+    "milestone": "method_runs",
     "status": "error",
-    "error": "rc=-1: {\n  \"type\": \"error\",\n  \"error\": {\n    \"type\": \"image_generation_user_error\",\n    \"code\": \"invalid_value\",\n    \"message\": \"The model 'gpt-image-2' does not exist.\",\n    \"param\": \"tools\"\n  },\n  \"status\": 400\n}",
+    "error": "rc=-1: You've hit your usage limit. Visit https://chatgpt.com/codex/settings/usage to purchase more credits or try again at 9:53 PM.",
     "scaffold": "codex",
     "model": "gpt-5.5",
     "profile": "gpt-5.5-medium",
@@ -28,26 +28,29 @@
     "current_iteration_gpu_budget": 30,
     "current_iteration_gpu_hours_used": 0.0,
     "total_gpu_hours_used": 0.0,
-    "current_iteration_cpu_hours_used": 0.0,
-    "total_cpu_hours_used": 0,
+    "current_iteration_cpu_hours_used": 0.05,
+    "total_cpu_hours_used": 0.05,
     "gpu_budget": 30,
-    "duration_sec": 55.7,
+    "duration_sec": 2167.2,
     "cost_usd": null,
-    "input_tokens": 0,
-    "output_tokens": 0,
-    "cached_input_tokens": 0,
+    "input_tokens": 4082067,
+    "output_tokens": 29007,
+    "cached_input_tokens": 3914880,
     "cache_creation_tokens": null,
     "reasoning_tokens": 0,
-    "total_input_tokens": 0,
-    "num_turns": 0,
+    "total_input_tokens": 4082067,
+    "num_turns": 67,
     "duration_api_ms": null,
-    "num_runs": 2,
-    "iteration_count": 1,
+    "num_runs": 3,
+    "iteration_count": 2,
     "workflow": "standard",
     "workflow_step": 0,
-    "total_gpu_jobs": 0,
+    "total_gpu_jobs": 3,
     "time_breakdown": {
-      "working": 36.48888182640076
+      "working": 953.106861114502,
+      "building": 0.07882952690124512,
+      "installing": 2.2918875217437744,
+      "waiting": 249.99156856536865
     }
   },
   "agents": [
@@ -124,6 +127,92 @@
       "tool_uses": {},
       "gpu_jobs": [],
       "progress_log": ""
+    },
+    {
+      "scaffold": "codex",
+      "model": "gpt-5.5",
+      "profile": "gpt-5.5-medium",
+      "effort": "medium",
+      "role": "reproducer",
+      "is_iteration": true,
+      "iteration": 1,
+      "workflow": "standard",
+      "workflow_step": 0,
+      "started_at": 1780607250.5876544,
+      "finished_at": 1780609362.1180449,
+      "duration_sec": 2111.5,
+      "blocked_sec": 0.0,
+      "status": "error",
+      "error": "rc=-1: You've hit your usage limit. Visit https://chatgpt.com/codex/settings/usage to purchase more credits or try again at 9:53 PM.",
+      "milestone": "method_runs",
+      "gpu_budget": 30,
+      "gpu_hours_used": 0.0,
+      "total_gpu_hours_used": 0.0,
+      "cpu_hours_used": 0.05,
+      "time_breakdown": {
+        "working": 953.106861114502,
+        "building": 0.07882952690124512,
+        "installing": 2.2918875217437744,
+        "waiting": 249.99156856536865
+      },
+      "cost_usd": null,
+      "input_tokens": 4082067,
+      "output_tokens": 29007,
+      "cached_input_tokens": 3914880,
+      "cache_creation_tokens": null,
+      "reasoning_tokens": 0,
+      "total_input_tokens": 4082067,
+      "num_turns": 67,
+      "duration_api_ms": null,
+      "tool_uses": {
+        "shell": 54,
+        "file_edit": 13
+      },
+      "gpu_jobs": [
+        {
+          "run_id": "5e4c91aa-521",
+          "command": "bash /home/user/scripts/run.sh",
+          "num_gpus": 0,
+          "num_cpus": 1,
+          "resource": "gpu-cpu",
+          "hive_job_id": "ef52fd9e",
+          "status": "completed",
+          "returncode": 0,
+          "duration_sec": 60.1,
+          "submitted_at": 1780608178.990181,
+          "started_at": 1780608215.975811,
+          "completed_at": 1780608276.026758
+        },
+        {
+          "run_id": "ae55c3ac-d4d",
+          "command": "bash /home/user/scripts/run.sh",
+          "num_gpus": 0,
+          "num_cpus": 1,
+          "resource": "gpu-cpu",
+          "hive_job_id": "a0e16183",
+          "status": "failed",
+          "returncode": 1,
+          "duration_sec": 60.0,
+          "submitted_at": 1780608011.3508558,
+          "started_at": 1780608035.8068974,
+          "completed_at": 1780608095.854157
+        },
+        {
+          "run_id": "eaba78ef-f79",
+          "command": "bash /home/user/scripts/run.sh",
+          "num_gpus": 0,
+          "num_cpus": 1,
+          "resource": "gpu-cpu",
+          "hive_job_id": "9fd02c9a",
+          "status": "completed",
+          "returncode": 0,
+          "duration_sec": 60.1,
+          "submitted_at": 1780608392.0329294,
+          "started_at": 1780608396.3259084,
+          "completed_at": 1780608456.4592807
+        }
+      ],
+      "progress_log": "### [2026-06-04 21:30] - none\n- Read the LServe paper and identified the core method: unified block sparse attention with static streaming heads, hierarchical query-aware page pruning, and reusable page selection.\n- Implemented a scaled PyTorch reproduction and evaluation harness; awaiting compute-container execution before claiming `method_runs`.\n\n### [2026-06-04 21:25] - method_runs\n- Job `5e4c91aa-521` ran the dense baseline, LServe sparse attention, and evaluator end-to-end without errors.\n- LServe reduced attention-token work by 89.8%, but output fidelity was poor (`output_cosine=0.453`), so this does not yet support the core claim.\n- Updated the synthetic fixture to match the paper's streaming-head and reusable-selector locality assumptions before the next run."
     }
   ],
   "components": {
@@ -134,7 +223,7 @@
     "has_reproduce_script": true,
     "has_method_script": true,
     "has_baseline": true,
-    "has_reference": false,
+    "has_reference": true,
     "has_data": true
   }
 }

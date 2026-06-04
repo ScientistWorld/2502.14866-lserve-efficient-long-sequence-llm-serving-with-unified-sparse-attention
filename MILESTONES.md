@@ -14,4 +14,4 @@
 - Updated the synthetic fixture to match the paper's streaming-head and reusable-selector locality assumptions before the next run.
 
 ## Stop Justification
-- Not stopped.
+- Completed at milestone `method_runs`.
