@@ -20,6 +20,14 @@
         "selector_calls": {
           "higher_is_better": false,
           "coefficient": -0.1
+        },
+        "sparse_attention_tokens": {
+          "higher_is_better": false,
+          "coefficient": 0.0
+        },
+        "dense_attention_tokens": {
+          "higher_is_better": false,
+          "coefficient": 0.0
         }
       },
       "results": {
@@ -28,14 +36,18 @@
           "output_cosine": 1.0,
           "relative_mse": 0.0,
           "attention_token_reduction": 0.0,
-          "selector_calls": 0.0
+          "selector_calls": 0.0,
+          "sparse_attention_tokens": 1048576.0,
+          "dense_attention_tokens": 1048576.0
         },
         "lserve": {
           "type": "proposed",
           "output_cosine": 0.99,
           "relative_mse": 0.05,
           "attention_token_reduction": 0.5,
-          "selector_calls": 32.0
+          "selector_calls": 32.0,
+          "sparse_attention_tokens": 1048576.0,
+          "dense_attention_tokens": 1048576.0
         }
       }
     }

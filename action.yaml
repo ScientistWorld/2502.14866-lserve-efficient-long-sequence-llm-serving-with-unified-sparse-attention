@@ -5,4 +5,4 @@ action: submit
 gpus: 0
 test: true
 milestone: none
-notes: "Continuation audit found no score artifacts yet. CPU test-node job will install PyTorch via setup.sh and run scripts/reproduce.sh end-to-end to produce scoring/scores.json."
+notes: "Fixes ModuleNotFoundError by using package initializers and python -m. Rerun CPU test-node reproduction to produce dense and LServe scores."

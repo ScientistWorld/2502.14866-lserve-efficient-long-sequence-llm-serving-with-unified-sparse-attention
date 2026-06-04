@@ -32,6 +32,10 @@
 
 - Local login-node Python does not have PyTorch, so the full script was not run
   locally. This should be resolved by the container setup step.
+- Job `ae55c3ac-d4d` generated the synthetic fixture and dense baseline artifact
+  but failed before running LServe because `python method/run_lserve.py` could
+  not import the `method` package from inside the script directory. Fixed by
+  adding package initializers and invoking modules with `python -m`.
 
 ## Deviations from Paper
 

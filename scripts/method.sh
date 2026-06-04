@@ -10,7 +10,7 @@ set -e
 
 cd /home/user
 
-python method/run_lserve.py \
+python -m method.run_lserve \
   --fixture data/fixtures/synthetic_attention.pt \
   --output checkpoints/lserve_outputs.pt \
   --token-budget 512 \

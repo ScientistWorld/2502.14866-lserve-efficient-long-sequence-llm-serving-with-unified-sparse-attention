@@ -26,4 +26,4 @@ cd /home/user
 
 mkdir -p scoring
 
-python eval/evaluate_attention.py "$@"
+python -m eval.evaluate_attention "$@"

@@ -17,7 +17,7 @@ set -e
 
 cd /home/user
 
-python baseline/run_dense.py \
+python -m baseline.run_dense \
   --fixture data/fixtures/synthetic_attention.pt \
   --output checkpoints/dense_outputs.pt
 

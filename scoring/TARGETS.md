@@ -10,6 +10,8 @@ outputs while reducing the amount of attention work.
   (lower is better)
 - **Constraint metric**: `selector_calls` (lower is better for the same reuse
   interval and output quality)
+- **Diagnostics**: `sparse_attention_tokens` and `dense_attention_tokens`
+  record the absolute work counts used to compute the reduction.
 - **How to run**: execute `bash scripts/reproduce.sh`, or run a candidate that
   writes the same artifact format to `checkpoints/` and then execute
   `bash scripts/evaluate.sh`.
