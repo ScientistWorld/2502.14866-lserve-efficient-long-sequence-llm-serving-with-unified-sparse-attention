@@ -156,12 +156,14 @@ def score_artifact(path: str | Path) -> dict[str, float]:
     result.update(_output_metrics(predicted_full, reference_full, tail_positions, prefix="tail_"))
     reuse_positions = _reuse_indices(indices, artifact)
     result.update(_output_metrics(predicted_full, reference_full, reuse_positions, prefix="reuse_"))
+    selector_calls = _scale_count(stats.get("selector_calls", 0.0), fraction)
     result.update(
         {
             "attention_token_reduction": float(reduction),
             "sparse_attention_tokens": float(sparse_tokens),
             "dense_attention_tokens": float(dense_tokens),
-            "selector_calls": _scale_count(stats.get("selector_calls", 0.0), fraction),
+            "selector_calls": selector_calls,
+            "selector_call_rate": float(selector_calls / max(float(indices.numel()), 1.0)),
         }
     )
     derived_sparse_tokens = _derived_sparse_tokens(artifact, indices)

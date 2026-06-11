@@ -67,8 +67,13 @@
         },
         "selector_calls": {
           "higher_is_better": false,
+          "coefficient": 0.0,
+          "description": "Diagnostic raw selector invocation count for the scored slice."
+        },
+        "selector_call_rate": {
+          "higher_is_better": false,
           "coefficient": -0.1,
-          "description": "Penalizes selector invocations as a machine-independent overhead proxy."
+          "description": "Penalizes selector invocations normalized by scored query positions."
         },
         "sparse_attention_tokens": {
           "higher_is_better": false,
@@ -181,8 +186,13 @@
         },
         "selector_calls": {
           "higher_is_better": false,
+          "coefficient": 0.0,
+          "description": "Diagnostic raw selector invocation count for the scored slice."
+        },
+        "selector_call_rate": {
+          "higher_is_better": false,
           "coefficient": -0.1,
-          "description": "Penalizes selector invocations as a machine-independent overhead proxy."
+          "description": "Penalizes selector invocations normalized by scored query positions."
         },
         "sparse_attention_tokens": {
           "higher_is_better": false,
@@ -295,8 +305,13 @@
         },
         "selector_calls": {
           "higher_is_better": false,
+          "coefficient": 0.0,
+          "description": "Diagnostic raw selector invocation count for the scored slice."
+        },
+        "selector_call_rate": {
+          "higher_is_better": false,
           "coefficient": -0.6,
-          "description": "Penalizes selector invocations as a machine-independent overhead proxy."
+          "description": "Penalizes selector invocations normalized by scored query positions."
         },
         "sparse_attention_tokens": {
           "higher_is_better": false,

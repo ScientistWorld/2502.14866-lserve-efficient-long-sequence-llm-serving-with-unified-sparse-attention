@@ -3,4 +3,4 @@ action: submit
 gpus: 0
 test: false
 milestone: secondary_claims
-notes: "Retry split scoring with corrected evaluator invocation; populate scores_{train,test}.json."
+notes: "Rerun split scoring after normalizing selector-call overhead metric."
