@@ -21,6 +21,28 @@
           "anchor_page_recall": 1.0
         }
       }
+    },
+    "attention_fidelity_efficiency_8k": {
+      "results": {
+        "dense": {
+          "output_cosine": 0.9999999403953552,
+          "relative_mse": 0.0,
+          "attention_token_reduction": 0.0,
+          "sparse_attention_tokens": 2097152.0,
+          "dense_attention_tokens": 2097152.0,
+          "selector_calls": 0.0,
+          "anchor_page_recall": 1.0
+        },
+        "lserve": {
+          "output_cosine": 0.9999999403953552,
+          "relative_mse": 3.45763993521088e-15,
+          "attention_token_reduction": 0.94921875,
+          "sparse_attention_tokens": 106496.0,
+          "dense_attention_tokens": 2097152.0,
+          "selector_calls": 32.0,
+          "anchor_page_recall": 1.0
+        }
+      }
     }
   }
 }
