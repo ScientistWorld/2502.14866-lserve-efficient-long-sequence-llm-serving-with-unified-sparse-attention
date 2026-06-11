@@ -22,8 +22,9 @@ simply the sparsest results: they must keep outputs close to the dense reference
 while showing measurable reductions in attention-token work.
 
 The target values for this workspace are stored in `scoring/reference.json`.
-Those values define the paper-level reference points for the scaled gym and are
-the source of truth for automated scoring.
+Those values define reference points for the scaled gym and are paired with
+`scoring/scores.json`, which contains only values produced by running this
+reproduction.
 
 ## Evaluation Protocol
 

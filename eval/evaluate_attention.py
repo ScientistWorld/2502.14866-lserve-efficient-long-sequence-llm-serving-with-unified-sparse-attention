@@ -41,11 +41,15 @@ def _anchor_page_recall(artifact: dict) -> float | None:
     if selected_pages_trace is None or retrieval_pages is None or not fixture_meta:
         return None
 
-    streaming_heads = int(round(float(fixture_meta["num_heads"]) * float(fixture_meta["streaming_head_fraction"])))
-    if streaming_heads >= int(fixture_meta["num_heads"]):
+    total_heads = int(fixture_meta["num_heads"])
+    retrieval_head_indices = artifact.get("stats", {}).get("retrieval_head_indices")
+    if retrieval_head_indices is None:
+        streaming_heads = int(round(float(total_heads) * float(fixture_meta["streaming_head_fraction"])))
+        retrieval_head_indices = list(range(streaming_heads, total_heads))
+    if not retrieval_head_indices:
         return None
 
-    retrieval_pages = retrieval_pages[:, streaming_heads:, :]
+    retrieval_pages = retrieval_pages[:, torch.tensor(retrieval_head_indices, dtype=torch.long), :]
     hits = 0
     total = 0
     for t, selected_for_t in enumerate(selected_pages_trace):

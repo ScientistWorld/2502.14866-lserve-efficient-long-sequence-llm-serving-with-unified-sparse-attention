@@ -3,10 +3,11 @@
 ## What Works
 
 - Job `f08d61b6-c16` completed successfully with exit code 0, running `scripts/reproduce.sh` and `python validate.py --compare` inside the container.
-- The workspace now reaches `secondary_claims`: in addition to the 4K/8K sparse-attention experiments, it scores the reusable page-selection ablation.
+- A 2026-06-11 fidelity audit downgraded the active milestone to `method_runs` pending a fresh job, because the package is a scaled attention-level reproduction rather than the full CUDA serving-system evaluation.
+- Added DuoAttention-style offline head-gate selection so the method chooses low-gate streaming heads by quantile instead of assuming a fixed first-half head order.
 - 2026-06-11 continuation audit reset active milestone to `core_claim` pending a fresh job for the new reusable-selector ablation.
 - Continuing audit on 2026-06-11 reset the active milestone to `none` pending a fresh job, but the implementation remains a recognizable reproduction of LServe's attention algorithm rather than a surrogate.
-- 2026-06-11 audit confirmed the workspace is already at `core_claim_plus` from prior completed jobs and validation still passes with the existing artifacts.
+- 2026-06-11 audit confirmed prior scaled artifacts pass validation, but a fresh job is required after the head-gating fidelity changes.
 - Paper analysis completed for LServe.
 - Added a scaled PyTorch implementation of the paper's attention-level method:
   static streaming heads, hierarchical logical/physical page scoring, top-K
@@ -61,6 +62,9 @@
     `selector_calls=32`
   - This reproduces the paper's reusable page-selection claim at scaled
     attention level: selector overhead is reduced by 4x without fidelity loss.
+- The next job will regenerate these artifacts after adding gate-based head
+  selection. Until that job finishes, the active milestone is conservatively
+  `method_runs`.
 
 ## Remaining
 

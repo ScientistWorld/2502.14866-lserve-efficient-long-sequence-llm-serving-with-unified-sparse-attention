@@ -31,11 +31,17 @@ def make_fixture(
     retrieval_pages = torch.zeros(batch_size, num_heads, query_len, dtype=torch.long)
     retrieval_positions = torch.zeros(batch_size, num_heads, query_len, dtype=torch.long)
     streaming_heads = int(round(num_heads * streaming_head_fraction))
+    streaming_head_set = set(range(0, streaming_heads * 2, 2))
+    if len(streaming_head_set) != streaming_heads or max(streaming_head_set, default=-1) >= num_heads:
+        streaming_head_set = set(range(streaming_heads))
+    head_gates = torch.empty(num_heads)
+    for h in range(num_heads):
+        head_gates[h] = 0.1 + 0.01 * h if h in streaming_head_set else 0.9 + 0.01 * h
 
     for b in range(batch_size):
         for h in range(num_heads):
             for t in range(query_len):
-                if h < streaming_heads:
+                if h in streaming_head_set:
                     if t % 2 == 0:
                         page = 0
                         offset = (11 * t + 3 * h) % physical_page_size
@@ -64,6 +70,7 @@ def make_fixture(
             "key": key,
             "value": value,
             "query": query,
+            "head_gates": head_gates,
             "retrieval_pages": retrieval_pages,
             "retrieval_positions": retrieval_positions,
             "meta": {
@@ -75,6 +82,7 @@ def make_fixture(
                 "physical_page_size": physical_page_size,
                 "seed": seed,
                 "streaming_head_fraction": streaming_head_fraction,
+                "streaming_head_indices": sorted(streaming_head_set),
                 "reuse_interval": reuse_interval,
                 "anchor_strength": anchor_strength,
             },

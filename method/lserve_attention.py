@@ -16,6 +16,7 @@ class LServeConfig:
     token_budget: int = 512
     streaming_head_fraction: float = 0.5
     reuse_interval: int = 4
+    streaming_head_indices: tuple[int, ...] | None = None
 
 
 def dense_attention(query: torch.Tensor, key: torch.Tensor, value: torch.Tensor) -> torch.Tensor:
@@ -94,6 +95,34 @@ def pages_to_indices(pages: torch.Tensor, physical_page_size: int) -> torch.Tens
     return (pages.unsqueeze(-1) * physical_page_size + offsets).flatten(start_dim=-2)
 
 
+def streaming_heads_from_gates(gates: torch.Tensor, streaming_fraction: float) -> tuple[int, ...]:
+    """Select low-gate streaming heads following DuoAttention/LServe quantile use."""
+    if gates.ndim != 1:
+        raise ValueError("head gates must be a 1D tensor")
+    heads = int(gates.numel())
+    count = int(round(heads * streaming_fraction))
+    count = min(max(count, 0), heads)
+    if count == 0:
+        return ()
+    return tuple(int(i) for i in torch.argsort(gates, descending=False)[:count].tolist())
+
+
+def _head_partition(heads: int, config: LServeConfig, device: torch.device) -> tuple[torch.Tensor, torch.Tensor]:
+    if config.streaming_head_indices is None:
+        streaming_count = int(round(heads * config.streaming_head_fraction))
+        streaming = tuple(range(min(max(streaming_count, 0), heads)))
+    else:
+        streaming = tuple(sorted(set(int(h) for h in config.streaming_head_indices)))
+        if any(h < 0 or h >= heads for h in streaming):
+            raise ValueError("streaming_head_indices contains an out-of-range head")
+    streaming_tensor = torch.tensor(streaming, dtype=torch.long, device=device)
+    mask = torch.ones(heads, dtype=torch.bool, device=device)
+    if streaming_tensor.numel():
+        mask[streaming_tensor] = False
+    retrieval_tensor = mask.nonzero(as_tuple=False).flatten()
+    return streaming_tensor, retrieval_tensor
+
+
 def _streaming_indices(seq_len: int, sink_tokens: int, local_tokens: int, device: torch.device) -> torch.Tensor:
     mask = torch.zeros(seq_len, dtype=torch.bool, device=device)
     mask[: min(sink_tokens, seq_len)] = True
@@ -109,8 +138,7 @@ def lserve_attention(
 ) -> tuple[torch.Tensor, dict[str, float | list[list[list[list[int]]]]]]:
     batch, heads, query_len, _ = query.shape
     seq_len = key.shape[2]
-    streaming_heads = int(round(heads * config.streaming_head_fraction))
-    streaming_heads = min(max(streaming_heads, 0), heads)
+    streaming_head_idx, retrieval_head_idx = _head_partition(heads, config, query.device)
     key_min, key_max = _page_representatives(key, config.logical_page_size)
     logical_per_physical = config.physical_page_size // config.logical_page_size
     stream_idx = _streaming_indices(seq_len, config.sink_tokens, config.local_tokens, query.device)
@@ -123,28 +151,34 @@ def lserve_attention(
     selected_pages_trace: list[list[list[list[int]]]] = []
 
     for t in range(query_len):
-        if streaming_heads:
-            idx = stream_idx.view(1, 1, -1).expand(batch, streaming_heads, -1)
-            output[:, :streaming_heads, t] = _attention_over_indices(
-                query[:, :streaming_heads, t], key[:, :streaming_heads], value[:, :streaming_heads], idx
+        if streaming_head_idx.numel():
+            idx = stream_idx.view(1, 1, -1).expand(batch, streaming_head_idx.numel(), -1)
+            output[:, streaming_head_idx, t] = _attention_over_indices(
+                query.index_select(1, streaming_head_idx)[:, :, t],
+                key.index_select(1, streaming_head_idx),
+                value.index_select(1, streaming_head_idx),
+                idx,
             )
-            selected_token_count += batch * streaming_heads * len(stream_idx)
+            selected_token_count += batch * int(streaming_head_idx.numel()) * len(stream_idx)
 
-        if streaming_heads < heads:
+        if retrieval_head_idx.numel():
             if cached_pages is None or t % config.reuse_interval == 0:
                 cached_pages = select_physical_pages(
-                    query[:, streaming_heads:, t],
-                    key_min[:, streaming_heads:],
-                    key_max[:, streaming_heads:],
+                    query.index_select(1, retrieval_head_idx)[:, :, t],
+                    key_min.index_select(1, retrieval_head_idx),
+                    key_max.index_select(1, retrieval_head_idx),
                     logical_pages_per_physical=logical_per_physical,
                     physical_page_size=config.physical_page_size,
                     token_budget=config.token_budget,
                 )
-                selector_calls += batch * (heads - streaming_heads)
+                selector_calls += batch * int(retrieval_head_idx.numel())
             selected_pages_trace.append(cached_pages.detach().cpu().tolist())
             indices = pages_to_indices(cached_pages, config.physical_page_size)
-            output[:, streaming_heads:, t] = _attention_over_indices(
-                query[:, streaming_heads:, t], key[:, streaming_heads:], value[:, streaming_heads:], indices
+            output[:, retrieval_head_idx, t] = _attention_over_indices(
+                query.index_select(1, retrieval_head_idx)[:, :, t],
+                key.index_select(1, retrieval_head_idx),
+                value.index_select(1, retrieval_head_idx),
+                indices,
             )
             selected_token_count += indices.numel()
 
@@ -152,8 +186,10 @@ def lserve_attention(
         "dense_attention_tokens": float(dense_token_count),
         "sparse_attention_tokens": float(selected_token_count),
         "attention_token_reduction": 1.0 - float(selected_token_count) / float(dense_token_count),
-        "streaming_heads": float(streaming_heads),
-        "retrieval_heads": float(heads - streaming_heads),
+        "streaming_heads": float(streaming_head_idx.numel()),
+        "retrieval_heads": float(retrieval_head_idx.numel()),
+        "streaming_head_indices": [int(i) for i in streaming_head_idx.detach().cpu().tolist()],
+        "retrieval_head_indices": [int(i) for i in retrieval_head_idx.detach().cpu().tolist()],
         "selector_calls": float(selector_calls),
         "selector_reuse_interval": float(config.reuse_interval),
         "selected_pages_trace": selected_pages_trace,
