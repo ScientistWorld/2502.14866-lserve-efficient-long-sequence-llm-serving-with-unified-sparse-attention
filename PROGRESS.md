@@ -3,6 +3,7 @@
 ## What Works
 
 - Continuing audit on 2026-06-11 reset the active milestone to `none` pending a fresh job, but the implementation remains a recognizable reproduction of LServe's attention algorithm rather than a surrogate.
+- 2026-06-11 audit confirmed the workspace is already at `core_claim_plus` from prior completed jobs and validation still passes with the existing artifacts.
 - Paper analysis completed for LServe.
 - Added a scaled PyTorch implementation of the paper's attention-level method:
   static streaming heads, hierarchical logical/physical page scoring, top-K
@@ -54,6 +55,7 @@
 - Higher milestones would require a much heavier full LLM serving reproduction:
   official CUDA kernels, quantized 7B/8B model weights, and LongBench/RULER
   benchmark runs. The current environment is a scaled attention-level gym.
+- No further productive scaled experiments are needed for the current packaged gym; the next meaningful expansion is the full serving-system reproduction.
 
 ## Issues
 
