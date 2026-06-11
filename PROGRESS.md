@@ -40,12 +40,20 @@
     `anchor_page_recall=1.0`, `attention_token_reduction=0.898`
   - This supports the central scaled claim: LServe-style sparse attention
     preserves dense attention outputs while skipping most attention-token work.
+- Job `4307d991-7f6` added the 8K context setting:
+  - 4K LServe: `output_cosine=1.0`, `relative_mse=1.26e-15`,
+    `anchor_page_recall=1.0`, `attention_token_reduction=0.898`
+  - 8K LServe: `output_cosine=0.99999994`, `relative_mse=3.46e-15`,
+    `anchor_page_recall=1.0`, `attention_token_reduction=0.949`
+  - This reaches `core_claim_plus` because the same LServe computation works on
+    an additional context length and shows the fixed-budget attention-work
+    reduction improving as dense context length grows.
 
 ## Remaining
 
-- Run the new 8K-context setting to test the same method beyond the minimum.
-- If the 8K setting passes, update the milestone to `core_claim_plus`; if not,
-  inspect `anchor_page_recall` and selected-page traces.
+- Higher milestones would require a much heavier full LLM serving reproduction:
+  official CUDA kernels, quantized 7B/8B model weights, and LongBench/RULER
+  benchmark runs. The current environment is a scaled attention-level gym.
 
 ## Issues
 

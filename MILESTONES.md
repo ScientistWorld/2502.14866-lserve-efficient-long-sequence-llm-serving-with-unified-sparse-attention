@@ -1,8 +1,13 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: core_claim_plus**
 
 ## Progress Log
+
+### [2026-06-11 10:20] - core_claim_plus
+- Job `4307d991-7f6` completed successfully in the compute container.
+- Reproduced the scaled LServe sparse-attention claim on both 4K and 8K context fixtures.
+- At 8K context, LServe matched dense attention (`output_cosine=0.99999994`, `relative_mse=3.46e-15`, `anchor_page_recall=1.0`) while reducing attention-token work by 94.9% with the same fixed selected-token budget and selector call count.
 
 ### [2026-06-11 10:12] - core_claim
 - Job `d209c6b0-736` completed successfully in the compute container.
@@ -30,4 +35,4 @@
 - Prepared a CPU test job to regenerate dense/LServe artifacts and reassess the core claim.
 
 ## Stop Justification
-- Current validated milestone is `core_claim`; a follow-up job is queued to test `core_claim_plus`.
+- Completed at milestone `core_claim_plus`.
