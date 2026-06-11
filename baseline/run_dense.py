@@ -35,6 +35,8 @@ def main() -> None:
                 "selector_calls": 0.0,
             },
             "config": {"attention": "dense"},
+            "retrieval_pages": fixture.get("retrieval_pages", torch.empty(0)).detach().cpu(),
+            "fixture_meta": fixture.get("meta", {}),
         },
         path,
     )

@@ -44,6 +44,8 @@ def main() -> None:
             "dense_reference": dense.detach().cpu(),
             "stats": stats,
             "config": config.__dict__,
+            "retrieval_pages": fixture.get("retrieval_pages", torch.empty(0)).detach().cpu(),
+            "fixture_meta": fixture.get("meta", {}),
         },
         path,
     )

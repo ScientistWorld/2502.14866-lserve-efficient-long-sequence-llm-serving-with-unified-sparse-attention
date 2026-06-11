@@ -18,7 +18,7 @@ def score_artifact(path: str | Path) -> dict[str, float]:
         dim=-1,
     ).mean().item()
     stats = artifact.get("stats", {})
-    return {
+    result = {
         "output_cosine": float(cosine),
         "relative_mse": float(rel_mse),
         "attention_token_reduction": float(stats.get("attention_token_reduction", 0.0)),
@@ -26,6 +26,36 @@ def score_artifact(path: str | Path) -> dict[str, float]:
         "dense_attention_tokens": float(stats.get("dense_attention_tokens", 0.0)),
         "selector_calls": float(stats.get("selector_calls", 0.0)),
     }
+    page_recall = _anchor_page_recall(artifact)
+    if page_recall is not None:
+        result["anchor_page_recall"] = page_recall
+    return result
+
+
+def _anchor_page_recall(artifact: dict) -> float | None:
+    fixture_meta = artifact.get("fixture_meta", {})
+    selected_pages_trace = artifact.get("stats", {}).get("selected_pages_trace")
+    retrieval_pages = artifact.get("retrieval_pages")
+    if artifact.get("method") == "dense" and retrieval_pages is not None and not retrieval_pages.numel() == 0:
+        return 1.0
+    if selected_pages_trace is None or retrieval_pages is None or not fixture_meta:
+        return None
+
+    streaming_heads = int(round(float(fixture_meta["num_heads"]) * float(fixture_meta["streaming_head_fraction"])))
+    if streaming_heads >= int(fixture_meta["num_heads"]):
+        return None
+
+    retrieval_pages = retrieval_pages[:, streaming_heads:, :]
+    hits = 0
+    total = 0
+    for t, selected_for_t in enumerate(selected_pages_trace):
+        selected = torch.tensor(selected_for_t, dtype=torch.long)
+        target = retrieval_pages[:, :, t]
+        for b in range(target.shape[0]):
+            for h in range(target.shape[1]):
+                hits += int((selected[b, h] == target[b, h]).any().item())
+                total += 1
+    return float(hits / max(total, 1))
 
 
 def main() -> None:

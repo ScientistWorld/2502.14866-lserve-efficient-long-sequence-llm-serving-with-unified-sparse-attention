@@ -15,6 +15,8 @@
   have been produced yet.
 - Job `5e4c91aa-521` ran the dense baseline, LServe sparse attention, and
   evaluator end-to-end. This reaches `method_runs`.
+- Added selected-page tracing and `anchor_page_recall` so evaluation can verify
+  that query-aware page pruning keeps the planted distant retrieval pages.
 
 ## Results
 
@@ -24,12 +26,17 @@
     `attention_token_reduction=0.898`
 - These scores show the method runs and reduces attention work, but they do not
   support the core claim because sparse output fidelity is too low.
+- A follow-up audit found that the synthetic anchors were not strong enough to
+  dominate dense softmax over thousands of distractors, causing a scale mismatch
+  despite high directional agreement. The fixture now uses stronger deterministic
+  anchors and the next job will regenerate artifacts before reassessing
+  `core_claim`.
 
 ## Remaining
 
-- Rerun after fixing the fixture locality assumptions.
-- If output fidelity remains poor, inspect selected pages and tune the token
-  budget or fixture difficulty without changing the LServe algorithm.
+- Rerun after fixing the fixture locality and anchor-strength assumptions.
+- If output fidelity remains poor, use `anchor_page_recall` and selected-page
+  traces to distinguish missed-page failures from fixture calibration issues.
 
 ## Issues
 
@@ -75,3 +82,7 @@
 - The synthetic fixture encodes LServe's reported locality assumptions: heads
   selected for streaming have sink/local targets, and adjacent decoding queries
   reuse similar relevant pages.
+- The fixture is synthetic and scaled down from full LLM benchmarks, but it
+  preserves the relevant computation: dense attention, streaming-head sink/local
+  attention, hierarchical min/max physical-page selection, and reusable selector
+  decisions.

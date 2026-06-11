@@ -89,7 +89,7 @@ def select_physical_pages(
     return torch.topk(scores, k=top_k, dim=-1).indices
 
 
-def _pages_to_indices(pages: torch.Tensor, physical_page_size: int) -> torch.Tensor:
+def pages_to_indices(pages: torch.Tensor, physical_page_size: int) -> torch.Tensor:
     offsets = torch.arange(physical_page_size, device=pages.device)
     return (pages.unsqueeze(-1) * physical_page_size + offsets).flatten(start_dim=-2)
 
@@ -106,7 +106,7 @@ def lserve_attention(
     key: torch.Tensor,
     value: torch.Tensor,
     config: LServeConfig,
-) -> tuple[torch.Tensor, dict[str, float]]:
+) -> tuple[torch.Tensor, dict[str, float | list[list[list[list[int]]]]]]:
     batch, heads, query_len, _ = query.shape
     seq_len = key.shape[2]
     streaming_heads = int(round(heads * config.streaming_head_fraction))
@@ -120,6 +120,7 @@ def lserve_attention(
     dense_token_count = batch * heads * query_len * seq_len
     selector_calls = 0
     cached_pages: torch.Tensor | None = None
+    selected_pages_trace: list[list[list[list[int]]]] = []
 
     for t in range(query_len):
         if streaming_heads:
@@ -140,7 +141,8 @@ def lserve_attention(
                     token_budget=config.token_budget,
                 )
                 selector_calls += batch * (heads - streaming_heads)
-            indices = _pages_to_indices(cached_pages, config.physical_page_size)
+            selected_pages_trace.append(cached_pages.detach().cpu().tolist())
+            indices = pages_to_indices(cached_pages, config.physical_page_size)
             output[:, streaming_heads:, t] = _attention_over_indices(
                 query[:, streaming_heads:, t], key[:, streaming_heads:], value[:, streaming_heads:], indices
             )
@@ -154,4 +156,5 @@ def lserve_attention(
         "retrieval_heads": float(heads - streaming_heads),
         "selector_calls": float(selector_calls),
         "selector_reuse_interval": float(config.reuse_interval),
+        "selected_pages_trace": selected_pages_trace,
     }

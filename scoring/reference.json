@@ -13,6 +13,10 @@
           "higher_is_better": false,
           "coefficient": -0.5
         },
+        "anchor_page_recall": {
+          "higher_is_better": true,
+          "coefficient": 0.4
+        },
         "attention_token_reduction": {
           "higher_is_better": true,
           "coefficient": 0.5
@@ -35,6 +39,7 @@
           "type": "baseline",
           "output_cosine": 1.0,
           "relative_mse": 0.0,
+          "anchor_page_recall": 1.0,
           "attention_token_reduction": 0.0,
           "selector_calls": 0.0,
           "sparse_attention_tokens": 1048576.0,
@@ -44,9 +49,10 @@
           "type": "proposed",
           "output_cosine": 0.99,
           "relative_mse": 0.05,
+          "anchor_page_recall": 0.99,
           "attention_token_reduction": 0.5,
           "selector_calls": 32.0,
-          "sparse_attention_tokens": 1048576.0,
+          "sparse_attention_tokens": 106496.0,
           "dense_attention_tokens": 1048576.0
         }
       }

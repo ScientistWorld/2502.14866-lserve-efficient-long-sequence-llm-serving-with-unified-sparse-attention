@@ -13,5 +13,10 @@
 - LServe reduced attention-token work by 89.8%, but output fidelity was poor (`output_cosine=0.453`), so this does not yet support the core claim.
 - Updated the synthetic fixture to match the paper's streaming-head and reusable-selector locality assumptions before the next run.
 
+### [2026-06-11 09:53] - method_runs
+- Audited the existing LServe reproduction against the paper.
+- Added stronger deterministic retrieval anchors and page-selection recall diagnostics to test whether sparse attention preserves dense outputs while skipping attention work.
+- Prepared a CPU test job to regenerate dense/LServe artifacts and reassess the core claim.
+
 ## Stop Justification
 - Completed at milestone `method_runs`.

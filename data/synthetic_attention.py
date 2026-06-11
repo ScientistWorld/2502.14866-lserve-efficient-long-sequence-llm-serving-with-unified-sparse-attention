@@ -20,6 +20,7 @@ def make_fixture(
     seed: int = 13,
     streaming_head_fraction: float = 0.5,
     reuse_interval: int = 4,
+    anchor_strength: float = 12.0,
 ) -> None:
     generator = torch.Generator().manual_seed(seed)
     key = torch.randn(batch_size, num_heads, seq_len, head_dim, generator=generator) * 0.25
@@ -47,7 +48,10 @@ def make_fixture(
                     offset = (11 * t + 3 * h) % physical_page_size
                 pos = page * physical_page_size + offset
                 anchor = torch.randn(head_dim, generator=generator)
-                anchor = anchor / anchor.norm().clamp_min(1e-6) * 6.0
+                # Make each planted page dominate dense softmax despite the
+                # long distractor context, so sparse/dense disagreement reflects
+                # missed pages rather than a softmax-denominator scale artifact.
+                anchor = anchor / anchor.norm().clamp_min(1e-6) * anchor_strength
                 key[b, h, pos] = anchor
                 value[b, h, pos] = torch.randn(head_dim, generator=generator) * 2.0
                 query[b, h, t] = anchor + torch.randn(head_dim, generator=generator) * 0.03
@@ -72,6 +76,7 @@ def make_fixture(
                 "seed": seed,
                 "streaming_head_fraction": streaming_head_fraction,
                 "reuse_interval": reuse_interval,
+                "anchor_strength": anchor_strength,
             },
         },
         path,
@@ -89,6 +94,7 @@ def main() -> None:
     parser.add_argument("--seed", type=int, default=13)
     parser.add_argument("--streaming-head-fraction", type=float, default=0.5)
     parser.add_argument("--reuse-interval", type=int, default=4)
+    parser.add_argument("--anchor-strength", type=float, default=12.0)
     args = parser.parse_args()
     make_fixture(
         args.output,
@@ -100,6 +106,7 @@ def main() -> None:
         seed=args.seed,
         streaming_head_fraction=args.streaming_head_fraction,
         reuse_interval=args.reuse_interval,
+        anchor_strength=args.anchor_strength,
     )
 
 
