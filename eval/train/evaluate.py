@@ -10,6 +10,12 @@ import torch
 
 SLICE_NAME = "train"
 SLICE_PARITY = 0
+EMITTED_PREFIXED_METRICS = (
+    "tail_output_cosine",
+    "tail_relative_mse",
+    "reuse_output_cosine",
+    "reuse_relative_mse",
+)
 
 
 def _query_indices(query_len: int) -> torch.Tensor:
@@ -32,6 +38,97 @@ def _scale_count(value: object, fraction: float) -> float:
         return 0.0
 
 
+def _output_metrics(
+    predicted_full: torch.Tensor,
+    reference_full: torch.Tensor,
+    indices: torch.Tensor,
+    *,
+    prefix: str = "",
+) -> dict[str, float]:
+    predicted = _slice_query_tensor(predicted_full, indices)
+    reference = _slice_query_tensor(reference_full, indices)
+    rel_mse = torch.mean((predicted - reference).square()).item() / max(
+        torch.mean(reference.square()).item(),
+        1e-12,
+    )
+    cosine = torch.nn.functional.cosine_similarity(
+        predicted.flatten(start_dim=2),
+        reference.flatten(start_dim=2),
+        dim=-1,
+    ).mean().item()
+    return {
+        f"{prefix}output_cosine": float(cosine),
+        f"{prefix}relative_mse": float(rel_mse),
+    }
+
+
+def _tail_indices(indices: torch.Tensor, query_len: int) -> torch.Tensor:
+    tail = indices[indices >= query_len // 2]
+    return tail if tail.numel() else indices
+
+
+def _reuse_indices(indices: torch.Tensor, artifact: dict) -> torch.Tensor:
+    fixture_meta = artifact.get("fixture_meta", {})
+    stats = artifact.get("stats", {})
+    interval = int(float(stats.get("selector_reuse_interval", fixture_meta.get("reuse_interval", 0)) or 0))
+    if interval <= 1:
+        return indices
+    reuse = indices[(indices % interval) != 0]
+    return reuse if reuse.numel() else indices
+
+
+def _streaming_pages(seq_len: int, page_size: int, sink_tokens: int, local_tokens: int) -> set[int]:
+    pages: set[int] = set()
+    for pos in range(0, min(sink_tokens, seq_len)):
+        pages.add(pos // page_size)
+    for pos in range(max(0, seq_len - local_tokens), seq_len):
+        pages.add(pos // page_size)
+    return pages
+
+
+def _derived_sparse_tokens(artifact: dict, query_indices: torch.Tensor) -> float | None:
+    if artifact.get("method") == "dense":
+        stats = artifact.get("stats", {})
+        fraction = float(query_indices.numel()) / float(artifact["sparse_output"].shape[2])
+        return _scale_count(stats.get("dense_attention_tokens", 0.0), fraction)
+
+    stats = artifact.get("stats", {})
+    selected_pages_trace = stats.get("selected_pages_trace")
+    if selected_pages_trace is None:
+        return None
+
+    fixture_meta = artifact.get("fixture_meta", {})
+    config = artifact.get("config", {})
+    try:
+        batch_size = int(fixture_meta["batch_size"])
+        num_heads = int(fixture_meta["num_heads"])
+        seq_len = int(fixture_meta["seq_len"])
+        page_size = int(fixture_meta["physical_page_size"])
+    except (KeyError, TypeError, ValueError):
+        return None
+
+    streaming_heads = stats.get("streaming_head_indices", fixture_meta.get("streaming_head_indices", []))
+    retrieval_heads = stats.get("retrieval_head_indices")
+    if retrieval_heads is None:
+        retrieval_heads = [h for h in range(num_heads) if h not in set(int(x) for x in streaming_heads)]
+
+    sink_tokens = int(config.get("sink_tokens", page_size))
+    local_tokens = int(config.get("local_tokens", page_size * 4))
+    stream_page_count = len(_streaming_pages(seq_len, page_size, sink_tokens, local_tokens))
+    stream_tokens_per_query = batch_size * len(streaming_heads) * stream_page_count * page_size
+
+    total = 0
+    for t in query_indices.tolist():
+        total += stream_tokens_per_query
+        if t >= len(selected_pages_trace):
+            return None
+        selected = selected_pages_trace[t]
+        for b in range(min(batch_size, len(selected))):
+            for h in range(min(len(retrieval_heads), len(selected[b]))):
+                total += len(set(int(page) for page in selected[b][h])) * page_size
+    return float(total)
+
+
 def score_artifact(path: str | Path) -> dict[str, float]:
     artifact = torch.load(path, map_location="cpu")
     predicted_full = artifact["sparse_output"].float()
@@ -44,19 +141,7 @@ def score_artifact(path: str | Path) -> dict[str, float]:
 
     query_len = int(predicted_full.shape[2])
     indices = _query_indices(query_len)
-    predicted = _slice_query_tensor(predicted_full, indices)
-    reference = _slice_query_tensor(reference_full, indices)
     fraction = float(indices.numel()) / float(query_len)
-
-    rel_mse = torch.mean((predicted - reference).square()).item() / max(
-        torch.mean(reference.square()).item(),
-        1e-12,
-    )
-    cosine = torch.nn.functional.cosine_similarity(
-        predicted.flatten(start_dim=2),
-        reference.flatten(start_dim=2),
-        dim=-1,
-    ).mean().item()
 
     stats = artifact.get("stats", {})
     dense_tokens = _scale_count(stats.get("dense_attention_tokens", 0.0), fraction)
@@ -66,21 +151,40 @@ def score_artifact(path: str | Path) -> dict[str, float]:
     else:
         reduction = float(stats.get("attention_token_reduction", 0.0))
 
-    result = {
-        "output_cosine": float(cosine),
-        "relative_mse": float(rel_mse),
-        "attention_token_reduction": float(reduction),
-        "sparse_attention_tokens": float(sparse_tokens),
-        "dense_attention_tokens": float(dense_tokens),
-        "selector_calls": _scale_count(stats.get("selector_calls", 0.0), fraction),
-    }
+    result = _output_metrics(predicted_full, reference_full, indices)
+    tail_positions = _tail_indices(indices, query_len)
+    result.update(_output_metrics(predicted_full, reference_full, tail_positions, prefix="tail_"))
+    reuse_positions = _reuse_indices(indices, artifact)
+    result.update(_output_metrics(predicted_full, reference_full, reuse_positions, prefix="reuse_"))
+    result.update(
+        {
+            "attention_token_reduction": float(reduction),
+            "sparse_attention_tokens": float(sparse_tokens),
+            "dense_attention_tokens": float(dense_tokens),
+            "selector_calls": _scale_count(stats.get("selector_calls", 0.0), fraction),
+        }
+    )
+    derived_sparse_tokens = _derived_sparse_tokens(artifact, indices)
+    if derived_sparse_tokens is not None and dense_tokens > 0.0:
+        trace_reduction = 1.0 - derived_sparse_tokens / dense_tokens
+        result["trace_attention_token_reduction"] = float(trace_reduction)
+        result["token_count_consistency_error"] = float(abs(sparse_tokens - derived_sparse_tokens) / dense_tokens)
+    else:
+        result["trace_attention_token_reduction"] = float(reduction)
+        result["token_count_consistency_error"] = 0.0
     page_recall = _anchor_page_recall(artifact, indices)
     if page_recall is not None:
         result["anchor_page_recall"] = page_recall
+    distant_recall = _anchor_page_recall(artifact, indices, distant_only=True)
+    if distant_recall is not None:
+        result["distant_anchor_page_recall"] = distant_recall
+    reuse_recall = _anchor_page_recall(artifact, reuse_positions)
+    if reuse_recall is not None:
+        result["reuse_anchor_page_recall"] = reuse_recall
     return result
 
 
-def _anchor_page_recall(artifact: dict, query_indices: torch.Tensor) -> float | None:
+def _anchor_page_recall(artifact: dict, query_indices: torch.Tensor, *, distant_only: bool = False) -> float | None:
     fixture_meta = artifact.get("fixture_meta", {})
     selected_pages_trace = artifact.get("stats", {}).get("selected_pages_trace")
     retrieval_pages = artifact.get("retrieval_pages")
@@ -98,6 +202,20 @@ def _anchor_page_recall(artifact: dict, query_indices: torch.Tensor) -> float | 
         return None
 
     retrieval_pages = retrieval_pages[:, torch.tensor(retrieval_head_indices, dtype=torch.long), :]
+    distant_pages: set[int] | None = None
+    if distant_only:
+        try:
+            seq_len = int(fixture_meta["seq_len"])
+            page_size = int(fixture_meta["physical_page_size"])
+            config = artifact.get("config", {})
+            distant_pages = _streaming_pages(
+                seq_len,
+                page_size,
+                int(config.get("sink_tokens", page_size)),
+                int(config.get("local_tokens", page_size * 4)),
+            )
+        except (KeyError, TypeError, ValueError):
+            return None
     hits = 0
     total = 0
     for t in query_indices.tolist():
@@ -105,8 +223,12 @@ def _anchor_page_recall(artifact: dict, query_indices: torch.Tensor) -> float | 
         target = retrieval_pages[:, :, t]
         for b in range(target.shape[0]):
             for h in range(target.shape[1]):
+                if distant_pages is not None and int(target[b, h]) in distant_pages:
+                    continue
                 hits += int((selected[b, h] == target[b, h]).any().item())
                 total += 1
+    if total == 0:
+        return None
     return float(hits / max(total, 1))
 
 

@@ -7,31 +7,78 @@
       "metrics": {
         "output_cosine": {
           "higher_is_better": true,
-          "coefficient": 1.0
+          "coefficient": 1.0,
+          "description": "Measures whether candidate sparse-attention outputs preserve the dense-attention reference."
         },
         "relative_mse": {
           "higher_is_better": false,
-          "coefficient": -0.5
+          "coefficient": -0.5,
+          "description": "Penalizes dense-reference output drift that cosine similarity can hide."
+        },
+        "tail_output_cosine": {
+          "higher_is_better": true,
+          "coefficient": 0.3,
+          "description": "Checks output fidelity on later query positions so candidates cannot only tune early visible positions."
+        },
+        "tail_relative_mse": {
+          "higher_is_better": false,
+          "coefficient": -0.2,
+          "description": "Penalizes late-query output drift on the train/test slice."
+        },
+        "reuse_output_cosine": {
+          "higher_is_better": true,
+          "coefficient": 0.3,
+          "description": "Checks output fidelity specifically at positions that should use reused selector decisions."
+        },
+        "reuse_relative_mse": {
+          "higher_is_better": false,
+          "coefficient": -0.2,
+          "description": "Penalizes output drift at selector-reuse positions."
         },
         "anchor_page_recall": {
           "higher_is_better": true,
-          "coefficient": 0.4
+          "coefficient": 0.4,
+          "description": "Checks whether the selected pages include the planted long-context retrieval targets."
+        },
+        "distant_anchor_page_recall": {
+          "higher_is_better": true,
+          "coefficient": 0.4,
+          "description": "Restricts selection recall to targets outside sink/local streaming pages."
+        },
+        "reuse_anchor_page_recall": {
+          "higher_is_better": true,
+          "coefficient": 0.3,
+          "description": "Checks target-page retention at selector-reuse positions."
         },
         "attention_token_reduction": {
           "higher_is_better": true,
-          "coefficient": 0.5
+          "coefficient": 0.5,
+          "description": "Rewards machine-independent reduction in attention-token work."
+        },
+        "trace_attention_token_reduction": {
+          "higher_is_better": true,
+          "coefficient": 0.3,
+          "description": "Rewards token-work reduction derived from selector traces rather than reported summary stats."
+        },
+        "token_count_consistency_error": {
+          "higher_is_better": false,
+          "coefficient": -0.2,
+          "description": "Penalizes disagreement between reported sparse-token counts and trace-derived counts."
         },
         "selector_calls": {
           "higher_is_better": false,
-          "coefficient": -0.1
+          "coefficient": -0.1,
+          "description": "Penalizes selector invocations as a machine-independent overhead proxy."
         },
         "sparse_attention_tokens": {
           "higher_is_better": false,
-          "coefficient": 0.0
+          "coefficient": 0.0,
+          "description": "Diagnostic absolute sparse attention-token count used to compute work reduction."
         },
         "dense_attention_tokens": {
           "higher_is_better": false,
-          "coefficient": 0.0
+          "coefficient": 0.0,
+          "description": "Diagnostic absolute dense attention-token count used to compute work reduction."
         }
       },
       "results": {
@@ -74,31 +121,78 @@
       "metrics": {
         "output_cosine": {
           "higher_is_better": true,
-          "coefficient": 1.0
+          "coefficient": 1.0,
+          "description": "Measures whether candidate sparse-attention outputs preserve the dense-attention reference."
         },
         "relative_mse": {
           "higher_is_better": false,
-          "coefficient": -0.5
+          "coefficient": -0.5,
+          "description": "Penalizes dense-reference output drift that cosine similarity can hide."
+        },
+        "tail_output_cosine": {
+          "higher_is_better": true,
+          "coefficient": 0.3,
+          "description": "Checks output fidelity on later query positions so candidates cannot only tune early visible positions."
+        },
+        "tail_relative_mse": {
+          "higher_is_better": false,
+          "coefficient": -0.2,
+          "description": "Penalizes late-query output drift on the train/test slice."
+        },
+        "reuse_output_cosine": {
+          "higher_is_better": true,
+          "coefficient": 0.3,
+          "description": "Checks output fidelity specifically at positions that should use reused selector decisions."
+        },
+        "reuse_relative_mse": {
+          "higher_is_better": false,
+          "coefficient": -0.2,
+          "description": "Penalizes output drift at selector-reuse positions."
         },
         "anchor_page_recall": {
           "higher_is_better": true,
-          "coefficient": 0.4
+          "coefficient": 0.4,
+          "description": "Checks whether the selected pages include the planted long-context retrieval targets."
+        },
+        "distant_anchor_page_recall": {
+          "higher_is_better": true,
+          "coefficient": 0.4,
+          "description": "Restricts selection recall to targets outside sink/local streaming pages."
+        },
+        "reuse_anchor_page_recall": {
+          "higher_is_better": true,
+          "coefficient": 0.3,
+          "description": "Checks target-page retention at selector-reuse positions."
         },
         "attention_token_reduction": {
           "higher_is_better": true,
-          "coefficient": 0.5
+          "coefficient": 0.5,
+          "description": "Rewards machine-independent reduction in attention-token work."
+        },
+        "trace_attention_token_reduction": {
+          "higher_is_better": true,
+          "coefficient": 0.3,
+          "description": "Rewards token-work reduction derived from selector traces rather than reported summary stats."
+        },
+        "token_count_consistency_error": {
+          "higher_is_better": false,
+          "coefficient": -0.2,
+          "description": "Penalizes disagreement between reported sparse-token counts and trace-derived counts."
         },
         "selector_calls": {
           "higher_is_better": false,
-          "coefficient": -0.1
+          "coefficient": -0.1,
+          "description": "Penalizes selector invocations as a machine-independent overhead proxy."
         },
         "sparse_attention_tokens": {
           "higher_is_better": false,
-          "coefficient": 0.0
+          "coefficient": 0.0,
+          "description": "Diagnostic absolute sparse attention-token count used to compute work reduction."
         },
         "dense_attention_tokens": {
           "higher_is_better": false,
-          "coefficient": 0.0
+          "coefficient": 0.0,
+          "description": "Diagnostic absolute dense attention-token count used to compute work reduction."
         }
       },
       "results": {
@@ -141,31 +235,78 @@
       "metrics": {
         "output_cosine": {
           "higher_is_better": true,
-          "coefficient": 1.0
+          "coefficient": 1.0,
+          "description": "Measures whether candidate sparse-attention outputs preserve the dense-attention reference."
         },
         "relative_mse": {
           "higher_is_better": false,
-          "coefficient": -0.5
+          "coefficient": -0.5,
+          "description": "Penalizes dense-reference output drift that cosine similarity can hide."
+        },
+        "tail_output_cosine": {
+          "higher_is_better": true,
+          "coefficient": 0.3,
+          "description": "Checks output fidelity on later query positions so candidates cannot only tune early visible positions."
+        },
+        "tail_relative_mse": {
+          "higher_is_better": false,
+          "coefficient": -0.2,
+          "description": "Penalizes late-query output drift on the train/test slice."
+        },
+        "reuse_output_cosine": {
+          "higher_is_better": true,
+          "coefficient": 0.3,
+          "description": "Checks output fidelity specifically at positions that should use reused selector decisions."
+        },
+        "reuse_relative_mse": {
+          "higher_is_better": false,
+          "coefficient": -0.2,
+          "description": "Penalizes output drift at selector-reuse positions."
         },
         "anchor_page_recall": {
           "higher_is_better": true,
-          "coefficient": 0.4
+          "coefficient": 0.4,
+          "description": "Checks whether the selected pages include the planted long-context retrieval targets."
+        },
+        "distant_anchor_page_recall": {
+          "higher_is_better": true,
+          "coefficient": 0.4,
+          "description": "Restricts selection recall to targets outside sink/local streaming pages."
+        },
+        "reuse_anchor_page_recall": {
+          "higher_is_better": true,
+          "coefficient": 0.3,
+          "description": "Checks target-page retention at selector-reuse positions."
         },
         "attention_token_reduction": {
           "higher_is_better": true,
-          "coefficient": 0.3
+          "coefficient": 0.3,
+          "description": "Rewards machine-independent reduction in attention-token work."
+        },
+        "trace_attention_token_reduction": {
+          "higher_is_better": true,
+          "coefficient": 0.2,
+          "description": "Rewards token-work reduction derived from selector traces rather than reported summary stats."
+        },
+        "token_count_consistency_error": {
+          "higher_is_better": false,
+          "coefficient": -0.2,
+          "description": "Penalizes disagreement between reported sparse-token counts and trace-derived counts."
         },
         "selector_calls": {
           "higher_is_better": false,
-          "coefficient": -0.6
+          "coefficient": -0.6,
+          "description": "Penalizes selector invocations as a machine-independent overhead proxy."
         },
         "sparse_attention_tokens": {
           "higher_is_better": false,
-          "coefficient": 0.0
+          "coefficient": 0.0,
+          "description": "Diagnostic absolute sparse attention-token count used to compute work reduction."
         },
         "dense_attention_tokens": {
           "higher_is_better": false,
-          "coefficient": 0.0
+          "coefficient": 0.0,
+          "description": "Diagnostic absolute dense attention-token count used to compute work reduction."
         }
       },
       "results": {

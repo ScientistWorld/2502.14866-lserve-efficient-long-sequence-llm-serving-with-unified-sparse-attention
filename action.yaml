@@ -2,8 +2,8 @@
 # Once you set action to 'done', STOP immediately.
 # Do NOT sleep, poll, or wait. The system reads this file
 # only after your turn ends.
-action: pending
+action: done
 gpus: 0
 test: false
 milestone: secondary_claims
-notes: ""
+notes: "Improvements: added tail/reuse/distant-anchor metrics, trace-derived token accounting, and metric descriptions. Notes: selector_calls remains partly stat-based; see DESIGN_NOTES.md."
