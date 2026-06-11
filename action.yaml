@@ -1,6 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: done
-milestone: core_claim_plus
-notes: "Validated the scaled LServe sparse-attention reproduction on 4K and 8K fixtures. The method preserves dense attention outputs and anchor-page recall while reducing attention-token work by 89.8% and 94.9%, respectively."
+action: pending
+gpus: 1
+test: false
+milestone: core_claim
+notes: ""
