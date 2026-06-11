@@ -8,15 +8,17 @@
           "attention_token_reduction": 0.0,
           "sparse_attention_tokens": 1048576.0,
           "dense_attention_tokens": 1048576.0,
-          "selector_calls": 0.0
+          "selector_calls": 0.0,
+          "anchor_page_recall": 1.0
         },
         "lserve": {
-          "output_cosine": 0.999801516532898,
-          "relative_mse": 14.460976345834405,
+          "output_cosine": 1.0,
+          "relative_mse": 1.2567539326776521e-15,
           "attention_token_reduction": 0.8984375,
           "sparse_attention_tokens": 106496.0,
           "dense_attention_tokens": 1048576.0,
-          "selector_calls": 32.0
+          "selector_calls": 32.0,
+          "anchor_page_recall": 1.0
         }
       }
     }
