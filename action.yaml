@@ -1,6 +1,6 @@
 # The system reads this file after the turn ends.
-action: submit
+action: done
 gpus: 0
 test: false
 milestone: secondary_claims
-notes: "Rerun split scoring with selector calls derived from scored reuse positions; fixes saturated selector-reuse primary metric."
+notes: "Even/odd query-position split over saved attention artifacts; 144 train metric values, 144 test metric values; validation passes; selector reuse primary is reuse_relative_mse, with selector_call_rate scoring normalized overhead."

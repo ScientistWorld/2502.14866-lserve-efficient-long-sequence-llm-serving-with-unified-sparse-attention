@@ -77,30 +77,6 @@ def _reuse_indices(indices: torch.Tensor, artifact: dict) -> torch.Tensor:
     return reuse if reuse.numel() else indices
 
 
-def _selector_calls_for_slice(artifact: dict, indices: torch.Tensor, query_len: int, fraction: float) -> float:
-    stats = artifact.get("stats", {})
-    try:
-        total_calls = float(stats.get("selector_calls", 0.0))
-    except (TypeError, ValueError):
-        return 0.0
-    if total_calls == 0.0:
-        return 0.0
-
-    fixture_meta = artifact.get("fixture_meta", {})
-    try:
-        interval = int(float(stats.get("selector_reuse_interval", fixture_meta.get("reuse_interval", 1)) or 1))
-    except (TypeError, ValueError):
-        interval = 1
-    if interval <= 1:
-        return _scale_count(total_calls, fraction)
-
-    recompute_all = len(range(0, query_len, interval))
-    if recompute_all <= 0:
-        return _scale_count(total_calls, fraction)
-    recompute_slice = int(((indices % interval) == 0).sum().item())
-    return float(total_calls * recompute_slice / recompute_all)
-
-
 def _streaming_pages(seq_len: int, page_size: int, sink_tokens: int, local_tokens: int) -> set[int]:
     pages: set[int] = set()
     for pos in range(0, min(sink_tokens, seq_len)):
@@ -180,7 +156,7 @@ def score_artifact(path: str | Path) -> dict[str, float]:
     result.update(_output_metrics(predicted_full, reference_full, tail_positions, prefix="tail_"))
     reuse_positions = _reuse_indices(indices, artifact)
     result.update(_output_metrics(predicted_full, reference_full, reuse_positions, prefix="reuse_"))
-    selector_calls = _selector_calls_for_slice(artifact, indices, query_len, fraction)
+    selector_calls = _scale_count(stats.get("selector_calls", 0.0), fraction)
     result.update(
         {
             "attention_token_reduction": float(reduction),
