@@ -11,7 +11,7 @@
 # You can decide what this baseline script should do yourself.
 #
 # Usage:
-#   bash scripts/baseline.sh [fixture] [output] [experiment]
+#   bash scripts/baseline.sh [fixture] [output] [experiment] [mode] [dense_artifact] [method_name]
 
 set -e
 
@@ -20,13 +20,32 @@ cd /home/user
 FIXTURE=${1:-data/fixtures/synthetic_attention.pt}
 OUTPUT=${2:-checkpoints/dense_outputs.pt}
 EXPERIMENT=${3:-attention_fidelity_efficiency}
+MODE=${4:-dense}
+DENSE_ARTIFACT=${5:-$OUTPUT}
+METHOD_NAME=${6:-streaming_only}
 
-python -m baseline.run_dense \
-  --fixture "$FIXTURE" \
-  --output "$OUTPUT"
+if [ "$MODE" = "dense" ]; then
+  python -m baseline.run_dense \
+    --fixture "$FIXTURE" \
+    --output "$OUTPUT"
 
-bash scripts/evaluate.sh \
-  --experiment "$EXPERIMENT" \
-  --dense "$OUTPUT" \
-  --lserve "" \
-  --append
+  bash scripts/evaluate.sh \
+    --experiment "$EXPERIMENT" \
+    --dense "$OUTPUT" \
+    --lserve "" \
+    --append
+elif [ "$MODE" = "streaming_only" ]; then
+  python -m baseline.run_streaming \
+    --fixture "$FIXTURE" \
+    --output "$OUTPUT"
+
+  bash scripts/evaluate.sh \
+    --experiment "$EXPERIMENT" \
+    --dense "$DENSE_ARTIFACT" \
+    --lserve "$OUTPUT" \
+    --lserve-name "$METHOD_NAME" \
+    --append
+else
+  echo "Unknown baseline mode: $MODE" >&2
+  exit 2
+fi

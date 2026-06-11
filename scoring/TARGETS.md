@@ -5,6 +5,11 @@
 Tests whether a candidate long-context serving method preserves dense-attention
 outputs while reducing the amount of attention work.
 
+- **Reference baseline**: `dense` computes full attention and defines the output
+  target.
+- **Sparse baseline**: `streaming_only` applies sink-plus-local attention to all
+  heads. It should reduce work but miss distant retrieval pages, demonstrating
+  that the fixture is not solved by generic static sparsity.
 - **Benefit metric**: `attention_token_reduction` (higher is better)
 - **Fidelity metrics**: `output_cosine` (higher is better), `relative_mse`
   (lower is better)

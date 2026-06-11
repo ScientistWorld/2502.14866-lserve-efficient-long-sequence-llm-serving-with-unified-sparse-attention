@@ -33,9 +33,10 @@ preprocessing for every candidate and baseline in a given experiment. Use
 deterministic generation when possible so that output differences reflect the
 serving system rather than sampling noise.
 
-Evaluate the `attention_fidelity_efficiency` experiment. Future extensions may
-add natural long-context tasks, context-length sweeps, reasoning tasks, and
-serving-latency comparisons, but those are not part of the current scored gym.
+Evaluate `attention_fidelity_efficiency`, `attention_fidelity_efficiency_8k`,
+and `selector_reuse_efficiency`. Future extensions may add natural
+long-context tasks, reasoning tasks, and serving-latency comparisons, but those
+are not part of the current scored gym.
 
 For scaled runs, keep the benchmark non-trivial: use enough examples and context
 lengths that a degenerate or overly aggressive serving policy loses measurable

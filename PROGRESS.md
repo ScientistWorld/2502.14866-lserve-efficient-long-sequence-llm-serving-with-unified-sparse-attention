@@ -8,6 +8,11 @@
 - 2026-06-11 continuation audit reset active milestone to `core_claim` pending a fresh job for the new reusable-selector ablation.
 - Continuing audit on 2026-06-11 reset the active milestone to `none` pending a fresh job, but the implementation remains a recognizable reproduction of LServe's attention algorithm rather than a surrogate.
 - 2026-06-11 audit confirmed prior scaled artifacts pass validation, but a fresh job is required after the head-gating fidelity changes.
+- 2026-06-11 continuation audit found one evaluation weakness: dense attention
+  was the only baseline artifact, so the fixture did not explicitly demonstrate
+  failure of a simpler sparse policy. Added a `streaming_only` sparse baseline
+  that uses sink-plus-local attention for all heads and is scored through the
+  same artifact evaluator.
 - Paper analysis completed for LServe.
 - Added a scaled PyTorch implementation of the paper's attention-level method:
   static streaming heads, hierarchical logical/physical page scoring, top-K
@@ -63,15 +68,17 @@
   - This reproduces the paper's reusable page-selection claim at scaled
     attention level: selector overhead is reduced by 4x without fidelity loss.
 - The next job will regenerate these artifacts after adding gate-based head
-  selection. Until that job finishes, the active milestone is conservatively
-  `method_runs`.
+  selection and the new streaming-only sparse baseline. Until that job finishes,
+  the active milestone is conservatively `method_runs`.
 
 ## Remaining
 
 - Higher milestones would require a much heavier full LLM serving reproduction:
   official CUDA kernels, quantized 7B/8B model weights, and LongBench/RULER
   benchmark runs. The current environment is a scaled attention-level gym.
-- No further productive scaled experiments are needed for the current packaged gym; the next meaningful expansion is the full serving-system reproduction.
+- The immediate next step is the fresh container job that regenerates artifacts
+  after the audit fixes. After that, the next meaningful expansion is the full
+  serving-system reproduction.
 
 ## Issues
 

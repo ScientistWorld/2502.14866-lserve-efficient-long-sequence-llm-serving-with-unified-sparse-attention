@@ -8,12 +8,15 @@ attention work. The fixture stresses retrieval from distant context positions
 so overly aggressive context reduction causes measurable output drift. The
 selection-recall diagnostic verifies that the candidate retained the planted
 distant target pages rather than matching the dense output accidentally.
+A static sink-plus-local sparse baseline is included to verify that simple
+context truncation is not enough to solve the fixture.
 
 ## attention_fidelity_efficiency_8k
 
 Repeats the same test at doubled context length. This checks that the sparse
 attention policy remains accurate when dense attention work grows but the fixed
-selected-token budget stays constant.
+selected-token budget stays constant. The same static sparse baseline is scored
+to keep the additional setting non-trivial.
 
 ## selector_reuse_efficiency
 

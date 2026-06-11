@@ -45,6 +45,16 @@
           "sparse_attention_tokens": 1048576.0,
           "dense_attention_tokens": 1048576.0
         },
+        "streaming_only": {
+          "type": "baseline",
+          "output_cosine": 0.5,
+          "relative_mse": 0.5,
+          "anchor_page_recall": 0.0,
+          "attention_token_reduction": 0.921875,
+          "selector_calls": 0.0,
+          "sparse_attention_tokens": 81920.0,
+          "dense_attention_tokens": 1048576.0
+        },
         "lserve": {
           "type": "proposed",
           "output_cosine": 0.99,
@@ -100,6 +110,16 @@
           "attention_token_reduction": 0.0,
           "selector_calls": 0.0,
           "sparse_attention_tokens": 2097152.0,
+          "dense_attention_tokens": 2097152.0
+        },
+        "streaming_only": {
+          "type": "baseline",
+          "output_cosine": 0.5,
+          "relative_mse": 0.5,
+          "anchor_page_recall": 0.0,
+          "attention_token_reduction": 0.9609375,
+          "selector_calls": 0.0,
+          "sparse_attention_tokens": 81920.0,
           "dense_attention_tokens": 2097152.0
         },
         "lserve": {

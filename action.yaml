@@ -5,4 +5,4 @@ action: submit
 gpus: 0
 test: true
 milestone: method_runs
-notes: "Regenerate scaled LServe attention artifacts after adding gate-based streaming-head selection; run reproduce.sh and validate.py --compare."
+notes: "Regenerate scaled LServe attention artifacts after gate-based head selection and the new streaming-only sparse baseline; run reproduce.sh and validate.py --compare."

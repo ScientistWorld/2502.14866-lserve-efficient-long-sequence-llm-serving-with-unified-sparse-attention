@@ -31,6 +31,13 @@ bash scripts/baseline.sh \
   data/fixtures/synthetic_attention.pt \
   checkpoints/dense_outputs.pt \
   attention_fidelity_efficiency
+bash scripts/baseline.sh \
+  data/fixtures/synthetic_attention.pt \
+  checkpoints/streaming_only_outputs.pt \
+  attention_fidelity_efficiency \
+  streaming_only \
+  checkpoints/dense_outputs.pt \
+  streaming_only
 bash scripts/method.sh \
   data/fixtures/synthetic_attention.pt \
   checkpoints/lserve_outputs.pt \
@@ -46,6 +53,13 @@ bash scripts/baseline.sh \
   data/fixtures/synthetic_attention_8k.pt \
   checkpoints/dense_outputs_8k.pt \
   attention_fidelity_efficiency_8k
+bash scripts/baseline.sh \
+  data/fixtures/synthetic_attention_8k.pt \
+  checkpoints/streaming_only_outputs_8k.pt \
+  attention_fidelity_efficiency_8k \
+  streaming_only \
+  checkpoints/dense_outputs_8k.pt \
+  streaming_only
 bash scripts/method.sh \
   data/fixtures/synthetic_attention_8k.pt \
   checkpoints/lserve_outputs_8k.pt \
