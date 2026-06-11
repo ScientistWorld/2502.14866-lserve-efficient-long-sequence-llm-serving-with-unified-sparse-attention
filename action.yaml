@@ -3,4 +3,4 @@ action: done
 gpus: 0
 test: false
 milestone: secondary_claims
-notes: "Final verification passed after CPU container refresh; workspace is ready as a scaled attention-level research gym."
+notes: "Final audit passed: validate.py --compare succeeds and a sidecar review confirmed secondary_claims for the scaled attention-level LServe gym."
