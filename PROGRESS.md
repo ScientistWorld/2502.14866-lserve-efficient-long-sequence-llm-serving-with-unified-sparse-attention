@@ -2,6 +2,7 @@
 
 ## What Works
 
+- 2026-06-11 continuation audit reset active milestone to `core_claim` pending a fresh job for the new reusable-selector ablation.
 - Continuing audit on 2026-06-11 reset the active milestone to `none` pending a fresh job, but the implementation remains a recognizable reproduction of LServe's attention algorithm rather than a surrogate.
 - 2026-06-11 audit confirmed the workspace is already at `core_claim_plus` from prior completed jobs and validation still passes with the existing artifacts.
 - Paper analysis completed for LServe.
@@ -52,6 +53,7 @@
 
 ## Remaining
 
+- Run the updated `scripts/reproduce.sh` in the container to regenerate 4K, 8K, and selector-reuse scores.
 - Higher milestones would require a much heavier full LLM serving reproduction:
   official CUDA kernels, quantized 7B/8B model weights, and LongBench/RULER
   benchmark runs. The current environment is a scaled attention-level gym.
@@ -59,6 +61,7 @@
 
 ## Issues
 
+- Local login-node Python still lacks PyTorch. A local reproduction attempt failed before computation after removing `scores.json`; the deletion was restored and the next run is being submitted to the container.
 - Local login-node Python does not have PyTorch, so the full script was not run
   locally. This should be resolved by the container setup step.
 - Job `ae55c3ac-d4d` generated the synthetic fixture and dense baseline artifact

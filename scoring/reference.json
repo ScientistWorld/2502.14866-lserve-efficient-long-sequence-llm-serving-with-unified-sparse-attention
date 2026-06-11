@@ -2,7 +2,7 @@
   "experiments": {
     "attention_fidelity_efficiency": {
       "description": "Scaled core-claim reproduction: sparse long-context attention should closely match dense attention while reducing attention-token work. The paper reports preserved LongBench/RULER accuracy with 50% streaming heads and a fixed dynamic KV token budget.",
-      "weight": 0.5,
+      "weight": 0.4,
       "primary_metric": "output_cosine",
       "metrics": {
         "output_cosine": {
@@ -114,9 +114,76 @@
         }
       }
     },
+    "selector_reuse_efficiency": {
+      "description": "Scaled secondary-claim reproduction of Table 6/Figure 14: reusing page-selection decisions should reduce selector invocations by the reuse interval while preserving sparse-attention fidelity.",
+      "weight": 0.2,
+      "primary_metric": "output_cosine",
+      "metrics": {
+        "output_cosine": {
+          "higher_is_better": true,
+          "coefficient": 1.0
+        },
+        "relative_mse": {
+          "higher_is_better": false,
+          "coefficient": -0.5
+        },
+        "anchor_page_recall": {
+          "higher_is_better": true,
+          "coefficient": 0.4
+        },
+        "attention_token_reduction": {
+          "higher_is_better": true,
+          "coefficient": 0.3
+        },
+        "selector_calls": {
+          "higher_is_better": false,
+          "coefficient": -0.6
+        },
+        "sparse_attention_tokens": {
+          "higher_is_better": false,
+          "coefficient": 0.0
+        },
+        "dense_attention_tokens": {
+          "higher_is_better": false,
+          "coefficient": 0.0
+        }
+      },
+      "results": {
+        "dense": {
+          "type": "baseline",
+          "output_cosine": 1.0,
+          "relative_mse": 0.0,
+          "anchor_page_recall": 1.0,
+          "attention_token_reduction": 0.0,
+          "selector_calls": 0.0,
+          "sparse_attention_tokens": 1048576.0,
+          "dense_attention_tokens": 1048576.0
+        },
+        "lserve_reuse1": {
+          "type": "proposed",
+          "output_cosine": 0.99,
+          "relative_mse": 0.05,
+          "anchor_page_recall": 0.99,
+          "attention_token_reduction": 0.5,
+          "selector_calls": 128.0,
+          "sparse_attention_tokens": 106496.0,
+          "dense_attention_tokens": 1048576.0
+        },
+        "lserve_reuse4": {
+          "type": "proposed",
+          "output_cosine": 0.99,
+          "relative_mse": 0.05,
+          "anchor_page_recall": 0.99,
+          "attention_token_reduction": 0.5,
+          "selector_calls": 32.0,
+          "sparse_attention_tokens": 106496.0,
+          "dense_attention_tokens": 1048576.0
+        }
+      }
+    },
     "paper_ruler_64k_accuracy": {
       "description": "Paper-reported RULER 64K accuracy and sparsity settings from Table 3/Table 6, included as reference context for the scaled attention reproduction.",
-      "weight": 0.3,
+      "weight": 0.2,
       "primary_metric": "accuracy",
       "metrics": {
         "accuracy": {

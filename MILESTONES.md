@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim_plus**
+**Current: core_claim**
 
 ## Progress Log
 
@@ -20,5 +20,9 @@
 - Re-audited the paper, implementation, scoring files, and validation output.
 - Confirmed the packaged environment remains usable at `core_claim_plus`; higher milestones would require the full CUDA serving system and 7B/8B benchmark stack.
 
+### [2026-06-11 10:23] - core_claim
+- Continuation audit found that the method and evaluator are real, but the evaluator could not name multiple LServe variants for selector-reuse ablations.
+- Added named candidate scoring and a reusable-selector secondary experiment; submitting a CPU container job to regenerate scores before claiming a higher milestone.
+
 ## Stop Justification
-- Completed at milestone `core_claim_plus`.
+- Pending fresh container run for the added secondary experiment.

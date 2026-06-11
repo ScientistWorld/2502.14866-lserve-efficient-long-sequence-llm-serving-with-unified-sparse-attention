@@ -30,3 +30,9 @@ or evaluating fewer heads or queries.
 Efficiency improvements must be paired with output-fidelity metrics. A method
 that skips more context but drifts far from dense attention should score worse,
 not better.
+
+## Selector Reuse
+
+When comparing selector-reuse variants, keep the fixture, selected-token budget,
+page size, head count, and dense reference fixed. Only the selector recomputation
+schedule may change.

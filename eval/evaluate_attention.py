@@ -62,7 +62,9 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--experiment", default="attention_fidelity_efficiency")
     parser.add_argument("--lserve", default="checkpoints/lserve_outputs.pt")
+    parser.add_argument("--lserve-name", default="lserve")
     parser.add_argument("--dense", default="checkpoints/dense_outputs.pt")
+    parser.add_argument("--dense-name", default="dense")
     parser.add_argument("--scores", default="scoring/scores.json")
     parser.add_argument("--append", action="store_true")
     args = parser.parse_args()
@@ -75,9 +77,9 @@ def main() -> None:
 
     results = scores.setdefault("experiments", {}).setdefault(args.experiment, {"results": {}})
     if args.dense and Path(args.dense).exists():
-        results["results"]["dense"] = score_artifact(args.dense)
+        results["results"][args.dense_name] = score_artifact(args.dense)
     if args.lserve and Path(args.lserve).exists():
-        results["results"]["lserve"] = score_artifact(args.lserve)
+        results["results"][args.lserve_name] = score_artifact(args.lserve)
 
     Path(args.scores).parent.mkdir(parents=True, exist_ok=True)
     scores_path.write_text(json.dumps(scores, indent=2) + "\n")

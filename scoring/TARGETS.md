@@ -17,3 +17,14 @@ outputs while reducing the amount of attention work.
 - **How to run**: execute `bash scripts/reproduce.sh`, or run a candidate that
   writes the same artifact format to `checkpoints/` and then execute
   `bash scripts/evaluate.sh`.
+
+## Secondary: selector_reuse_efficiency
+
+Tests whether a candidate can reduce page-selection overhead while preserving
+the same output fidelity.
+
+- **Benefit metric**: `selector_calls` (lower is better)
+- **Fidelity metrics**: `output_cosine`, `relative_mse`, and
+  `anchor_page_recall`
+- **Constraint metric**: `attention_token_reduction` must remain paired with
+  fidelity so candidates cannot improve overhead by dropping useful context.

@@ -51,3 +51,27 @@ bash scripts/method.sh \
   checkpoints/lserve_outputs_8k.pt \
   attention_fidelity_efficiency_8k \
   checkpoints/dense_outputs_8k.pt
+
+python data/synthetic_attention.py \
+  --output data/fixtures/synthetic_attention_reuse.pt \
+  --seq-len 4096 \
+  --streaming-head-fraction 0.5 \
+  --reuse-interval 4
+bash scripts/baseline.sh \
+  data/fixtures/synthetic_attention_reuse.pt \
+  checkpoints/dense_outputs_reuse.pt \
+  selector_reuse_efficiency
+bash scripts/method.sh \
+  data/fixtures/synthetic_attention_reuse.pt \
+  checkpoints/lserve_outputs_reuse1.pt \
+  selector_reuse_efficiency \
+  checkpoints/dense_outputs_reuse.pt \
+  1 \
+  lserve_reuse1
+bash scripts/method.sh \
+  data/fixtures/synthetic_attention_reuse.pt \
+  checkpoints/lserve_outputs_reuse4.pt \
+  selector_reuse_efficiency \
+  checkpoints/dense_outputs_reuse.pt \
+  4 \
+  lserve_reuse4
