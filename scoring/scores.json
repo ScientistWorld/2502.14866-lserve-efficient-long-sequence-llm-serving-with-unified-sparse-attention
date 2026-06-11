@@ -43,6 +43,37 @@
           "anchor_page_recall": 1.0
         }
       }
+    },
+    "selector_reuse_efficiency": {
+      "results": {
+        "dense": {
+          "output_cosine": 1.0,
+          "relative_mse": 0.0,
+          "attention_token_reduction": 0.0,
+          "sparse_attention_tokens": 1048576.0,
+          "dense_attention_tokens": 1048576.0,
+          "selector_calls": 0.0,
+          "anchor_page_recall": 1.0
+        },
+        "lserve_reuse1": {
+          "output_cosine": 1.0,
+          "relative_mse": 1.256541150139217e-15,
+          "attention_token_reduction": 0.8984375,
+          "sparse_attention_tokens": 106496.0,
+          "dense_attention_tokens": 1048576.0,
+          "selector_calls": 128.0,
+          "anchor_page_recall": 1.0
+        },
+        "lserve_reuse4": {
+          "output_cosine": 1.0,
+          "relative_mse": 1.2567539326776521e-15,
+          "attention_token_reduction": 0.8984375,
+          "sparse_attention_tokens": 106496.0,
+          "dense_attention_tokens": 1048576.0,
+          "selector_calls": 32.0,
+          "anchor_page_recall": 1.0
+        }
+      }
     }
   }
 }
