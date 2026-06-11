@@ -1,6 +1,6 @@
 # The system reads this file after the turn ends.
-action: done
+action: submit
 gpus: 0
-test: false
+test: true
 milestone: secondary_claims
-notes: "Packaged fresh-clone bootstrap: download.sh now regenerates the default synthetic fixture and keep files are tracked."
+notes: "CPU container test: regenerate LServe scaled artifacts, score full/train/test metrics with the hardened evaluator, and run validate.py --compare."

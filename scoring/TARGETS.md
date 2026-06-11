@@ -7,14 +7,14 @@ outputs while reducing the amount of attention work.
 
 - **Reference baseline**: `dense` computes full attention and defines the output
   target.
-- **Sparse baseline**: `streaming_only` applies sink-plus-local attention to all
-  heads. It should reduce work but miss distant retrieval pages, demonstrating
-  that the fixture is not solved by generic static sparsity.
+- **Sparse baseline**: `streaming_only` is a simple fixed-context sparse
+  policy. It should reduce work but miss distant information, demonstrating
+  that the fixture is not solved by generic truncation.
 - **Benefit metric**: `attention_token_reduction` (higher is better)
 - **Fidelity metrics**: `output_cosine` (higher is better), `relative_mse`
   (lower is better)
-- **Selection metric**: `anchor_page_recall` checks whether selected retrieval
-  pages include the planted distant target pages.
+- **Retention metric**: `anchor_page_recall` checks whether the candidate
+  includes the required distant context.
 - **Constraint metric**: `selector_calls` (lower is better for the same reuse
   interval and output quality)
 - **Diagnostics**: `sparse_attention_tokens` and `dense_attention_tokens`

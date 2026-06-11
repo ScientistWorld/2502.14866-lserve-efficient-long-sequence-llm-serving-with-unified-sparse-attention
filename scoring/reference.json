@@ -1,7 +1,8 @@
 {
   "experiments": {
     "attention_fidelity_efficiency": {
-      "description": "Scaled core-claim reproduction: sparse long-context attention should closely match dense attention while reducing attention-token work. The paper reports preserved LongBench/RULER accuracy with 50% streaming heads and a fixed dynamic KV token budget.",
+      "description": "Scaled core-claim reproduction: sparse long-context attention should closely match dense attention while reducing attention-token work.",
+      "notes": "These are scaled synthetic-gym targets, not copied paper table values. The paper reports full LLM benchmark accuracy and hardware latency; this gym replaces wall-clock speed with machine-independent attention-token work and evaluates dense-output fidelity on deterministic fixtures.",
       "weight": 0.5,
       "primary_metric": "output_cosine",
       "metrics": {
@@ -120,7 +121,8 @@
       }
     },
     "attention_fidelity_efficiency_8k": {
-      "description": "Scaled additional setting: the same LServe sparse-attention computation at doubled context length should preserve dense outputs while increasing the attention-token work reduction.",
+      "description": "Scaled additional setting: the sparse long-context attention computation at doubled context length should preserve dense outputs while increasing the attention-token work reduction.",
+      "notes": "These are scaled synthetic-gym targets, not copied paper table values. The 8k fixture preserves the long-context efficiency/fidelity tradeoff while staying small enough for repeatable CPU test jobs.",
       "weight": 0.25,
       "primary_metric": "output_cosine",
       "metrics": {
@@ -239,7 +241,8 @@
       }
     },
     "selector_reuse_efficiency": {
-      "description": "Scaled secondary-claim reproduction of Table 6/Figure 14: reusing page-selection decisions should reduce selector invocations by the reuse interval while preserving sparse-attention fidelity.",
+      "description": "Scaled secondary-claim reproduction: reusing context-choice decisions should reduce auxiliary selector invocations by the reuse interval while preserving sparse-attention fidelity.",
+      "notes": "These are scaled synthetic-gym targets, not copied paper table values. The paper reports serving-system overhead reductions; this gym scores the corresponding machine-independent selector-call count on saved artifacts.",
       "weight": 0.25,
       "primary_metric": "reuse_relative_mse",
       "metrics": {
