@@ -29,4 +29,4 @@
 - Reproduced the scaled 4K and 8K sparse-attention fidelity/work-reduction claims and added the reusable-selector secondary claim: reuse interval 4 preserved fidelity while reducing selector calls from 128 to 32.
 
 ## Stop Justification
-- Completed at milestone `secondary_claims`. Higher milestones would require the full CUDA/PTX LServe serving stack and 7B/8B LongBench/RULER benchmark reproduction.
+- Completed at milestone `secondary_claims`.
