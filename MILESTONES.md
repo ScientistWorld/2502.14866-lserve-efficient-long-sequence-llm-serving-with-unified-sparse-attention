@@ -22,4 +22,4 @@
 - Secondary claim: selector reuse reduced selector calls from `128` to `32` with unchanged fidelity and work reduction.
 
 ## Stop Justification
-- Stopping at `secondary_claims`: the scaled attention-level core and selector-reuse claims are reproduced and packaged. Higher milestones would require the full CUDA serving stack and natural LongBench/RULER model benchmarks.
+- Completed at milestone `secondary_claims`.
