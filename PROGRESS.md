@@ -2,6 +2,11 @@
 
 ## What Works
 
+- 2026-06-11 evaluator hardening: `scripts/evaluate.sh` now emits the full
+  metric set for `scoring/scores.json`, including tail/reuse fidelity,
+  trace-derived token reductions, consistency checks, distant retrieval recall,
+  and selector call rates. This matches the stricter train/test evaluators and
+  prevents the default gym entrypoint from silently omitting constraint metrics.
 - Job `f08d61b6-c16` completed successfully with exit code 0, running `scripts/reproduce.sh` and `python validate.py --compare` inside the container.
 - A 2026-06-11 fidelity audit downgraded the active milestone to `method_runs` pending a fresh job, because the package is a scaled attention-level reproduction rather than the full CUDA serving-system evaluation.
 - Added DuoAttention-style offline head-gate selection so the method chooses low-gate streaming heads by quantile instead of assuming a fixed first-half head order.
