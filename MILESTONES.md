@@ -8,6 +8,11 @@
 - Hardened the default `scripts/evaluate.sh` path so `scoring/scores.json` includes the same trace-derived work, distant retrieval, selector-rate, tail, and reuse-slice metrics as the train/test evaluators.
 - Submitting a CPU container test job to regenerate all artifacts with the stricter evaluator and re-run `validate.py --compare`.
 
+### [2026-06-11 11:12] - secondary_claims
+- Final verification job `9e5064b9-118` completed successfully with exit code 0.
+- `scripts/reproduce.sh`, default evaluation, train/test evaluation, and `python validate.py --compare` all passed in the container.
+- Final verifier confirmed the workspace is ready as a scaled attention-level research gym, with the documented limitation that it does not reproduce the full CUDA/LLM serving benchmark.
+
 ### [2026-06-11 10:35] - method_runs
 - Fidelity audit downgraded the active claim from `secondary_claims` to `method_runs` because the workspace is a scaled attention-level reproduction, not the full CUDA serving-system benchmark.
 - Added DuoAttention-style offline head-gate quantile selection so streaming heads are chosen from gate values instead of fixed head order.

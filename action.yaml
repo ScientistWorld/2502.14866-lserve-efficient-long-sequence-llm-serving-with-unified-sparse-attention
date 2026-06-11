@@ -1,6 +1,6 @@
 # The system reads this file after the turn ends.
-action: submit
+action: done
 gpus: 0
-test: true
+test: false
 milestone: secondary_claims
-notes: "CPU container test: regenerate LServe scaled artifacts, score full/train/test metrics with the hardened evaluator, and run validate.py --compare."
+notes: "Final verification passed after CPU container refresh; workspace is ready as a scaled attention-level research gym."
