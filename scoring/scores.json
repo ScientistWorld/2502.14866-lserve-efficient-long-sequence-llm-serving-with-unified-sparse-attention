@@ -11,9 +11,18 @@
           "selector_calls": 0.0,
           "anchor_page_recall": 1.0
         },
+        "streaming_only": {
+          "output_cosine": 0.49812960624694824,
+          "relative_mse": 0.5101807504026398,
+          "attention_token_reduction": 0.921875,
+          "sparse_attention_tokens": 81920.0,
+          "dense_attention_tokens": 1048576.0,
+          "selector_calls": 0.0,
+          "anchor_page_recall": 0.0
+        },
         "lserve": {
           "output_cosine": 1.0,
-          "relative_mse": 1.2567539326776521e-15,
+          "relative_mse": 1.2838497317724326e-15,
           "attention_token_reduction": 0.8984375,
           "sparse_attention_tokens": 106496.0,
           "dense_attention_tokens": 1048576.0,
@@ -25,7 +34,7 @@
     "attention_fidelity_efficiency_8k": {
       "results": {
         "dense": {
-          "output_cosine": 0.9999999403953552,
+          "output_cosine": 1.0,
           "relative_mse": 0.0,
           "attention_token_reduction": 0.0,
           "sparse_attention_tokens": 2097152.0,
@@ -33,9 +42,18 @@
           "selector_calls": 0.0,
           "anchor_page_recall": 1.0
         },
+        "streaming_only": {
+          "output_cosine": 0.48814621567726135,
+          "relative_mse": 0.49454366062521177,
+          "attention_token_reduction": 0.9609375,
+          "sparse_attention_tokens": 81920.0,
+          "dense_attention_tokens": 2097152.0,
+          "selector_calls": 0.0,
+          "anchor_page_recall": 0.0
+        },
         "lserve": {
-          "output_cosine": 0.9999999403953552,
-          "relative_mse": 3.45763993521088e-15,
+          "output_cosine": 1.0,
+          "relative_mse": 3.471743104958141e-15,
           "attention_token_reduction": 0.94921875,
           "sparse_attention_tokens": 106496.0,
           "dense_attention_tokens": 2097152.0,
@@ -57,7 +75,7 @@
         },
         "lserve_reuse1": {
           "output_cosine": 1.0,
-          "relative_mse": 1.256541150139217e-15,
+          "relative_mse": 1.283850147363328e-15,
           "attention_token_reduction": 0.8984375,
           "sparse_attention_tokens": 106496.0,
           "dense_attention_tokens": 1048576.0,
@@ -66,7 +84,7 @@
         },
         "lserve_reuse4": {
           "output_cosine": 1.0,
-          "relative_mse": 1.2567539326776521e-15,
+          "relative_mse": 1.2838497317724326e-15,
           "attention_token_reduction": 0.8984375,
           "sparse_attention_tokens": 106496.0,
           "dense_attention_tokens": 1048576.0,
