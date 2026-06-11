@@ -4,5 +4,5 @@
 action: submit
 gpus: 0
 test: true
-milestone: method_runs
-notes: "Regenerate the calibrated synthetic attention fixture, run dense and LServe artifacts, evaluate fidelity/work reduction including anchor page recall, and validate scores."
+milestone: none
+notes: "Continuation audit reset milestone to none. Regenerate the calibrated synthetic attention fixture, run dense and LServe artifacts, evaluate fidelity/work reduction including anchor page recall, and validate scores."

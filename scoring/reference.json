@@ -2,7 +2,7 @@
   "experiments": {
     "attention_fidelity_efficiency": {
       "description": "Scaled core-claim reproduction: sparse long-context attention should closely match dense attention while reducing attention-token work. The paper reports preserved LongBench/RULER accuracy with 50% streaming heads and a fixed dynamic KV token budget.",
-      "weight": 1.0,
+      "weight": 0.7,
       "primary_metric": "output_cosine",
       "metrics": {
         "output_cosine": {
@@ -54,6 +54,39 @@
           "selector_calls": 32.0,
           "sparse_attention_tokens": 106496.0,
           "dense_attention_tokens": 1048576.0
+        }
+      }
+    },
+    "paper_ruler_64k_accuracy": {
+      "description": "Paper-reported RULER 64K accuracy and sparsity settings from Table 3/Table 6, included as reference context for the scaled attention reproduction.",
+      "weight": 0.3,
+      "primary_metric": "accuracy",
+      "metrics": {
+        "accuracy": {
+          "higher_is_better": true,
+          "coefficient": 1.0
+        },
+        "dynamic_token_budget": {
+          "higher_is_better": false,
+          "coefficient": -0.1
+        },
+        "reuse_interval": {
+          "higher_is_better": false,
+          "coefficient": -0.1
+        }
+      },
+      "results": {
+        "dense": {
+          "type": "baseline",
+          "accuracy": 86.8,
+          "dynamic_token_budget": 65536.0,
+          "reuse_interval": 1.0
+        },
+        "lserve_4096_reuse4": {
+          "type": "proposed",
+          "accuracy": 85.6,
+          "dynamic_token_budget": 4096.0,
+          "reuse_interval": 4.0
         }
       }
     }

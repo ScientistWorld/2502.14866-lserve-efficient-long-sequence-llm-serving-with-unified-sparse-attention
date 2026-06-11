@@ -2,6 +2,7 @@
 
 ## What Works
 
+- Continuing audit on 2026-06-11 reset the active milestone to `none` pending a fresh job, but the implementation remains a recognizable reproduction of LServe's attention algorithm rather than a surrogate.
 - Paper analysis completed for LServe.
 - Added a scaled PyTorch implementation of the paper's attention-level method:
   static streaming heads, hierarchical logical/physical page scoring, top-K
@@ -34,7 +35,7 @@
 
 ## Remaining
 
-- Rerun after fixing the fixture locality and anchor-strength assumptions.
+- Rerun after fixing the fixture locality, anchor-strength, and reference-bookkeeping assumptions.
 - If output fidelity remains poor, use `anchor_page_recall` and selected-page
   traces to distinguish missed-page failures from fixture calibration issues.
 

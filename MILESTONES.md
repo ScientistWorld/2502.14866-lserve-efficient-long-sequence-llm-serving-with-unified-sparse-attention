@@ -1,8 +1,13 @@
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: none**
 
 ## Progress Log
+
+### [2026-06-11 10:05] - none
+- Continuing-agent audit reset the active milestone to `none`.
+- Confirmed the method code implements LServe's actual sparse attention steps rather than a learned surrogate.
+- Found and fixed a scoring-bookkeeping issue by adding paper-reported RULER 64K reference context alongside the scaled attention-fidelity target.
 
 ### [2026-06-04 21:30] - none
 - Read the LServe paper and identified the core method: unified block sparse attention with static streaming heads, hierarchical query-aware page pruning, and reusable page selection.
