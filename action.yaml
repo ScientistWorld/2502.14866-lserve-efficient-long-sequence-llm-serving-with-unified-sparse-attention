@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: done
-gpus: 0
+action: pending
+gpus: 1
 test: false
-milestone: secondary_claims
-notes: "Job f08d61b6-c16 completed successfully. Reproduced scaled LServe core claim at 4K/8K and secondary reusable-selector claim with 4x fewer selector calls at unchanged fidelity."
+milestone: core_claim_plus
+notes: ""
