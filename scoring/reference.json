@@ -241,7 +241,7 @@
     "selector_reuse_efficiency": {
       "description": "Scaled secondary-claim reproduction of Table 6/Figure 14: reusing page-selection decisions should reduce selector invocations by the reuse interval while preserving sparse-attention fidelity.",
       "weight": 0.25,
-      "primary_metric": "output_cosine",
+      "primary_metric": "selector_calls",
       "metrics": {
         "output_cosine": {
           "higher_is_better": true,
