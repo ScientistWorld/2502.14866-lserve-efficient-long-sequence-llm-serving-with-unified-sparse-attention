@@ -2,6 +2,8 @@
 
 ## What Works
 
+- Job `f08d61b6-c16` completed successfully with exit code 0, running `scripts/reproduce.sh` and `python validate.py --compare` inside the container.
+- The workspace now reaches `secondary_claims`: in addition to the 4K/8K sparse-attention experiments, it scores the reusable page-selection ablation.
 - 2026-06-11 continuation audit reset active milestone to `core_claim` pending a fresh job for the new reusable-selector ablation.
 - Continuing audit on 2026-06-11 reset the active milestone to `none` pending a fresh job, but the implementation remains a recognizable reproduction of LServe's attention algorithm rather than a surrogate.
 - 2026-06-11 audit confirmed the workspace is already at `core_claim_plus` from prior completed jobs and validation still passes with the existing artifacts.
@@ -50,10 +52,18 @@
   - This reaches `core_claim_plus` because the same LServe computation works on
     an additional context length and shows the fixed-budget attention-work
     reduction improving as dense context length grows.
+- Job `f08d61b6-c16` added the selector-reuse secondary claim:
+  - `lserve_reuse1`: `output_cosine=1.0`, `relative_mse=1.26e-15`,
+    `anchor_page_recall=1.0`, `attention_token_reduction=0.898`,
+    `selector_calls=128`
+  - `lserve_reuse4`: `output_cosine=1.0`, `relative_mse=1.26e-15`,
+    `anchor_page_recall=1.0`, `attention_token_reduction=0.898`,
+    `selector_calls=32`
+  - This reproduces the paper's reusable page-selection claim at scaled
+    attention level: selector overhead is reduced by 4x without fidelity loss.
 
 ## Remaining
 
-- Run the updated `scripts/reproduce.sh` in the container to regenerate 4K, 8K, and selector-reuse scores.
 - Higher milestones would require a much heavier full LLM serving reproduction:
   official CUDA kernels, quantized 7B/8B model weights, and LongBench/RULER
   benchmark runs. The current environment is a scaled attention-level gym.

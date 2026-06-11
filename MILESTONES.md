@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: secondary_claims**
 
 ## Progress Log
 
@@ -24,5 +24,9 @@
 - Continuation audit found that the method and evaluator are real, but the evaluator could not name multiple LServe variants for selector-reuse ablations.
 - Added named candidate scoring and a reusable-selector secondary experiment; submitting a CPU container job to regenerate scores before claiming a higher milestone.
 
+### [2026-06-11 10:32] - secondary_claims
+- Job `f08d61b6-c16` completed successfully in the container and regenerated all scores.
+- Reproduced the scaled 4K and 8K sparse-attention fidelity/work-reduction claims and added the reusable-selector secondary claim: reuse interval 4 preserved fidelity while reducing selector calls from 128 to 32.
+
 ## Stop Justification
-- Pending fresh container run for the added secondary experiment.
+- Completed at milestone `secondary_claims`. Higher milestones would require the full CUDA/PTX LServe serving stack and 7B/8B LongBench/RULER benchmark reproduction.
