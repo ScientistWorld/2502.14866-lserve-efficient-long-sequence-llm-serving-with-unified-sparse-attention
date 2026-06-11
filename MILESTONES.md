@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: secondary_claims**
 
 ## Progress Log
 
@@ -9,10 +9,17 @@
 - Added DuoAttention-style offline head-gate quantile selection so streaming heads are chosen from gate values instead of fixed head order.
 - Submitting a fresh container job to regenerate artifacts and reassess whether the scaled attention gym can support a defensible core claim.
 
-### [2026-06-11 11:20] - method_runs
+### [2026-06-11 10:20] - method_runs
 - Continuation audit found that the implementation is a real scaled LServe attention reproduction, but the latest completed job predates the gate-selection change.
 - Added a static streaming-only sparse baseline to demonstrate the synthetic fixture is not solved by generic sink-plus-local sparsity.
 - Submitting a fresh container job to regenerate all artifacts, score the new baseline, and validate the package.
 
+### [2026-06-11 10:26] - secondary_claims
+- Job `f9686c0b-7a2` completed successfully in the container and regenerated all scored artifacts.
+- Core claim: LServe matched dense attention on the 4K fixture with `output_cosine=1.0`, `relative_mse=1.28e-15`, `anchor_page_recall=1.0`, and `attention_token_reduction=0.898`.
+- Core-plus setting: the 8K fixture also matched dense attention with `output_cosine=1.0`, `relative_mse=3.47e-15`, `anchor_page_recall=1.0`, and `attention_token_reduction=0.949`.
+- Non-trivial sparse baseline check: `streaming_only` reduced work more aggressively but failed distant retrieval (`anchor_page_recall=0.0`, `output_cosine≈0.49`).
+- Secondary claim: selector reuse reduced selector calls from `128` to `32` with unchanged fidelity and work reduction.
+
 ## Stop Justification
-- Not stopped. A fresh validation job is being submitted after fidelity improvements.
+- Stopping at `secondary_claims`: the scaled attention-level core and selector-reuse claims are reproduced and packaged. Higher milestones would require the full CUDA serving stack and natural LongBench/RULER model benchmarks.

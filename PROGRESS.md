@@ -67,18 +67,31 @@
     `selector_calls=32`
   - This reproduces the paper's reusable page-selection claim at scaled
     attention level: selector overhead is reduced by 4x without fidelity loss.
-- The next job will regenerate these artifacts after adding gate-based head
-  selection and the new streaming-only sparse baseline. Until that job finishes,
-  the active milestone is conservatively `method_runs`.
+- Job `f9686c0b-7a2` regenerated the artifacts after gate-based head selection
+  and the streaming-only sparse baseline:
+  - 4K `streaming_only`: `output_cosine=0.498`,
+    `relative_mse=0.510`, `anchor_page_recall=0.0`,
+    `attention_token_reduction=0.922`
+  - 4K `lserve`: `output_cosine=1.0`, `relative_mse=1.28e-15`,
+    `anchor_page_recall=1.0`, `attention_token_reduction=0.898`
+  - 8K `streaming_only`: `output_cosine=0.488`,
+    `relative_mse=0.495`, `anchor_page_recall=0.0`,
+    `attention_token_reduction=0.961`
+  - 8K `lserve`: `output_cosine=1.0`, `relative_mse=3.47e-15`,
+    `anchor_page_recall=1.0`, `attention_token_reduction=0.949`
+  - Selector reuse remained intact: `lserve_reuse1` made `128` selector calls,
+    while `lserve_reuse4` made `32`, with unchanged output fidelity.
+  - This restores `secondary_claims` for the scaled attention-level
+    reproduction.
 
 ## Remaining
 
 - Higher milestones would require a much heavier full LLM serving reproduction:
   official CUDA kernels, quantized 7B/8B model weights, and LongBench/RULER
   benchmark runs. The current environment is a scaled attention-level gym.
-- The immediate next step is the fresh container job that regenerates artifacts
-  after the audit fixes. After that, the next meaningful expansion is the full
-  serving-system reproduction.
+- The next meaningful expansion is the full serving-system reproduction:
+  official CUDA kernels, quantized model weights, and natural LongBench/RULER
+  benchmark runs.
 
 ## Issues
 

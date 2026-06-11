@@ -1,8 +1,6 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: submit
-gpus: 0
-test: true
-milestone: method_runs
-notes: "Regenerate scaled LServe attention artifacts after gate-based head selection and the new streaming-only sparse baseline; run reproduce.sh and validate.py --compare."
+action: done
+milestone: secondary_claims
+notes: "Reproduced scaled LServe attention core, 8K extension, non-trivial sparse baseline contrast, and selector-reuse secondary claim; validate.py --compare passes after job f9686c0b-7a2."
