@@ -49,7 +49,8 @@ def main() -> None:
         },
         path,
     )
-    print(json.dumps({"output": str(path), **stats}, indent=2))
+    printable_stats = {k: v for k, v in stats.items() if k != "selected_pages_trace"}
+    print(json.dumps({"output": str(path), **printable_stats}, indent=2))
 
 
 if __name__ == "__main__":

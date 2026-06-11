@@ -19,12 +19,35 @@ set -e
 cd /home/user
 
 bash scripts/download.sh
+
+rm -f scoring/scores.json
+
 python data/synthetic_attention.py \
   --output data/fixtures/synthetic_attention.pt \
+  --seq-len 4096 \
   --streaming-head-fraction 0.5 \
   --reuse-interval 4
-bash scripts/baseline.sh
-bash scripts/method.sh
-# e.g.:
-#   bash scripts/baseline.sh
-#   bash scripts/method.sh
+bash scripts/baseline.sh \
+  data/fixtures/synthetic_attention.pt \
+  checkpoints/dense_outputs.pt \
+  attention_fidelity_efficiency
+bash scripts/method.sh \
+  data/fixtures/synthetic_attention.pt \
+  checkpoints/lserve_outputs.pt \
+  attention_fidelity_efficiency \
+  checkpoints/dense_outputs.pt
+
+python data/synthetic_attention.py \
+  --output data/fixtures/synthetic_attention_8k.pt \
+  --seq-len 8192 \
+  --streaming-head-fraction 0.5 \
+  --reuse-interval 4
+bash scripts/baseline.sh \
+  data/fixtures/synthetic_attention_8k.pt \
+  checkpoints/dense_outputs_8k.pt \
+  attention_fidelity_efficiency_8k
+bash scripts/method.sh \
+  data/fixtures/synthetic_attention_8k.pt \
+  checkpoints/lserve_outputs_8k.pt \
+  attention_fidelity_efficiency_8k \
+  checkpoints/dense_outputs_8k.pt

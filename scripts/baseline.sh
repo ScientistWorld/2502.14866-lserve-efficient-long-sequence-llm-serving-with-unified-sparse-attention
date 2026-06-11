@@ -11,14 +11,22 @@
 # You can decide what this baseline script should do yourself.
 #
 # Usage:
-#   bash scripts/baseline.sh <name>
+#   bash scripts/baseline.sh [fixture] [output] [experiment]
 
 set -e
 
 cd /home/user
 
-python -m baseline.run_dense \
-  --fixture data/fixtures/synthetic_attention.pt \
-  --output checkpoints/dense_outputs.pt
+FIXTURE=${1:-data/fixtures/synthetic_attention.pt}
+OUTPUT=${2:-checkpoints/dense_outputs.pt}
+EXPERIMENT=${3:-attention_fidelity_efficiency}
 
-bash scripts/evaluate.sh
+python -m baseline.run_dense \
+  --fixture "$FIXTURE" \
+  --output "$OUTPUT"
+
+bash scripts/evaluate.sh \
+  --experiment "$EXPERIMENT" \
+  --dense "$OUTPUT" \
+  --lserve "" \
+  --append

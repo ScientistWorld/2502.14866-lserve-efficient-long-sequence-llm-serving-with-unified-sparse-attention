@@ -4,5 +4,5 @@
 action: submit
 gpus: 0
 test: true
-milestone: none
-notes: "Continuation audit reset milestone to none. Regenerate the calibrated synthetic attention fixture, run dense and LServe artifacts, evaluate fidelity/work reduction including anchor page recall, and validate scores."
+milestone: core_claim
+notes: "Core claim was validated by job d209c6b0-736. Run the expanded reproduction with both 4K and 8K synthetic attention settings to test core_claim_plus."

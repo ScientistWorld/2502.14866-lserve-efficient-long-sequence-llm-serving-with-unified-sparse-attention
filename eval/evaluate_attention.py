@@ -60,22 +60,27 @@ def _anchor_page_recall(artifact: dict) -> float | None:
 
 def main() -> None:
     parser = argparse.ArgumentParser()
+    parser.add_argument("--experiment", default="attention_fidelity_efficiency")
     parser.add_argument("--lserve", default="checkpoints/lserve_outputs.pt")
     parser.add_argument("--dense", default="checkpoints/dense_outputs.pt")
     parser.add_argument("--scores", default="scoring/scores.json")
+    parser.add_argument("--append", action="store_true")
     args = parser.parse_args()
 
-    results: dict[str, dict[str, dict[str, float]]] = {
-        "attention_fidelity_efficiency": {"results": {}}
-    }
-    if Path(args.dense).exists():
-        results["attention_fidelity_efficiency"]["results"]["dense"] = score_artifact(args.dense)
-    if Path(args.lserve).exists():
-        results["attention_fidelity_efficiency"]["results"]["lserve"] = score_artifact(args.lserve)
+    scores_path = Path(args.scores)
+    if args.append and scores_path.exists():
+        scores = json.loads(scores_path.read_text())
+    else:
+        scores = {"experiments": {}}
 
-    scores = {"experiments": results}
+    results = scores.setdefault("experiments", {}).setdefault(args.experiment, {"results": {}})
+    if args.dense and Path(args.dense).exists():
+        results["results"]["dense"] = score_artifact(args.dense)
+    if args.lserve and Path(args.lserve).exists():
+        results["results"]["lserve"] = score_artifact(args.lserve)
+
     Path(args.scores).parent.mkdir(parents=True, exist_ok=True)
-    Path(args.scores).write_text(json.dumps(scores, indent=2) + "\n")
+    scores_path.write_text(json.dumps(scores, indent=2) + "\n")
     print(json.dumps(scores, indent=2))
 
 

@@ -1,6 +1,6 @@
 # Evaluation Targets
 
-## Primary: attention_fidelity_efficiency
+## Primary: attention_fidelity_efficiency and attention_fidelity_efficiency_8k
 
 Tests whether a candidate long-context serving method preserves dense-attention
 outputs while reducing the amount of attention work.

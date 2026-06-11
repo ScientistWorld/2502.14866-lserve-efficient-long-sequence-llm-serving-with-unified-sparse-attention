@@ -1,8 +1,14 @@
 # Reproduction Milestones
 
-**Current: none**
+**Current: core_claim**
 
 ## Progress Log
+
+### [2026-06-11 10:12] - core_claim
+- Job `d209c6b0-736` completed successfully in the compute container.
+- Dense and LServe artifacts were regenerated from the calibrated fixture.
+- LServe matched dense attention (`output_cosine=1.0`, `relative_mse=1.26e-15`, `anchor_page_recall=1.0`) while reducing attention-token work by 89.8% with 50% streaming heads, hierarchical page selection, and reuse interval 4.
+- Added an 8K-context follow-up setting to test the same fixed-budget sparse-attention claim beyond the minimum.
 
 ### [2026-06-11 10:05] - none
 - Continuing-agent audit reset the active milestone to `none`.
@@ -24,4 +30,4 @@
 - Prepared a CPU test job to regenerate dense/LServe artifacts and reassess the core claim.
 
 ## Stop Justification
-- Completed at milestone `method_runs`.
+- Current validated milestone is `core_claim`; a follow-up job is queued to test `core_claim_plus`.

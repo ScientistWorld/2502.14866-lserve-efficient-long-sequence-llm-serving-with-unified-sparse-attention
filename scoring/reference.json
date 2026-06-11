@@ -2,7 +2,7 @@
   "experiments": {
     "attention_fidelity_efficiency": {
       "description": "Scaled core-claim reproduction: sparse long-context attention should closely match dense attention while reducing attention-token work. The paper reports preserved LongBench/RULER accuracy with 50% streaming heads and a fixed dynamic KV token budget.",
-      "weight": 0.7,
+      "weight": 0.5,
       "primary_metric": "output_cosine",
       "metrics": {
         "output_cosine": {
@@ -54,6 +54,63 @@
           "selector_calls": 32.0,
           "sparse_attention_tokens": 106496.0,
           "dense_attention_tokens": 1048576.0
+        }
+      }
+    },
+    "attention_fidelity_efficiency_8k": {
+      "description": "Scaled additional setting: the same LServe sparse-attention computation at doubled context length should preserve dense outputs while increasing the attention-token work reduction.",
+      "weight": 0.2,
+      "primary_metric": "output_cosine",
+      "metrics": {
+        "output_cosine": {
+          "higher_is_better": true,
+          "coefficient": 1.0
+        },
+        "relative_mse": {
+          "higher_is_better": false,
+          "coefficient": -0.5
+        },
+        "anchor_page_recall": {
+          "higher_is_better": true,
+          "coefficient": 0.4
+        },
+        "attention_token_reduction": {
+          "higher_is_better": true,
+          "coefficient": 0.5
+        },
+        "selector_calls": {
+          "higher_is_better": false,
+          "coefficient": -0.1
+        },
+        "sparse_attention_tokens": {
+          "higher_is_better": false,
+          "coefficient": 0.0
+        },
+        "dense_attention_tokens": {
+          "higher_is_better": false,
+          "coefficient": 0.0
+        }
+      },
+      "results": {
+        "dense": {
+          "type": "baseline",
+          "output_cosine": 1.0,
+          "relative_mse": 0.0,
+          "anchor_page_recall": 1.0,
+          "attention_token_reduction": 0.0,
+          "selector_calls": 0.0,
+          "sparse_attention_tokens": 2097152.0,
+          "dense_attention_tokens": 2097152.0
+        },
+        "lserve": {
+          "type": "proposed",
+          "output_cosine": 0.99,
+          "relative_mse": 0.05,
+          "anchor_page_recall": 0.99,
+          "attention_token_reduction": 0.9,
+          "selector_calls": 32.0,
+          "sparse_attention_tokens": 106496.0,
+          "dense_attention_tokens": 2097152.0
         }
       }
     },

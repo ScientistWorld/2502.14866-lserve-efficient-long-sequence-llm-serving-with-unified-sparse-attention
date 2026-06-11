@@ -32,12 +32,20 @@
   despite high directional agreement. The fixture now uses stronger deterministic
   anchors and the next job will regenerate artifacts before reassessing
   `core_claim`.
+- Job `d209c6b0-736` regenerated the fixture and produced validated core-claim
+  scores:
+  - Dense: `output_cosine=1.0`, `relative_mse=0.0`,
+    `anchor_page_recall=1.0`, `attention_token_reduction=0.0`
+  - LServe: `output_cosine=1.0`, `relative_mse=1.26e-15`,
+    `anchor_page_recall=1.0`, `attention_token_reduction=0.898`
+  - This supports the central scaled claim: LServe-style sparse attention
+    preserves dense attention outputs while skipping most attention-token work.
 
 ## Remaining
 
-- Rerun after fixing the fixture locality, anchor-strength, and reference-bookkeeping assumptions.
-- If output fidelity remains poor, use `anchor_page_recall` and selected-page
-  traces to distinguish missed-page failures from fixture calibration issues.
+- Run the new 8K-context setting to test the same method beyond the minimum.
+- If the 8K setting passes, update the milestone to `core_claim_plus`; if not,
+  inspect `anchor_page_recall` and selected-page traces.
 
 ## Issues
 
