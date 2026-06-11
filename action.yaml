@@ -3,4 +3,4 @@ action: submit
 gpus: 0
 test: false
 milestone: secondary_claims
-notes: "Run evaluate_{train,test}.sh against saved final artifacts and populate split scores."
+notes: "Retry split scoring with corrected evaluator invocation; populate scores_{train,test}.json."
