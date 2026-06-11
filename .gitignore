@@ -1,5 +1,6 @@
 # Large files — do not commit (applies everywhere, including tmp/)
-checkpoints/
+checkpoints/*
+!checkpoints/.gitkeep
 *.pt
 *.pth
 *.ckpt
@@ -27,7 +28,7 @@ checkpoints/
 # Files too large for git: public fetched data (datasets, weights) and
 # agent-generated data that exceeds git's size limit. Repopulated from
 # scratch by scripts/download.sh. Everything else under data/ IS tracked.
-data/downloads/
+data/downloads/*
 !data/downloads/.gitkeep
 
 # Container artifacts (multi-GB)
@@ -69,7 +70,8 @@ docker_*.tar.xz
 trajectory/
 .empty_*/
 outputs/
-logs/
+logs/*
+!logs/.gitkeep
 .venv/
 venv/
 env/
