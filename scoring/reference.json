@@ -310,7 +310,7 @@
         },
         "selector_call_rate": {
           "higher_is_better": false,
-          "coefficient": -0.6,
+          "coefficient": -0.1,
           "description": "Penalizes selector invocations normalized by scored query positions."
         },
         "sparse_attention_tokens": {

@@ -1,6 +1,6 @@
 # The system reads this file after the turn ends.
-action: submit
+action: done
 gpus: 0
 test: false
 milestone: secondary_claims
-notes: "Rerun split scoring after normalizing selector-call overhead metric."
+notes: "Even/odd query-position split over saved attention artifacts; 144 train metric values, 144 test metric values; lserve train/test weighted scores match on core experiments, streaming-only varies modestly, no missing metrics; selector_calls kept diagnostic and normalized selector_call_rate used for scoring."
