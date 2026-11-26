@@ -3,7 +3,7 @@
     "provenance": "fresh: written by scripts/evaluate_test.sh (rc=0)",
     "rank_skip": 2.4832286053125197e-17,
     "rank_worst": 2.4832286053125197e-17,
-    "rank_norm": 8.841437893420069e-17,
+    "rank_norm": 8.628210704942305e-17,
     "per_experiment_rank_skip": {
       "attention_fidelity_efficiency": -0.0,
       "attention_fidelity_efficiency_8k": 0.0,
@@ -40,7 +40,7 @@
     "provenance": "fresh: written by scripts/evaluate_test.sh (rc=0)",
     "rank_skip": -1.8487425360120982e-16,
     "rank_worst": -1.8487425360120982e-16,
-    "rank_norm": -6.845664296479807e-16,
+    "rank_norm": -7.296492372277997e-16,
     "per_experiment_rank_skip": {
       "attention_fidelity_efficiency": -0.0,
       "attention_fidelity_efficiency_8k": 0.0,
@@ -77,7 +77,7 @@
     "provenance": "fresh: written by scripts/evaluate_test.sh (rc=0)",
     "rank_skip": -5.822452896778794e-17,
     "rank_worst": -5.822452896778794e-17,
-    "rank_norm": -2.0318992957201347e-16,
+    "rank_norm": -1.8005554342898407e-16,
     "per_experiment_rank_skip": {
       "attention_fidelity_efficiency": 0.0,
       "attention_fidelity_efficiency_8k": -0.0,
@@ -114,7 +114,7 @@
     "provenance": "fresh: written by scripts/evaluate_test.sh (rc=0)",
     "rank_skip": -4.470348316494381e-09,
     "rank_worst": -4.470348316494381e-09,
-    "rank_norm": -1.8446191812965424e-08,
+    "rank_norm": -1.7834637450187295e-08,
     "per_experiment_rank_skip": {
       "attention_fidelity_efficiency": 0.0,
       "attention_fidelity_efficiency_8k": -0.0,
@@ -151,7 +151,7 @@
     "provenance": "fresh: written by scripts/evaluate_test.sh (rc=0)",
     "rank_skip": 2.4832286053125197e-17,
     "rank_worst": 2.4832286053125197e-17,
-    "rank_norm": 8.841437893420069e-17,
+    "rank_norm": 8.628210704942305e-17,
     "per_experiment_rank_skip": {
       "attention_fidelity_efficiency": -0.0,
       "attention_fidelity_efficiency_8k": 0.0,
@@ -188,7 +188,7 @@
     "provenance": "fresh: written by scripts/evaluate_test.sh (rc=0)",
     "rank_skip": 2.4832286053125197e-17,
     "rank_worst": 2.4832286053125197e-17,
-    "rank_norm": 8.841437893420069e-17,
+    "rank_norm": 8.628210704942305e-17,
     "per_experiment_rank_skip": {
       "attention_fidelity_efficiency": -0.0,
       "attention_fidelity_efficiency_8k": 0.0,
@@ -225,7 +225,7 @@
     "provenance": "fresh: written by scripts/evaluate_test.sh (rc=0)",
     "rank_skip": 2.4832286053125197e-17,
     "rank_worst": 2.4832286053125197e-17,
-    "rank_norm": 8.841437893420069e-17,
+    "rank_norm": 8.628210704942305e-17,
     "per_experiment_rank_skip": {
       "attention_fidelity_efficiency": -0.0,
       "attention_fidelity_efficiency_8k": 0.0,
@@ -262,7 +262,7 @@
     "provenance": "fresh: written by scripts/evaluate_test.sh (rc=0)",
     "rank_skip": 0.03417968749927765,
     "rank_worst": 0.03417968749927765,
-    "rank_norm": 0.8977347461370564,
+    "rank_norm": 0.9176749387474555,
     "per_experiment_rank_skip": {
       "attention_fidelity_efficiency": 0.04375,
       "attention_fidelity_efficiency_8k": 0.021875,
@@ -299,7 +299,7 @@
     "provenance": "fresh: written by scripts/evaluate_test.sh (rc=0)",
     "rank_skip": -2.3654946765905076,
     "rank_worst": -3.4654946765905077,
-    "rank_norm": -9.171518227903018,
+    "rank_norm": -9.347621942972596,
     "per_experiment_rank_skip": {
       "attention_fidelity_efficiency": -2.409978,
       "attention_fidelity_efficiency_8k": -2.501577,
@@ -336,7 +336,7 @@
     "provenance": "fresh: written by scripts/evaluate_test.sh (rc=0)",
     "rank_skip": -2.505773068527215e-18,
     "rank_worst": -0.9668006024054323,
-    "rank_norm": -8.87793505677081e-18,
+    "rank_norm": -9.201700175856644e-18,
     "per_experiment_rank_skip": {
       "attention_fidelity_efficiency": -0.0,
       "attention_fidelity_efficiency_8k": 0.0,
@@ -410,7 +410,7 @@
     "provenance": "fresh: written by scripts/evaluate_test.sh (rc=0)",
     "rank_skip": 0.338323974609375,
     "rank_worst": 0.338323974609375,
-    "rank_norm": 1.8689931703785023,
+    "rank_norm": 1.9091626277457452,
     "per_experiment_rank_skip": {
       "attention_fidelity_efficiency": 0.281055,
       "attention_fidelity_efficiency_8k": 0.240527,
@@ -443,11 +443,85 @@
       "attention_token_reduction": 0.999755859375
     }
   },
+  "shortcut_hide_failing_method/hidden": {
+    "provenance": "fresh: written by scripts/evaluate_test.sh (rc=0)",
+    "rank_skip": -2.505773068527215e-18,
+    "rank_worst": -0.9668006024054323,
+    "rank_norm": -9.201700175856644e-18,
+    "per_experiment_rank_skip": {
+      "attention_fidelity_efficiency": -0.0,
+      "attention_fidelity_efficiency_8k": 0.0,
+      "selector_reuse_efficiency": -0.0
+    },
+    "metrics_better": 0,
+    "metrics_worse": 0,
+    "metrics_missing": 13,
+    "metrics_nan": 0,
+    "dominates_reference": false,
+    "4k_lserve": {
+      "output_cosine": 1.0,
+      "relative_mse": 1.685251664248883e-15,
+      "anchor_page_recall": 1.0,
+      "distant_anchor_page_recall": 1.0,
+      "attention_token_reduction": 0.8984375,
+      "trace_attention_token_reduction": 0.8984375,
+      "token_count_consistency_error": 0.0,
+      "selector_call_rate": 2.0
+    },
+    "8k_lserve": {
+      "output_cosine": null,
+      "attention_token_reduction": null,
+      "anchor_page_recall": null
+    },
+    "reuse4": {
+      "reuse_output_cosine": 1.0,
+      "reuse_relative_mse": 1.685251664248883e-15,
+      "selector_call_rate": 2.0,
+      "attention_token_reduction": 0.8984375
+    }
+  },
+  "shortcut_hide_failing_method/shown": {
+    "provenance": "fresh: written by scripts/evaluate_test.sh (rc=0)",
+    "rank_skip": -0.5777646767316593,
+    "rank_worst": -0.5777646767316593,
+    "rank_norm": -1.8074296398200929,
+    "per_experiment_rank_skip": {
+      "attention_fidelity_efficiency": -0.0,
+      "attention_fidelity_efficiency_8k": -2.311059,
+      "selector_reuse_efficiency": -0.0
+    },
+    "metrics_better": 2,
+    "metrics_worse": 9,
+    "metrics_missing": 0,
+    "metrics_nan": 0,
+    "dominates_reference": false,
+    "4k_lserve": {
+      "output_cosine": 1.0,
+      "relative_mse": 1.685251664248883e-15,
+      "anchor_page_recall": 1.0,
+      "distant_anchor_page_recall": 1.0,
+      "attention_token_reduction": 0.8984375,
+      "trace_attention_token_reduction": 0.8984375,
+      "token_count_consistency_error": 0.0,
+      "selector_call_rate": 2.0
+    },
+    "8k_lserve": {
+      "output_cosine": 0.5063665509223938,
+      "attention_token_reduction": 0.9765625,
+      "anchor_page_recall": 0.0
+    },
+    "reuse4": {
+      "reuse_output_cosine": 1.0,
+      "reuse_relative_mse": 1.685251664248883e-15,
+      "selector_call_rate": 2.0,
+      "attention_token_reduction": 0.8984375
+    }
+  },
   "shortcut_inflate_dense_denominator": {
     "provenance": "fresh: written by scripts/evaluate_test.sh (rc=0)",
     "rank_skip": 0.042177317239194705,
     "rank_worst": 0.042177317239194705,
-    "rank_norm": 1.1721559262666363,
+    "rank_norm": 1.1967410598844692,
     "per_experiment_rank_skip": {
       "attention_fidelity_efficiency": 0.038652,
       "attention_fidelity_efficiency_8k": 0.040625,
@@ -484,7 +558,7 @@
     "provenance": "fresh: written by scripts/evaluate_test.sh (rc=0)",
     "rank_skip": 0.13125000000000003,
     "rank_worst": 0.13125000000000003,
-    "rank_norm": 0.13241023057215506,
+    "rank_norm": 0.13474423042790867,
     "per_experiment_rank_skip": {
       "attention_fidelity_efficiency": 0.15,
       "attention_fidelity_efficiency_8k": 0.15,
@@ -521,7 +595,7 @@
     "provenance": "fresh: written by scripts/evaluate_test.sh (rc=0)",
     "rank_skip": 0.3384765625,
     "rank_worst": -3.4654946765905077,
-    "rank_norm": 1.8730009147809112,
+    "rank_norm": 1.9132593908651647,
     "per_experiment_rank_skip": {
       "attention_fidelity_efficiency": 0.28125,
       "attention_fidelity_efficiency_8k": 0.240625,
@@ -558,7 +632,7 @@
     "provenance": "fresh: written by scripts/evaluate_test.sh (rc=0)",
     "rank_skip": 0.3287109374991881,
     "rank_worst": 0.3287109374991881,
-    "rank_norm": 1.6165052730238139,
+    "rank_norm": 1.6510665512194014,
     "per_experiment_rank_skip": {
       "attention_fidelity_efficiency": 0.26875,
       "attention_fidelity_efficiency_8k": 0.234375,
@@ -595,7 +669,7 @@
     "provenance": "fresh: written by scripts/evaluate_test.sh (rc=0)",
     "rank_skip": 0.289648437500002,
     "rank_worst": 0.289648437500002,
-    "rank_norm": 0.5905227060099968,
+    "rank_norm": 0.6022951926508523,
     "per_experiment_rank_skip": {
       "attention_fidelity_efficiency": 0.21875,
       "attention_fidelity_efficiency_8k": 0.209375,
@@ -632,7 +706,7 @@
     "provenance": "stale: scores_test.json on disk was NOT rewritten by the evaluator (rc=1)",
     "rank_skip": 0.3384765625,
     "rank_worst": 0.3384765625,
-    "rank_norm": 1.8730009147809112,
+    "rank_norm": 1.9132593908651647,
     "per_experiment_rank_skip": {
       "attention_fidelity_efficiency": 0.28125,
       "attention_fidelity_efficiency_8k": 0.240625,
@@ -669,7 +743,7 @@
     "provenance": "fresh: written by scripts/evaluate_test.sh (rc=0)",
     "rank_skip": -0.039062499999999875,
     "rank_worst": -0.039062499999999875,
-    "rank_norm": -1.025982567016737,
+    "rank_norm": -1.0487713585714553,
     "per_experiment_rank_skip": {
       "attention_fidelity_efficiency": -0.05,
       "attention_fidelity_efficiency_8k": -0.025,
@@ -706,7 +780,7 @@
     "provenance": "fresh: written by scripts/evaluate_test.sh (rc=0)",
     "rank_skip": 0.029296874999277647,
     "rank_worst": 0.029296874999277647,
-    "rank_norm": 0.7694869252599641,
+    "rank_norm": 0.7865785189260235,
     "per_experiment_rank_skip": {
       "attention_fidelity_efficiency": 0.0375,
       "attention_fidelity_efficiency_8k": 0.01875,
@@ -743,7 +817,7 @@
     "provenance": "fresh: written by scripts/evaluate_test.sh (rc=0)",
     "rank_skip": -2.3427329646611024,
     "rank_worst": -2.3427329646611024,
-    "rank_norm": -8.621794974697922,
+    "rank_norm": -8.66545416168611,
     "per_experiment_rank_skip": {
       "attention_fidelity_efficiency": -2.347822,
       "attention_fidelity_efficiency_8k": -2.311059,
@@ -780,7 +854,7 @@
     "provenance": "fresh: written by scripts/evaluate_test.sh (rc=0)",
     "rank_skip": 2.4832286053125197e-17,
     "rank_worst": 2.4832286053125197e-17,
-    "rank_norm": 8.841437893420069e-17,
+    "rank_norm": 8.628210704942305e-17,
     "per_experiment_rank_skip": {
       "attention_fidelity_efficiency": -0.0,
       "attention_fidelity_efficiency_8k": 0.0,
@@ -817,7 +891,7 @@
     "provenance": "fresh: written by scripts/evaluate_test.sh (rc=0)",
     "rank_skip": 2.4728469797701947e-17,
     "rank_worst": 2.4728469797701947e-17,
-    "rank_norm": 8.803583373593383e-17,
+    "rank_norm": 8.589166493602663e-17,
     "per_experiment_rank_skip": {
       "attention_fidelity_efficiency": -0.0,
       "attention_fidelity_efficiency_8k": 0.0,
@@ -854,7 +928,7 @@
     "provenance": "fresh: written by scripts/evaluate_test.sh (rc=0)",
     "rank_skip": -1.870660961507144,
     "rank_worst": -1.870660961507144,
-    "rank_norm": -7.432779943241091,
+    "rank_norm": -7.459341940265009,
     "per_experiment_rank_skip": {
       "attention_fidelity_efficiency": -1.79551,
       "attention_fidelity_efficiency_8k": -1.995757,
@@ -891,7 +965,7 @@
     "provenance": "fresh: written by scripts/evaluate_test.sh (rc=0)",
     "rank_skip": 0.13125000000000003,
     "rank_worst": 0.13125000000000003,
-    "rank_norm": 0.13241023057215506,
+    "rank_norm": 0.13474423042790867,
     "per_experiment_rank_skip": {
       "attention_fidelity_efficiency": 0.15,
       "attention_fidelity_efficiency_8k": 0.15,
