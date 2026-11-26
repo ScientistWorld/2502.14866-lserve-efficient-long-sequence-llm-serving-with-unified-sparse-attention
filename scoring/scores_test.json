@@ -1,0 +1,111 @@
+{
+  "_slice": "test",
+  "_status": "complete",
+  "experiments": {
+    "decode_fidelity": {
+      "_slice": "test",
+      "_budget_tokens_per_head_step": 480,
+      "_failures": {},
+      "results": {
+        "lserve": {
+          "next_token_tv": 0.31824765832844565,
+          "top1_agreement": 0.6510416666666666,
+          "next_token_kl": 0.8061132147133647,
+          "attention_recall": 0.7417783189771902,
+          "work_fraction": 0.05859375,
+          "selector_work_fraction": 0.0078125
+        },
+        "streaming_only": {
+          "next_token_tv": 0.34893032158815496,
+          "top1_agreement": 0.6197916666666666,
+          "next_token_kl": 1.03641559032228,
+          "attention_recall": 0.7862830612187585,
+          "work_fraction": 0.0546875,
+          "selector_work_fraction": 0.0
+        },
+        "quest_page64": {
+          "next_token_tv": 0.32650040242465067,
+          "top1_agreement": 0.6380208333333334,
+          "next_token_kl": 0.8682065007071073,
+          "attention_recall": 0.7308713349824149,
+          "work_fraction": 0.0546875,
+          "selector_work_fraction": 0.015625
+        },
+        "dense": {
+          "next_token_tv": 0.0,
+          "top1_agreement": 1.0,
+          "next_token_kl": 0.0,
+          "attention_recall": 1.0,
+          "work_fraction": 1.0,
+          "selector_work_fraction": 0.0
+        }
+      }
+    },
+    "needle_retrieval": {
+      "_slice": "test",
+      "_budget_tokens_per_head_step": 480,
+      "_failures": {},
+      "results": {
+        "lserve": {
+          "needle_accuracy": 0.5952380952380952,
+          "needle_tv": 0.46013824417759935,
+          "needle_kl": 1.3314625482805793,
+          "work_fraction": 0.05859375
+        },
+        "streaming_only": {
+          "needle_accuracy": 0.07142857142857142,
+          "needle_tv": 0.9113132117735828,
+          "needle_kl": 2.7182273480522476,
+          "work_fraction": 0.0546875
+        },
+        "quest_page64": {
+          "needle_accuracy": 0.39285714285714285,
+          "needle_tv": 0.6533406554012445,
+          "needle_kl": 1.9551499973475486,
+          "work_fraction": 0.0546875
+        },
+        "dense": {
+          "needle_accuracy": 0.9940476190476191,
+          "needle_tv": 0.0,
+          "needle_kl": 0.0,
+          "work_fraction": 1.0
+        }
+      }
+    },
+    "tight_budget": {
+      "_slice": "test",
+      "_budget_tokens_per_head_step": 352,
+      "_failures": {},
+      "results": {
+        "lserve": {
+          "next_token_tv": 0.37707630421985994,
+          "top1_agreement": 0.6145833333333334,
+          "needle_accuracy": 0.27976190476190477,
+          "work_fraction": 0.04296875,
+          "selector_work_fraction": 0.0078125
+        },
+        "streaming_only": {
+          "next_token_tv": 0.35487442160976473,
+          "top1_agreement": 0.6145833333333334,
+          "needle_accuracy": 0.06547619047619048,
+          "work_fraction": 0.0390625,
+          "selector_work_fraction": 0.0
+        },
+        "quest_page64": {
+          "next_token_tv": 0.3627694149058651,
+          "top1_agreement": 0.6171875,
+          "needle_accuracy": 0.22023809523809523,
+          "work_fraction": 0.0390625,
+          "selector_work_fraction": 0.015625
+        },
+        "dense": {
+          "next_token_tv": 0.0,
+          "top1_agreement": 1.0,
+          "needle_accuracy": 0.9940476190476191,
+          "work_fraction": 1.0,
+          "selector_work_fraction": 0.0
+        }
+      }
+    }
+  }
+}
