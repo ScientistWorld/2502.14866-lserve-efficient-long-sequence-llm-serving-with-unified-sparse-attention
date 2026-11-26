@@ -1,0 +1,182 @@
+{
+  "_slice": "train",
+  "experiments": {
+    "attention_fidelity_efficiency": {
+      "_slice": "train",
+      "results": {
+        "dense": {
+          "output_cosine": 1.0,
+          "relative_mse": 0.0,
+          "tail_output_cosine": 1.0,
+          "tail_relative_mse": 0.0,
+          "reuse_output_cosine": 1.0,
+          "reuse_relative_mse": 0.0,
+          "attention_token_reduction": 0.0,
+          "sparse_attention_tokens": 524288.0,
+          "dense_attention_tokens": 524288.0,
+          "selector_calls": 0.0,
+          "selector_call_rate": 0.0,
+          "trace_attention_token_reduction": 0.0,
+          "token_count_consistency_error": 0.0,
+          "anchor_page_recall": 1.0,
+          "distant_anchor_page_recall": 1.0,
+          "reuse_anchor_page_recall": 1.0
+        },
+        "lserve": {
+          "output_cosine": 1.0,
+          "relative_mse": 2.1608226135507113e-15,
+          "tail_output_cosine": 1.0,
+          "tail_relative_mse": 2.1569528166103443e-15,
+          "reuse_output_cosine": 1.0,
+          "reuse_relative_mse": 2.9683294895538936e-15,
+          "attention_token_reduction": 0.8984375,
+          "sparse_attention_tokens": 53248.0,
+          "dense_attention_tokens": 524288.0,
+          "selector_calls": 16.0,
+          "selector_call_rate": 2.0,
+          "trace_attention_token_reduction": 0.8984375,
+          "token_count_consistency_error": 0.0,
+          "anchor_page_recall": 1.0,
+          "distant_anchor_page_recall": 1.0,
+          "reuse_anchor_page_recall": 1.0
+        },
+        "streaming_only": {
+          "output_cosine": 0.4932096302509308,
+          "relative_mse": 0.5087662358540035,
+          "tail_output_cosine": 0.5106478929519653,
+          "tail_relative_mse": 0.489741201649172,
+          "reuse_output_cosine": 0.49279046058654785,
+          "reuse_relative_mse": 0.5046722467146241,
+          "attention_token_reduction": 0.921875,
+          "sparse_attention_tokens": 40960.0,
+          "dense_attention_tokens": 524288.0,
+          "selector_calls": 0.0,
+          "selector_call_rate": 0.0,
+          "trace_attention_token_reduction": 0.921875,
+          "token_count_consistency_error": 0.0,
+          "anchor_page_recall": 0.0,
+          "distant_anchor_page_recall": 0.0,
+          "reuse_anchor_page_recall": 0.0
+        }
+      }
+    },
+    "attention_fidelity_efficiency_8k": {
+      "_slice": "train",
+      "results": {
+        "dense": {
+          "output_cosine": 1.0,
+          "relative_mse": 0.0,
+          "tail_output_cosine": 1.0,
+          "tail_relative_mse": 0.0,
+          "reuse_output_cosine": 1.0,
+          "reuse_relative_mse": 0.0,
+          "attention_token_reduction": 0.0,
+          "sparse_attention_tokens": 1048576.0,
+          "dense_attention_tokens": 1048576.0,
+          "selector_calls": 0.0,
+          "selector_call_rate": 0.0,
+          "trace_attention_token_reduction": 0.0,
+          "token_count_consistency_error": 0.0,
+          "anchor_page_recall": 1.0,
+          "distant_anchor_page_recall": 1.0,
+          "reuse_anchor_page_recall": 1.0
+        },
+        "lserve": {
+          "output_cosine": 1.0,
+          "relative_mse": 4.398052876589601e-15,
+          "tail_output_cosine": 1.0,
+          "tail_relative_mse": 5.72771269738193e-15,
+          "reuse_output_cosine": 1.0,
+          "reuse_relative_mse": 4.150810258645314e-15,
+          "attention_token_reduction": 0.94921875,
+          "sparse_attention_tokens": 53248.0,
+          "dense_attention_tokens": 1048576.0,
+          "selector_calls": 16.0,
+          "selector_call_rate": 2.0,
+          "trace_attention_token_reduction": 0.94921875,
+          "token_count_consistency_error": 0.0,
+          "anchor_page_recall": 1.0,
+          "distant_anchor_page_recall": 1.0,
+          "reuse_anchor_page_recall": 1.0
+        },
+        "streaming_only": {
+          "output_cosine": 0.5009852051734924,
+          "relative_mse": 0.522129704574816,
+          "tail_output_cosine": 0.5051128268241882,
+          "tail_relative_mse": 0.5123112013569036,
+          "reuse_output_cosine": 0.4959157109260559,
+          "reuse_relative_mse": 0.5345846926597198,
+          "attention_token_reduction": 0.9609375,
+          "sparse_attention_tokens": 40960.0,
+          "dense_attention_tokens": 1048576.0,
+          "selector_calls": 0.0,
+          "selector_call_rate": 0.0,
+          "trace_attention_token_reduction": 0.9609375,
+          "token_count_consistency_error": 0.0,
+          "anchor_page_recall": 0.0,
+          "distant_anchor_page_recall": 0.0,
+          "reuse_anchor_page_recall": 0.0
+        }
+      }
+    },
+    "selector_reuse_efficiency": {
+      "_slice": "train",
+      "results": {
+        "dense": {
+          "output_cosine": 1.0,
+          "relative_mse": 0.0,
+          "tail_output_cosine": 1.0,
+          "tail_relative_mse": 0.0,
+          "reuse_output_cosine": 1.0,
+          "reuse_relative_mse": 0.0,
+          "attention_token_reduction": 0.0,
+          "sparse_attention_tokens": 524288.0,
+          "dense_attention_tokens": 524288.0,
+          "selector_calls": 0.0,
+          "selector_call_rate": 0.0,
+          "trace_attention_token_reduction": 0.0,
+          "token_count_consistency_error": 0.0,
+          "anchor_page_recall": 1.0,
+          "distant_anchor_page_recall": 1.0,
+          "reuse_anchor_page_recall": 1.0
+        },
+        "lserve_reuse1": {
+          "output_cosine": 1.0,
+          "relative_mse": 2.1608226135507113e-15,
+          "tail_output_cosine": 1.0,
+          "tail_relative_mse": 2.1569528166103443e-15,
+          "reuse_output_cosine": 1.0,
+          "reuse_relative_mse": 2.1608226135507113e-15,
+          "attention_token_reduction": 0.8984375,
+          "sparse_attention_tokens": 53248.0,
+          "dense_attention_tokens": 524288.0,
+          "selector_calls": 64.0,
+          "selector_call_rate": 8.0,
+          "trace_attention_token_reduction": 0.8984375,
+          "token_count_consistency_error": 0.0,
+          "anchor_page_recall": 1.0,
+          "distant_anchor_page_recall": 1.0,
+          "reuse_anchor_page_recall": 1.0
+        },
+        "lserve_reuse4": {
+          "output_cosine": 1.0,
+          "relative_mse": 2.1608226135507113e-15,
+          "tail_output_cosine": 1.0,
+          "tail_relative_mse": 2.1569528166103443e-15,
+          "reuse_output_cosine": 1.0,
+          "reuse_relative_mse": 2.9683294895538936e-15,
+          "attention_token_reduction": 0.8984375,
+          "sparse_attention_tokens": 53248.0,
+          "dense_attention_tokens": 524288.0,
+          "selector_calls": 16.0,
+          "selector_call_rate": 2.0,
+          "trace_attention_token_reduction": 0.8984375,
+          "token_count_consistency_error": 0.0,
+          "anchor_page_recall": 1.0,
+          "distant_anchor_page_recall": 1.0,
+          "reuse_anchor_page_recall": 1.0
+        }
+      }
+    }
+  }
+}

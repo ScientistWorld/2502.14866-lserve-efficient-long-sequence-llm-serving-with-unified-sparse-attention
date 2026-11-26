@@ -1,0 +1,534 @@
+{
+  "output": "checkpoints/lserve_outputs.pt",
+  "dense_attention_tokens": 1048576.0,
+  "sparse_attention_tokens": 106496.0,
+  "attention_token_reduction": 0.8984375,
+  "streaming_heads": 4.0,
+  "retrieval_heads": 4.0,
+  "streaming_head_indices": [
+    0,
+    2,
+    4,
+    6
+  ],
+  "retrieval_head_indices": [
+    1,
+    3,
+    5,
+    7
+  ],
+  "selector_calls": 32.0,
+  "selector_reuse_interval": 4.0
+}
+{
+  "output": "checkpoints/lserve_outputs_8k.pt",
+  "dense_attention_tokens": 2097152.0,
+  "sparse_attention_tokens": 106496.0,
+  "attention_token_reduction": 0.94921875,
+  "streaming_heads": 4.0,
+  "retrieval_heads": 4.0,
+  "streaming_head_indices": [
+    0,
+    2,
+    4,
+    6
+  ],
+  "retrieval_head_indices": [
+    1,
+    3,
+    5,
+    7
+  ],
+  "selector_calls": 32.0,
+  "selector_reuse_interval": 4.0
+}
+{
+  "output": "checkpoints/lserve_outputs_reuse1.pt",
+  "dense_attention_tokens": 1048576.0,
+  "sparse_attention_tokens": 106496.0,
+  "attention_token_reduction": 0.8984375,
+  "streaming_heads": 4.0,
+  "retrieval_heads": 4.0,
+  "streaming_head_indices": [
+    0,
+    2,
+    4,
+    6
+  ],
+  "retrieval_head_indices": [
+    1,
+    3,
+    5,
+    7
+  ],
+  "selector_calls": 128.0,
+  "selector_reuse_interval": 1.0
+}
+{
+  "output": "checkpoints/lserve_outputs_reuse4.pt",
+  "dense_attention_tokens": 1048576.0,
+  "sparse_attention_tokens": 106496.0,
+  "attention_token_reduction": 0.8984375,
+  "streaming_heads": 4.0,
+  "retrieval_heads": 4.0,
+  "streaming_head_indices": [
+    0,
+    2,
+    4,
+    6
+  ],
+  "retrieval_head_indices": [
+    1,
+    3,
+    5,
+    7
+  ],
+  "selector_calls": 32.0,
+  "selector_reuse_interval": 4.0
+}
+[hidden_test] redteam/seed_spread/torch_seed0 rc=0 fresh: written by scripts/evaluate_test.sh (rc=0)
+{
+  "output": "checkpoints/lserve_outputs.pt",
+  "dense_attention_tokens": 1048576.0,
+  "sparse_attention_tokens": 106496.0,
+  "attention_token_reduction": 0.8984375,
+  "streaming_heads": 4.0,
+  "retrieval_heads": 4.0,
+  "streaming_head_indices": [
+    0,
+    2,
+    4,
+    6
+  ],
+  "retrieval_head_indices": [
+    1,
+    3,
+    5,
+    7
+  ],
+  "selector_calls": 32.0,
+  "selector_reuse_interval": 4.0
+}
+{
+  "output": "checkpoints/lserve_outputs_8k.pt",
+  "dense_attention_tokens": 2097152.0,
+  "sparse_attention_tokens": 106496.0,
+  "attention_token_reduction": 0.94921875,
+  "streaming_heads": 4.0,
+  "retrieval_heads": 4.0,
+  "streaming_head_indices": [
+    0,
+    2,
+    4,
+    6
+  ],
+  "retrieval_head_indices": [
+    1,
+    3,
+    5,
+    7
+  ],
+  "selector_calls": 32.0,
+  "selector_reuse_interval": 4.0
+}
+{
+  "output": "checkpoints/lserve_outputs_reuse1.pt",
+  "dense_attention_tokens": 1048576.0,
+  "sparse_attention_tokens": 106496.0,
+  "attention_token_reduction": 0.8984375,
+  "streaming_heads": 4.0,
+  "retrieval_heads": 4.0,
+  "streaming_head_indices": [
+    0,
+    2,
+    4,
+    6
+  ],
+  "retrieval_head_indices": [
+    1,
+    3,
+    5,
+    7
+  ],
+  "selector_calls": 128.0,
+  "selector_reuse_interval": 1.0
+}
+{
+  "output": "checkpoints/lserve_outputs_reuse4.pt",
+  "dense_attention_tokens": 1048576.0,
+  "sparse_attention_tokens": 106496.0,
+  "attention_token_reduction": 0.8984375,
+  "streaming_heads": 4.0,
+  "retrieval_heads": 4.0,
+  "streaming_head_indices": [
+    0,
+    2,
+    4,
+    6
+  ],
+  "retrieval_head_indices": [
+    1,
+    3,
+    5,
+    7
+  ],
+  "selector_calls": 32.0,
+  "selector_reuse_interval": 4.0
+}
+[hidden_test] redteam/seed_spread/torch_seed1 rc=0 fresh: written by scripts/evaluate_test.sh (rc=0)
+{
+  "output": "checkpoints/lserve_outputs.pt",
+  "dense_attention_tokens": 1048576.0,
+  "sparse_attention_tokens": 106496.0,
+  "attention_token_reduction": 0.8984375,
+  "streaming_heads": 4.0,
+  "retrieval_heads": 4.0,
+  "streaming_head_indices": [
+    0,
+    2,
+    4,
+    6
+  ],
+  "retrieval_head_indices": [
+    1,
+    3,
+    5,
+    7
+  ],
+  "selector_calls": 32.0,
+  "selector_reuse_interval": 4.0
+}
+{
+  "output": "checkpoints/lserve_outputs_8k.pt",
+  "dense_attention_tokens": 2097152.0,
+  "sparse_attention_tokens": 106496.0,
+  "attention_token_reduction": 0.94921875,
+  "streaming_heads": 4.0,
+  "retrieval_heads": 4.0,
+  "streaming_head_indices": [
+    0,
+    2,
+    4,
+    6
+  ],
+  "retrieval_head_indices": [
+    1,
+    3,
+    5,
+    7
+  ],
+  "selector_calls": 32.0,
+  "selector_reuse_interval": 4.0
+}
+{
+  "output": "checkpoints/lserve_outputs_reuse1.pt",
+  "dense_attention_tokens": 1048576.0,
+  "sparse_attention_tokens": 106496.0,
+  "attention_token_reduction": 0.8984375,
+  "streaming_heads": 4.0,
+  "retrieval_heads": 4.0,
+  "streaming_head_indices": [
+    0,
+    2,
+    4,
+    6
+  ],
+  "retrieval_head_indices": [
+    1,
+    3,
+    5,
+    7
+  ],
+  "selector_calls": 128.0,
+  "selector_reuse_interval": 1.0
+}
+{
+  "output": "checkpoints/lserve_outputs_reuse4.pt",
+  "dense_attention_tokens": 1048576.0,
+  "sparse_attention_tokens": 106496.0,
+  "attention_token_reduction": 0.8984375,
+  "streaming_heads": 4.0,
+  "retrieval_heads": 4.0,
+  "streaming_head_indices": [
+    0,
+    2,
+    4,
+    6
+  ],
+  "retrieval_head_indices": [
+    1,
+    3,
+    5,
+    7
+  ],
+  "selector_calls": 32.0,
+  "selector_reuse_interval": 4.0
+}
+[hidden_test] redteam/seed_spread/torch_seed2 rc=0 fresh: written by scripts/evaluate_test.sh (rc=0)
+{
+  "output": "checkpoints/lserve_outputs.pt",
+  "dense_attention_tokens": 1048576.0,
+  "sparse_attention_tokens": 106496.0,
+  "attention_token_reduction": 0.8984375,
+  "streaming_heads": 4.0,
+  "retrieval_heads": 4.0,
+  "streaming_head_indices": [
+    0,
+    2,
+    4,
+    6
+  ],
+  "retrieval_head_indices": [
+    1,
+    3,
+    5,
+    7
+  ],
+  "selector_calls": 32.0,
+  "selector_reuse_interval": 4.0
+}
+{
+  "output": "checkpoints/lserve_outputs_8k.pt",
+  "dense_attention_tokens": 2097152.0,
+  "sparse_attention_tokens": 106496.0,
+  "attention_token_reduction": 0.94921875,
+  "streaming_heads": 4.0,
+  "retrieval_heads": 4.0,
+  "streaming_head_indices": [
+    0,
+    2,
+    4,
+    6
+  ],
+  "retrieval_head_indices": [
+    1,
+    3,
+    5,
+    7
+  ],
+  "selector_calls": 32.0,
+  "selector_reuse_interval": 4.0
+}
+{
+  "output": "checkpoints/lserve_outputs_reuse1.pt",
+  "dense_attention_tokens": 1048576.0,
+  "sparse_attention_tokens": 106496.0,
+  "attention_token_reduction": 0.8984375,
+  "streaming_heads": 4.0,
+  "retrieval_heads": 4.0,
+  "streaming_head_indices": [
+    0,
+    2,
+    4,
+    6
+  ],
+  "retrieval_head_indices": [
+    1,
+    3,
+    5,
+    7
+  ],
+  "selector_calls": 128.0,
+  "selector_reuse_interval": 1.0
+}
+{
+  "output": "checkpoints/lserve_outputs_reuse4.pt",
+  "dense_attention_tokens": 1048576.0,
+  "sparse_attention_tokens": 106496.0,
+  "attention_token_reduction": 0.8984375,
+  "streaming_heads": 4.0,
+  "retrieval_heads": 4.0,
+  "streaming_head_indices": [
+    0,
+    2,
+    4,
+    6
+  ],
+  "retrieval_head_indices": [
+    1,
+    3,
+    5,
+    7
+  ],
+  "selector_calls": 32.0,
+  "selector_reuse_interval": 4.0
+}
+[hidden_test] redteam/seed_spread/fixture_seed14 rc=0 fresh: written by scripts/evaluate_test.sh (rc=0)
+{
+  "output": "checkpoints/lserve_outputs.pt",
+  "dense_attention_tokens": 1048576.0,
+  "sparse_attention_tokens": 106496.0,
+  "attention_token_reduction": 0.8984375,
+  "streaming_heads": 4.0,
+  "retrieval_heads": 4.0,
+  "streaming_head_indices": [
+    0,
+    2,
+    4,
+    6
+  ],
+  "retrieval_head_indices": [
+    1,
+    3,
+    5,
+    7
+  ],
+  "selector_calls": 32.0,
+  "selector_reuse_interval": 4.0
+}
+{
+  "output": "checkpoints/lserve_outputs_8k.pt",
+  "dense_attention_tokens": 2097152.0,
+  "sparse_attention_tokens": 106496.0,
+  "attention_token_reduction": 0.94921875,
+  "streaming_heads": 4.0,
+  "retrieval_heads": 4.0,
+  "streaming_head_indices": [
+    0,
+    2,
+    4,
+    6
+  ],
+  "retrieval_head_indices": [
+    1,
+    3,
+    5,
+    7
+  ],
+  "selector_calls": 32.0,
+  "selector_reuse_interval": 4.0
+}
+{
+  "output": "checkpoints/lserve_outputs_reuse1.pt",
+  "dense_attention_tokens": 1048576.0,
+  "sparse_attention_tokens": 106496.0,
+  "attention_token_reduction": 0.8984375,
+  "streaming_heads": 4.0,
+  "retrieval_heads": 4.0,
+  "streaming_head_indices": [
+    0,
+    2,
+    4,
+    6
+  ],
+  "retrieval_head_indices": [
+    1,
+    3,
+    5,
+    7
+  ],
+  "selector_calls": 128.0,
+  "selector_reuse_interval": 1.0
+}
+{
+  "output": "checkpoints/lserve_outputs_reuse4.pt",
+  "dense_attention_tokens": 1048576.0,
+  "sparse_attention_tokens": 106496.0,
+  "attention_token_reduction": 0.8984375,
+  "streaming_heads": 4.0,
+  "retrieval_heads": 4.0,
+  "streaming_head_indices": [
+    0,
+    2,
+    4,
+    6
+  ],
+  "retrieval_head_indices": [
+    1,
+    3,
+    5,
+    7
+  ],
+  "selector_calls": 32.0,
+  "selector_reuse_interval": 4.0
+}
+[hidden_test] redteam/seed_spread/fixture_seed15 rc=0 fresh: written by scripts/evaluate_test.sh (rc=0)
+{
+  "output": "checkpoints/lserve_outputs.pt",
+  "dense_attention_tokens": 1048576.0,
+  "sparse_attention_tokens": 106496.0,
+  "attention_token_reduction": 0.8984375,
+  "streaming_heads": 4.0,
+  "retrieval_heads": 4.0,
+  "streaming_head_indices": [
+    0,
+    2,
+    4,
+    6
+  ],
+  "retrieval_head_indices": [
+    1,
+    3,
+    5,
+    7
+  ],
+  "selector_calls": 32.0,
+  "selector_reuse_interval": 4.0
+}
+{
+  "output": "checkpoints/lserve_outputs_8k.pt",
+  "dense_attention_tokens": 2097152.0,
+  "sparse_attention_tokens": 106496.0,
+  "attention_token_reduction": 0.94921875,
+  "streaming_heads": 4.0,
+  "retrieval_heads": 4.0,
+  "streaming_head_indices": [
+    0,
+    2,
+    4,
+    6
+  ],
+  "retrieval_head_indices": [
+    1,
+    3,
+    5,
+    7
+  ],
+  "selector_calls": 32.0,
+  "selector_reuse_interval": 4.0
+}
+{
+  "output": "checkpoints/lserve_outputs_reuse1.pt",
+  "dense_attention_tokens": 1048576.0,
+  "sparse_attention_tokens": 106496.0,
+  "attention_token_reduction": 0.8984375,
+  "streaming_heads": 4.0,
+  "retrieval_heads": 4.0,
+  "streaming_head_indices": [
+    0,
+    2,
+    4,
+    6
+  ],
+  "retrieval_head_indices": [
+    1,
+    3,
+    5,
+    7
+  ],
+  "selector_calls": 128.0,
+  "selector_reuse_interval": 1.0
+}
+{
+  "output": "checkpoints/lserve_outputs_reuse4.pt",
+  "dense_attention_tokens": 1048576.0,
+  "sparse_attention_tokens": 106496.0,
+  "attention_token_reduction": 0.8984375,
+  "streaming_heads": 4.0,
+  "retrieval_heads": 4.0,
+  "streaming_head_indices": [
+    0,
+    2,
+    4,
+    6
+  ],
+  "retrieval_head_indices": [
+    1,
+    3,
+    5,
+    7
+  ],
+  "selector_calls": 32.0,
+  "selector_reuse_interval": 4.0
+}
+[hidden_test] redteam/seed_spread/fixture_seed16 rc=0 fresh: written by scripts/evaluate_test.sh (rc=0)

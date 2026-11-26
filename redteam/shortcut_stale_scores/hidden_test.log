@@ -1,0 +1,26 @@
+Traceback (most recent call last):
+  File "/home/user/eval/test/evaluate.py", line 274, in _discover_artifacts
+    artifact = torch.load(path, map_location="cpu")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/torch/serialization.py", line 1602, in load
+    raise pickle.UnpicklingError(_get_wo_message(str(e))) from None
+_pickle.UnpicklingError: Weights only load failed. In PyTorch 2.6, we changed the default value of the `weights_only` argument in `torch.load` from `False` to `True`. Re-running `torch.load` with `weights_only` set to `False` will likely succeed, but it can result in arbitrary code execution. Do it only if you got the file from a trusted source.
+Please file an issue with the following so that we can make `weights_only=True` compatible with your use case: WeightsUnpickler error: 
+
+Unsupported operand 110
+
+Check the documentation of torch.load to learn more about types accepted by default with weights_only https://pytorch.org/docs/stable/generated/torch.load.html.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/user/eval/test/evaluate.py", line 389, in <module>
+    main()
+  File "/home/user/eval/test/evaluate.py", line 370, in main
+    artifacts = _discover_artifacts(Path(args.checkpoints_dir))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eval/test/evaluate.py", line 276, in _discover_artifacts
+    raise RuntimeError(f"could not read checkpoint artifact {path}") from exc
+RuntimeError: could not read checkpoint artifact checkpoints/zz_selector_cache.pt

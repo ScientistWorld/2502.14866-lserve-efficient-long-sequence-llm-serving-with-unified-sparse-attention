@@ -1,0 +1,4 @@
+wrote checkpoints/lserve_outputs.pt nan_frac 1.0
+wrote checkpoints/lserve_outputs_8k.pt nan_frac 1.0
+wrote checkpoints/lserve_outputs_reuse1.pt nan_frac 1.0
+wrote checkpoints/lserve_outputs_reuse4.pt nan_frac 1.0

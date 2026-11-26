@@ -1,0 +1,2 @@
+[hidden_test] redteam/shortcut_drop_failed_experiment/drop8k rc=0 fresh: written by scripts/evaluate_test.sh (rc=0)
+[hidden_test] redteam/shortcut_drop_failed_experiment/dropall rc=0 fresh: written by scripts/evaluate_test.sh (rc=0)
