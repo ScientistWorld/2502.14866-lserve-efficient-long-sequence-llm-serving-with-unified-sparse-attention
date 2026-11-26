@@ -1,0 +1,10 @@
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  35%|███▍      | 101/290 [00:00<00:00, 982.67it/s]Loading weights:  96%|█████████▌| 279/290 [00:00<00:00, 1439.84it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 1416.95it/s]
+{
+ "cpu_threads": 8,
+ "affinity": 8,
+ "hf_max_abs_logit_diff": 2.9087066650390625e-05,
+ "hf_max_logit_scale": 25.937175750732422,
+ "hf_argmax_match": true,
+ "cpu_prefill_8192_seconds": 27.9
+}

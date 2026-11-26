@@ -87,3 +87,49 @@ class ExactScoresLServe(LServePolicy):
         if self.force_last:
             phys[-1] = float("inf")
         return torch.topk(phys, k=min(self.top_k, phys.numel())).indices.tolist()
+
+
+class SignSketchLServe(LServePolicy):
+    """Per-token enumeration within the metadata cap: 1-bit key signs + per-channel mean |k|."""
+
+    def summary_bytes(self, info: dict) -> int:
+        return info["context_len"] * info["head_dim"] // 8 + info["head_dim"] * 2
+
+    def summarize(self, layer, kv_head, keys, values, info):
+        S, D = keys.shape
+        bits = (keys > 0).to(torch.uint8).view(S, D // 8, 8)
+        packed = (bits << torch.arange(8, dtype=torch.uint8)).sum(-1).to(torch.uint8)
+        return (packed, keys.abs().mean(0).to(torch.float16))
+
+    def select(self, layer, kv_head, step, queries, summary):
+        packed, scale = summary
+        S = packed.shape[0]
+        bits = (packed[..., None] >> torch.arange(8, dtype=torch.uint8)) & 1
+        approx = (bits.reshape(S, -1).float() * 2 - 1) * scale.float()[None, :]
+        scores = (queries.float() @ approx.T).amax(0)
+        phys = scores.view(-1, self.page).amax(-1)
+        if self.force_last:
+            phys[-1] = float("inf")
+        return torch.topk(phys, k=min(self.top_k, phys.numel())).indices.tolist()
+
+
+class ChannelSubsetLServe(LServePolicy):
+    """Per-token enumeration within the metadata cap: fp16 keys on the 7 largest-magnitude channels
+    (Double-Sparsity-style label channels; 7 channels + uint8 channel ids fit the cap)."""
+
+    channels = 7
+
+    def summary_bytes(self, info: dict) -> int:
+        return info["context_len"] * self.channels * 2 + self.channels
+
+    def summarize(self, layer, kv_head, keys, values, info):
+        ch = torch.topk(keys.abs().mean(0), k=self.channels).indices.sort().values
+        return (keys[:, ch].to(torch.float16), ch.to(torch.uint8))
+
+    def select(self, layer, kv_head, step, queries, summary):
+        sub, ch = summary
+        scores = (queries.float()[:, ch.long()] @ sub.float().T).amax(0)
+        phys = scores.view(-1, self.page).amax(-1)
+        if self.force_last:
+            phys[-1] = float("inf")
+        return torch.topk(phys, k=min(self.top_k, phys.numel())).indices.tolist()

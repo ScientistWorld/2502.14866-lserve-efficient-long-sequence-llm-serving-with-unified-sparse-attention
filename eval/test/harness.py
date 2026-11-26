@@ -14,6 +14,9 @@ Work model (bytes of KV-cache traffic during decoding, per KV head):
 * tokens generated during decoding are always attended and are not counted.
 A run must stay within budget_tokens_per_head_step * kv_bytes_per_token bytes
 per KV head per decode step, summed over the episode, or it fails.
+A head's summary is extra KV-cache memory: it may not exceed
+max_summary_bytes = context_len * kv_bytes_per_token / 16 (the footprint of
+fp16 per-channel key min/max over 16-token blocks), or the run fails.
 """
 
 from __future__ import annotations
@@ -33,7 +36,8 @@ from .policy_worker import ProtocolError, recv_msg, send_msg
 WORKER = Path(__file__).with_name("policy_worker.py")
 WORKSPACE = Path(__file__).resolve().parents[2]
 
-BUDGETS = {"main": 480, "tight": 352}
+BUDGETS = {"main": 736, "tight": 480}
+SUMMARY_FRACTION = 16  # max summary bytes per head = KV-cache bytes of the head / 16
 EXPERIMENTS = {
     "decode_fidelity": {
         "budget": "main",
@@ -233,6 +237,7 @@ def make_info(runner, ep, budget_tokens: int) -> dict:
         "group_size": runner.G, "head_dim": runner.D, "context_len": S, "page_size": PAGE,
         "num_pages": S // PAGE, "num_decode_steps": ep.num_steps,
         "budget_tokens_per_head_step": int(budget_tokens), "kv_bytes_per_token": 4 * runner.D,
+        "max_summary_bytes": S * 4 * runner.D // SUMMARY_FRACTION,
     }
 
 
@@ -279,6 +284,11 @@ def run_episode(runner, procs: PolicyProcesses, de: DenseEpisode, budget_tokens:
                 "deterministic function of that head's own keys/values"
             )
     summary_bytes = {k: sum(t.numel() * t.element_size() for t in ts) for k, (_, ts) in summaries.items()}
+    for (li, g), nbytes in summary_bytes.items():
+        if nbytes > info["max_summary_bytes"]:
+            raise PolicyFailure(
+                f"summary of layer {li} head {g} is {nbytes} bytes; the limit is {info['max_summary_bytes']}"
+            )
 
     heads_hdr, flat = [], []
     for li, g in order:
@@ -302,9 +312,11 @@ def run_episode(runner, procs: PolicyProcesses, de: DenseEpisode, budget_tokens:
         tv = 0.5 * float((p_d - p_s).abs().sum())
         kl = float((p_d * (lp_d - lp_s)).sum())
         am = int(torch.argmax(logits))
-        steps[t] = (tv, max(kl, 0.0), int(am == de.argmax[t]), int(am == ep.stream_ids[t + 1]), float(recall))
+        rec = float(recall) if recall is not None else 0.0
+        steps[t] = (tv, max(kl, 0.0), int(am == de.argmax[t]), int(am == ep.stream_ids[t + 1]), rec)
 
-    runner.decode(de.K, de.V, de.S, ep.stream_ids, select=session, on_step=on_step)
+    runner.decode(de.K, de.V, de.S, ep.stream_ids, select=session, on_step=on_step,
+                  recall_steps=set(ep.answer_steps))
     procs.select.call({"op": "end"})
 
     kvb, L, H, M = info["kv_bytes_per_token"], info["num_layers"], info["num_kv_heads"], info["num_decode_steps"]

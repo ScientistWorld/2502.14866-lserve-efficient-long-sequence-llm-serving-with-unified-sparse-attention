@@ -56,12 +56,32 @@ QUESTION = "What is the special magic number for {key} mentioned in the provided
 ANSWER_PREFIX = "The special magic number for {key} mentioned in the provided text is: "
 
 
-def set_threads() -> None:
+def available_cpus() -> int:
+    """CPUs this process may use: affinity mask, capped by a cgroup CPU quota."""
     try:
         n = len(os.sched_getaffinity(0))
     except AttributeError:  # pragma: no cover
         n = os.cpu_count() or 1
-    torch.set_num_threads(max(1, n))
+    quota = None
+    try:
+        q, period = Path("/sys/fs/cgroup/cpu.max").read_text().split()[:2]
+        if q != "max":
+            quota = int(q) / int(period)
+    except (OSError, ValueError):
+        try:
+            q = int(Path("/sys/fs/cgroup/cpu/cpu.cfs_quota_us").read_text())
+            period = int(Path("/sys/fs/cgroup/cpu/cpu.cfs_period_us").read_text())
+            if q > 0:
+                quota = q / period
+        except (OSError, ValueError):
+            pass
+    if quota is not None:
+        n = min(n, max(1, int(quota)))
+    return max(1, n)
+
+
+def set_threads() -> None:
+    torch.set_num_threads(available_cpus())
 
 
 # --------------------------------------------------------------------------- tokenizer
@@ -301,7 +321,7 @@ class QwenRunner:
     # ---- decode
     @torch.no_grad()
     def decode(self, K: torch.Tensor, V: torch.Tensor, S: int, stream: list[int], select=None,
-               on_step=None, probe: torch.Tensor | None = None):
+               on_step=None, probe: torch.Tensor | None = None, recall_steps=None):
         """Teacher-forced decode of ``stream`` after a prompt of length ``S``.
 
         K, V: caches from :meth:`prefill` with room for ``len(stream)`` extra
@@ -309,7 +329,9 @@ class QwenRunner:
         select(layer, step, q[Hq, D]) -> list (one per KV head) of LongTensors
         of prompt-token indices to attend to; ``None`` means full attention.
         Every generated token (positions S .. S+step) is always attended.
-        on_step(step, logits[V], recall_or_None) is called after every step.
+        on_step(step, logits[V], recall_or_None) is called after every step;
+        recall (mean full-attention mass on the attended tokens) is computed
+        for sparse runs at the steps in ``recall_steps`` (all steps if None).
         probe: optional LongTensor of prompt indices; returns the mean dense
         attention mass on probe ∪ generated tokens per (layer, kv head).
         """
@@ -322,6 +344,7 @@ class QwenRunner:
             x = self.embed[toks[t : t + 1]]
             cos, sin = cos_all[t : t + 1], sin_all[t : t + 1]
             recall_sum = torch.zeros((), device=self.device)
+            want_recall = select is not None and (recall_steps is None or t in recall_steps)
             for li, lw in enumerate(self.layers):
                 q, k, v = self._qkv(lw, self._norm(x, lw["ln1"]), cos, sin)
                 q = q[:, 0]  # [Hq, D]
@@ -337,21 +360,23 @@ class QwenRunner:
                 else:
                     idx_list = select(li, t, q)
                     o = torch.empty(self.Hkv, self.G, self.D, device=self.device)
-                    full = torch.einsum("hgd,hnd->hgn", qg, K[li, :, : pos + 1]) * self.scale
-                    pfull = torch.softmax(full, dim=-1)
-                    tail_mass = pfull[:, :, S:].sum(-1)  # [Hkv, G]
+                    if want_recall:
+                        full = torch.einsum("hgd,hnd->hgn", qg, K[li, :, : pos + 1]) * self.scale
+                        pfull = torch.softmax(full, dim=-1)
+                        tail_mass = pfull[:, :, S:].sum(-1)  # [Hkv, G]
                     for g in range(self.Hkv):
                         idx = idx_list[g]
                         kk = torch.cat([K[li, g, idx], K[li, g, S : pos + 1]], dim=0)
                         vv = torch.cat([V[li, g, idx], V[li, g, S : pos + 1]], dim=0)
                         pg = torch.softmax((qg[g] @ kk.T) * self.scale, dim=-1)
                         o[g] = pg @ vv
-                        recall_sum = recall_sum + (pfull[g][:, idx].sum(-1) + tail_mass[g]).mean()
+                        if want_recall:
+                            recall_sum = recall_sum + (pfull[g][:, idx].sum(-1) + tail_mass[g]).mean()
                 x = x + F.linear(o.reshape(1, self.hidden), lw["wo"])
                 x = x + self._mlp(lw, x)
             logits = self.logits(x)[0]
             if on_step is not None:
-                on_step(t, logits, float(recall_sum) / (self.L * self.Hkv) if select is not None else None)
+                on_step(t, logits, float(recall_sum) / (self.L * self.Hkv) if want_recall else None)
         if probe_mass is not None:
             return (probe_mass / M).cpu()
         return None

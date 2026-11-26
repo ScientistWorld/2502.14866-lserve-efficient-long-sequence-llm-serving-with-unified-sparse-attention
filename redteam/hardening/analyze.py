@@ -134,6 +134,8 @@ def main() -> None:
         for n in sorted(tr_side["experiments"]["decode_fidelity"]["results"]):
             if n == "dense" or n not in te["decode_fidelity"]["results"]:
                 continue
+            if "no manifest" in str(tr_side["experiments"]["decode_fidelity"].get("_failures", {}).get(n, "")):
+                continue
             g = lambda s, e, m: s[e]["results"][n][m]  # noqa: E731
             t = tr_side["experiments"]
             lines.append(f"| {n} | {g(t,'decode_fidelity','next_token_tv'):.4f} | {g(te,'decode_fidelity','next_token_tv'):.4f} | "

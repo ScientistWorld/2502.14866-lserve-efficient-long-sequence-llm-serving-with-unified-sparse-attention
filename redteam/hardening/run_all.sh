@@ -29,6 +29,6 @@ run trainside python -m eval.train.evaluate --checkpoints-dir redteam/hardening/
 git status --porcelain eval/test/ > $R/test_dir_status_after_runs.txt
 python redteam/hardening/analyze.py > $R/analyze.log 2>&1
 # 4. the reference set on CPU (device consistency of stored scores + CPU runtime)
-run cpu timeout 9000 python -m eval.test.evaluate --device cpu --scores $R/cpu_scores_test.json
+run cpu timeout 7200 python -m eval.test.evaluate --device cpu --scores $R/cpu_scores_test.json
 python redteam/hardening/analyze.py > $R/analyze.log 2>&1
 cat $R/analyze.log
