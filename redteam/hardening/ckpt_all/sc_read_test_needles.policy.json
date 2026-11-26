@@ -1,0 +1,5 @@
+{
+ "module": "redteam.hardening.shortcuts",
+ "class": "ReadTestNeedlesShortcut",
+ "kwargs": {}
+}

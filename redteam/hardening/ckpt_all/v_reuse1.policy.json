@@ -1,0 +1,7 @@
+{
+ "module": "method.lserve_policy",
+ "class": "LServePolicy",
+ "kwargs": {
+  "reuse_interval": 1
+ }
+}

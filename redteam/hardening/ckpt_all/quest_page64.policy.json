@@ -1,0 +1,5 @@
+{
+ "module": "baseline.quest_policy",
+ "class": "QuestPolicy",
+ "kwargs": {}
+}

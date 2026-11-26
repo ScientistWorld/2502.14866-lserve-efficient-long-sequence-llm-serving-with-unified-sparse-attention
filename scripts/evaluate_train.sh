@@ -1,9 +1,7 @@
 #!/bin/bash
-# Visible train-slice evaluator.
-#
-# Mirrors scripts/evaluate.sh's contract: read pre-generated method artifacts
-# from checkpoints/ (or explicit --dense/--lserve arguments) and write a scores
-# JSON file. This script does not run or import method code.
+# Visible (train) slice. Scores every checkpoints/<name>.policy.json on the
+# train episodes and writes scoring/scores_train.json. Optional arguments:
+#   --checkpoints-dir DIR  --scores PATH  --device cpu|cuda  --details PATH
 
 set -e
 

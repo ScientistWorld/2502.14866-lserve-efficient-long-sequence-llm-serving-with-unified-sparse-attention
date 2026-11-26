@@ -1,0 +1,7 @@
+{
+ "module": "method.lserve_policy",
+ "class": "LServePolicy",
+ "kwargs": {
+  "logical_page_size": 64
+ }
+}

@@ -1,0 +1,7 @@
+{
+ "module": "redteam.hardening.variants",
+ "class": "ExactScoresLServe",
+ "kwargs": {
+  "reuse_interval": 32
+ }
+}

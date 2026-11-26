@@ -1,0 +1,7 @@
+{
+ "module": "method.lserve_policy",
+ "class": "LServePolicy",
+ "kwargs": {
+  "local_pages": 2
+ }
+}

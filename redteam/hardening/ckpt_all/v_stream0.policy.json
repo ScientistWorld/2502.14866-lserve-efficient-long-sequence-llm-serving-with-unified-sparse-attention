@@ -1,0 +1,7 @@
+{
+ "module": "method.lserve_policy",
+ "class": "LServePolicy",
+ "kwargs": {
+  "streaming_fraction": 0.0
+ }
+}

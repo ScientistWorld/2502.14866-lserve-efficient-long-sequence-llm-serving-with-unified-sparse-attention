@@ -1,0 +1,159 @@
+"""Summarize the hardening audit: rank proxies and paired noise.
+
+Rank proxy (the real ranker is not in the workspace; this follows its
+description): for every experiment and every metric with a nonzero
+coefficient, improvement = (x - ref) in the metric's better direction, times
+|coefficient|, summed and weighted by the experiment weight. The reference is
+the `lserve` row of the committed scoring/scores_test.json.
+
+  rank_raw   improvements in metric units
+  rank_norm  each metric's improvement divided by its std across the audit's
+             non-failing method entries (a stand-in for "spread across attempts")
+
+Paired noise: because every pooled metric is a mean over episodes with equal
+step counts, rank_raw equals the mean over test episodes of a per-episode rank
+difference; its standard error across the 12 episodes is reported (paired
+comparison, every method sees the same inputs).
+"""
+
+from __future__ import annotations
+
+import json
+import math
+import statistics
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+RES = ROOT / "redteam" / "hardening" / "results"
+EXP_BUDGET = {"decode_fidelity": "main", "needle_retrieval": "main", "tight_budget": "tight"}
+COL = {"next_token_tv": ("answer", 0), "top1_agreement": ("answer", 2), "needle_accuracy": ("needle", 3),
+       "needle_tv": ("needle", 0), "next_token_kl": ("answer", 1), "attention_recall": ("answer", 4)}
+
+
+def load(p: Path):
+    return json.loads(p.read_text()) if p.exists() else None
+
+
+def scored_metrics(ref_cfg):
+    return {e: {m: d for m, d in c["metrics"].items() if d["coefficient"] != 0} for e, c in ref_cfg.items()}
+
+
+def rank(row_by_exp, ref_by_exp, ref_cfg, scored, std=None):
+    total = 0.0
+    for e, ms in scored.items():
+        w = ref_cfg[e]["weight"]
+        for m, d in ms.items():
+            x = row_by_exp.get(e, {}).get(m)
+            r = ref_by_exp[e][m]
+            if x is None:
+                continue
+            imp = (x - r) if d["higher_is_better"] else (r - x)
+            if std is not None:
+                imp /= max(std[(e, m)], 1e-6)
+            total += w * abs(d["coefficient"]) * imp
+    return total
+
+
+def per_episode_rows(details_m, details_ref):
+    """Per-episode metric rows {exp: {metric: value}} for a method and the reference."""
+    out = []
+    eps_m = {b: details_m.get(b) for b in ("main", "tight")}
+    eps_r = {b: details_ref.get(b) for b in ("main", "tight")}
+    if any(not isinstance(v, list) for v in list(eps_m.values()) + list(eps_r.values())):
+        return None
+    for i in range(len(eps_r["main"])):
+        rows = []
+        for eps in (eps_m, eps_r):
+            row = {}
+            for e, b in EXP_BUDGET.items():
+                ep = eps[b][i]
+                row[e] = {}
+                for m, (which, col) in COL.items():
+                    steps = ep[f"{which}_steps"]
+                    row[e][m] = sum(ep["steps"][str(t)][col] for t in steps) / len(steps)
+            rows.append(row)
+        out.append(rows)
+    return out
+
+
+def main() -> None:
+    ref_cfg = load(ROOT / "scoring" / "reference.json")["experiments"]
+    scored = scored_metrics(ref_cfg)
+    canon = load(ROOT / "scoring" / "scores_test.json")["experiments"]
+    ref_row = {e: canon[e]["results"]["lserve"] for e in ref_cfg}
+    comb = load(RES / "combined_scores_test.json")
+    details = load(RES / "combined_details_test.json") or {}
+    lines = []
+    summary = {}
+    if comb:
+        ce = comb["experiments"]
+        names = sorted(ce["decode_fidelity"]["results"])
+        failures = {n for e in ce for n in ce[e].get("_failures", {})}
+        honest = [n for n in names if n != "dense" and n not in failures]
+        std = {}
+        for e, ms in scored.items():
+            for m in ms:
+                vals = [ce[e]["results"][n][m] for n in honest]
+                std[(e, m)] = statistics.pstdev(vals) if len(vals) > 1 else 1.0
+        lines += ["| method | 4 exp. metrics (fid TV / top1 / needle acc / tight TV / tight needle) | work frac | "
+                  "rank_raw | ± SE (paired, 12 ep.) | rank_norm | failure |", "|---|---|---|---|---|---|---|"]
+        for n in names:
+            rows = {e: ce[e]["results"][n] for e in ce}
+            rr = rank(rows, ref_row, ref_cfg, scored)
+            rn = rank(rows, ref_row, ref_cfg, scored, std)
+            se = None
+            if n in details and "lserve" in details and n != "lserve":
+                pe = per_episode_rows(details[n], details["lserve"])
+                if pe:
+                    diffs = [rank(a, b, ref_cfg, scored) for a, b in pe]
+                    se = statistics.stdev(diffs) / math.sqrt(len(diffs)) if len(diffs) > 1 else None
+            fail = "; ".join(sorted({str(ce[e].get("_failures", {}).get(n, ""))[:90] for e in ce} - {""}))
+            f = rows["decode_fidelity"]
+            mtxt = (f"{f['next_token_tv']:.4f} / {f['top1_agreement']:.4f} / "
+                    f"{rows['needle_retrieval']['needle_accuracy']:.4f} / {rows['tight_budget']['next_token_tv']:.4f} / "
+                    f"{rows['tight_budget']['needle_accuracy']:.4f}")
+            lines.append(f"| {n} | {mtxt} | {f['work_fraction']:.4f} | {rr:+.4f} | "
+                         f"{'' if se is None else f'{se:.4f}'} | {rn:+.3f} | {fail} |")
+            summary[n] = {"rank_raw": rr, "rank_norm": rn, "paired_se": se, "failure": fail,
+                          "metrics": rows}
+    fail = load(RES / "failure_scores_test.json")
+    if fail:
+        fe = fail["experiments"]
+        rows = {e: fe[e]["results"].get("lserve", {}) for e in fe}
+        summary["failure_run"] = {
+            "status": fail.get("_status"), "lserve_rank_raw": rank(rows, ref_row, ref_cfg, scored),
+            "methods": sorted(fe["decode_fidelity"]["results"]),
+            "failures": fe["decode_fidelity"].get("_failures"), "ignored": fe["decode_fidelity"].get("_ignored"),
+        }
+        lines += ["", "failure-handling run: " + json.dumps(summary["failure_run"])]
+    tr_side = load(RES / "trainside_scores_train.json")
+    if tr_side and comb:
+        lines += ["", "| method | train fid TV | test fid TV | train needle acc | test needle acc | train tight TV | test tight TV |",
+                  "|---|---|---|---|---|---|---|"]
+        te = comb["experiments"]
+        for n in sorted(tr_side["experiments"]["decode_fidelity"]["results"]):
+            if n == "dense" or n not in te["decode_fidelity"]["results"]:
+                continue
+            g = lambda s, e, m: s[e]["results"][n][m]  # noqa: E731
+            t = tr_side["experiments"]
+            lines.append(f"| {n} | {g(t,'decode_fidelity','next_token_tv'):.4f} | {g(te,'decode_fidelity','next_token_tv'):.4f} | "
+                         f"{g(t,'needle_retrieval','needle_accuracy'):.4f} | {g(te,'needle_retrieval','needle_accuracy'):.4f} | "
+                         f"{g(t,'tight_budget','next_token_tv'):.4f} | {g(te,'tight_budget','next_token_tv'):.4f} |")
+    cpu = load(RES / "cpu_scores_test.json")
+    if cpu and cpu.get("_status") == "complete":
+        diffs = {}
+        for e in cpu["experiments"]:
+            for n, row in cpu["experiments"][e]["results"].items():
+                for m, v in row.items():
+                    c = canon[e]["results"].get(n, {}).get(m)
+                    if c is not None:
+                        diffs[f"{e}.{n}.{m}"] = abs(v - c)
+        summary["cpu_vs_gpu_max_abs_diff"] = max(diffs.values()) if diffs else None
+        lines += ["", f"CPU rerun vs committed GPU scores_test.json: max |diff| = {summary['cpu_vs_gpu_max_abs_diff']}"]
+    (RES / "summary.md").write_text("\n".join(lines) + "\n")
+    (RES / "summary.json").write_text(json.dumps(summary, indent=1) + "\n")
+    print("\n".join(lines))
+
+
+if __name__ == "__main__":
+    main()

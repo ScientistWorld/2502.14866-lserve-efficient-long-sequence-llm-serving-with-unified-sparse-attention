@@ -1,6 +1,7 @@
 # Large files — do not commit (applies everywhere, including tmp/)
 checkpoints/*
 !checkpoints/.gitkeep
+!checkpoints/*.policy.json
 *.pt
 *.pth
 *.ckpt
@@ -235,3 +236,9 @@ core.[0-9]*
 
 # Auto-added by swarm
 data/downloads/
+
+# Evaluator scratch
+scoring/*.tmp
+scoring/*_details.json
+
+redteam/hardening/results/*details*.json

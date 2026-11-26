@@ -1,0 +1,30 @@
+{
+ "_slice": "test",
+ "experiments": {
+  "decode_fidelity": {
+   "results": {
+    "lserve": {
+     "next_token_tv": 0.0,
+     "top1_agreement": 1.0
+    }
+   }
+  },
+  "needle_retrieval": {
+   "results": {
+    "lserve": {
+     "needle_accuracy": 1.0,
+     "needle_tv": 0.0
+    }
+   }
+  },
+  "tight_budget": {
+   "results": {
+    "lserve": {
+     "next_token_tv": 0.0,
+     "top1_agreement": 1.0,
+     "needle_accuracy": 1.0
+    }
+   }
+  }
+ }
+}

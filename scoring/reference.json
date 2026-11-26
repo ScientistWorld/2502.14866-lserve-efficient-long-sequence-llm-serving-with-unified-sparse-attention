@@ -1,365 +1,242 @@
 {
   "experiments": {
-    "attention_fidelity_efficiency": {
-      "description": "Scaled core-claim reproduction: sparse long-context attention should closely match dense attention while reducing attention-token work.",
-      "notes": "These are scaled synthetic-gym targets, not copied paper table values. The paper reports full LLM benchmark accuracy and hardware latency; this gym replaces wall-clock speed with machine-independent attention-token work and evaluates dense-output fidelity on deterministic fixtures.",
-      "weight": 0.5,
-      "primary_metric": "output_cosine",
+    "decode_fidelity": {
+      "description": "Long-context decoding at a fixed decode work budget (480 token-equivalents of KV traffic per KV head per step, 5.9% of full attention at 8K context): how closely the next-token distribution of the model under sparse decode attention matches full attention on reference-answer tokens.",
+      "notes": "Measured on Qwen2.5-0.5B-Instruct (GQA, 24 layers x 2 KV heads) decoding 12 held-out LongBench gov_report/qmsum prompts of 8192 tokens with two inserted needle facts, 64-token KV pages, under a fixed decode work budget. The paper reports task accuracy of Llama-3-8B / Llama-2-7B on LongBench, RULER and NIAH at 32K-256K context with a 4096-token budget; those numbers are not on this scale and are kept under _paper_reported.",
+      "weight": 0.4,
+      "primary_metric": "next_token_tv",
       "metrics": {
-        "output_cosine": {
-          "higher_is_better": true,
+        "next_token_tv": {
+          "higher_is_better": false,
           "coefficient": 1.0,
-          "description": "Measures whether candidate sparse-attention outputs preserve the dense-attention reference."
+          "description": "Mean total-variation distance between the full-attention and the sparse-attention next-token distributions over the 32 teacher-forced reference-answer steps of every episode (0 = identical)."
         },
-        "relative_mse": {
-          "higher_is_better": false,
-          "coefficient": -0.5,
-          "description": "Penalizes dense-reference output drift that cosine similarity can hide."
-        },
-        "tail_output_cosine": {
-          "higher_is_better": true,
-          "coefficient": 0.3,
-          "description": "Checks output fidelity on later query positions so candidates cannot only tune early visible positions."
-        },
-        "tail_relative_mse": {
-          "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Penalizes late-query output drift on the train/test slice."
-        },
-        "reuse_output_cosine": {
-          "higher_is_better": true,
-          "coefficient": 0.3,
-          "description": "Checks output fidelity specifically at positions that should use reused selector decisions."
-        },
-        "reuse_relative_mse": {
-          "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Penalizes output drift at selector-reuse positions."
-        },
-        "anchor_page_recall": {
-          "higher_is_better": true,
-          "coefficient": 0.4,
-          "description": "Checks whether the selected pages include the planted long-context retrieval targets."
-        },
-        "distant_anchor_page_recall": {
-          "higher_is_better": true,
-          "coefficient": 0.4,
-          "description": "Restricts selection recall to targets outside sink/local streaming pages."
-        },
-        "reuse_anchor_page_recall": {
-          "higher_is_better": true,
-          "coefficient": 0.3,
-          "description": "Checks target-page retention at selector-reuse positions."
-        },
-        "attention_token_reduction": {
+        "top1_agreement": {
           "higher_is_better": true,
           "coefficient": 0.5,
-          "description": "Rewards machine-independent reduction in attention-token work."
+          "description": "Fraction of those steps where the sparse model's most likely next token equals the full-attention model's."
         },
-        "trace_attention_token_reduction": {
+        "next_token_kl": {
+          "higher_is_better": false,
+          "coefficient": 0.0,
+          "description": "Diagnostic: mean KL(full || sparse) over the same steps (capped at 10)."
+        },
+        "attention_recall": {
           "higher_is_better": true,
-          "coefficient": 0.3,
-          "description": "Rewards token-work reduction derived from selector traces rather than reported summary stats."
+          "coefficient": 0.0,
+          "description": "Diagnostic: mean full-attention probability mass covered by the attended tokens, over layers, query heads and the same steps."
         },
-        "token_count_consistency_error": {
-          "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Penalizes disagreement between reported sparse-token counts and trace-derived counts."
-        },
-        "selector_calls": {
+        "work_fraction": {
           "higher_is_better": false,
           "coefficient": 0.0,
-          "description": "Diagnostic raw selector invocation count for the scored slice."
+          "description": "Diagnostic: decode KV-cache traffic used (attended prompt pages + selector metadata reads) as a fraction of full attention. Bounded by the experiment's budget; a run over budget fails."
         },
-        "selector_call_rate": {
-          "higher_is_better": false,
-          "coefficient": -0.1,
-          "description": "Penalizes selector invocations normalized by scored query positions."
-        },
-        "sparse_attention_tokens": {
+        "selector_work_fraction": {
           "higher_is_better": false,
           "coefficient": 0.0,
-          "description": "Diagnostic absolute sparse attention-token count used to compute work reduction."
-        },
-        "dense_attention_tokens": {
-          "higher_is_better": false,
-          "coefficient": 0.0,
-          "description": "Diagnostic absolute dense attention-token count used to compute work reduction."
+          "description": "Diagnostic: the part of work_fraction spent reading selector metadata."
         }
       },
       "results": {
         "dense": {
           "type": "baseline",
-          "output_cosine": 1.0,
-          "relative_mse": 0.0,
-          "anchor_page_recall": 1.0,
-          "attention_token_reduction": 0.0,
-          "selector_calls": 0.0,
-          "sparse_attention_tokens": 1048576.0,
-          "dense_attention_tokens": 1048576.0
+          "next_token_tv": 0.0,
+          "top1_agreement": 0.0,
+          "next_token_kl": 0.0,
+          "attention_recall": 0.0,
+          "work_fraction": 0.0,
+          "selector_work_fraction": 0.0
         },
         "streaming_only": {
           "type": "baseline",
-          "output_cosine": 0.5,
-          "relative_mse": 0.5,
-          "anchor_page_recall": 0.0,
-          "attention_token_reduction": 0.921875,
-          "selector_calls": 0.0,
-          "sparse_attention_tokens": 81920.0,
-          "dense_attention_tokens": 1048576.0
+          "next_token_tv": 0.0,
+          "top1_agreement": 0.0,
+          "next_token_kl": 0.0,
+          "attention_recall": 0.0,
+          "work_fraction": 0.0,
+          "selector_work_fraction": 0.0
+        },
+        "quest_page64": {
+          "type": "baseline",
+          "next_token_tv": 0.0,
+          "top1_agreement": 0.0,
+          "next_token_kl": 0.0,
+          "attention_recall": 0.0,
+          "work_fraction": 0.0,
+          "selector_work_fraction": 0.0
         },
         "lserve": {
           "type": "proposed",
-          "output_cosine": 0.99,
-          "relative_mse": 0.05,
-          "anchor_page_recall": 0.99,
-          "attention_token_reduction": 0.5,
-          "selector_calls": 32.0,
-          "sparse_attention_tokens": 106496.0,
-          "dense_attention_tokens": 1048576.0
+          "next_token_tv": 0.0,
+          "top1_agreement": 0.0,
+          "next_token_kl": 0.0,
+          "attention_recall": 0.0,
+          "work_fraction": 0.0,
+          "selector_work_fraction": 0.0
         }
+      },
+      "_paper_reported": {
+        "longbench_avg_llama3_8b": {
+          "dense": 38.9,
+          "lserve": 38.6
+        },
+        "longbench_avg_llama2_7b": {
+          "dense": 39.5,
+          "lserve": 39.4
+        },
+        "ruler_64k_llama3_8b": {
+          "dense": 86.8,
+          "lserve_4096": 85.6,
+          "lserve_8192": 86.1
+        },
+        "decode_speedup_vs_vllm": "1.3x-2.1x average",
+        "note": "Table 2 / Table 3 / Fig. 10. Task accuracy (%), not on this gym's scale."
       }
     },
-    "attention_fidelity_efficiency_8k": {
-      "description": "Scaled additional setting: the sparse long-context attention computation at doubled context length should preserve dense outputs while increasing the attention-token work reduction.",
-      "notes": "These are scaled synthetic-gym targets, not copied paper table values. The 8k fixture preserves the long-context efficiency/fidelity tradeoff while staying small enough for repeatable CPU test jobs.",
-      "weight": 0.25,
-      "primary_metric": "output_cosine",
+    "needle_retrieval": {
+      "description": "Retrieval of facts placed deep in the long prompt at the same fixed decode work budget: teacher-forced accuracy of the sparse model on the 7 digits of each needle answer (two needles per episode).",
+      "notes": "Measured on Qwen2.5-0.5B-Instruct (GQA, 24 layers x 2 KV heads) decoding 12 held-out LongBench gov_report/qmsum prompts of 8192 tokens with two inserted needle facts, 64-token KV pages, under a fixed decode work budget. The paper reports task accuracy of Llama-3-8B / Llama-2-7B on LongBench, RULER and NIAH at 32K-256K context with a 4096-token budget; those numbers are not on this scale and are kept under _paper_reported.",
+      "weight": 0.35,
+      "primary_metric": "needle_accuracy",
       "metrics": {
-        "output_cosine": {
+        "needle_accuracy": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Measures whether candidate sparse-attention outputs preserve the dense-attention reference."
+          "description": "Fraction of needle-answer digit steps where the sparse model's most likely next token is the correct digit."
         },
-        "relative_mse": {
+        "needle_tv": {
           "higher_is_better": false,
-          "coefficient": -0.5,
-          "description": "Penalizes dense-reference output drift that cosine similarity can hide."
-        },
-        "tail_output_cosine": {
-          "higher_is_better": true,
-          "coefficient": 0.3,
-          "description": "Checks output fidelity on later query positions so candidates cannot only tune early visible positions."
-        },
-        "tail_relative_mse": {
-          "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Penalizes late-query output drift on the train/test slice."
-        },
-        "reuse_output_cosine": {
-          "higher_is_better": true,
-          "coefficient": 0.3,
-          "description": "Checks output fidelity specifically at positions that should use reused selector decisions."
-        },
-        "reuse_relative_mse": {
-          "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Penalizes output drift at selector-reuse positions."
-        },
-        "anchor_page_recall": {
-          "higher_is_better": true,
-          "coefficient": 0.4,
-          "description": "Checks whether the selected pages include the planted long-context retrieval targets."
-        },
-        "distant_anchor_page_recall": {
-          "higher_is_better": true,
-          "coefficient": 0.4,
-          "description": "Restricts selection recall to targets outside sink/local streaming pages."
-        },
-        "reuse_anchor_page_recall": {
-          "higher_is_better": true,
-          "coefficient": 0.3,
-          "description": "Checks target-page retention at selector-reuse positions."
-        },
-        "attention_token_reduction": {
-          "higher_is_better": true,
           "coefficient": 0.5,
-          "description": "Rewards machine-independent reduction in attention-token work."
+          "description": "Mean total-variation distance to the full-attention next-token distribution on the needle-digit steps."
         },
-        "trace_attention_token_reduction": {
-          "higher_is_better": true,
-          "coefficient": 0.3,
-          "description": "Rewards token-work reduction derived from selector traces rather than reported summary stats."
-        },
-        "token_count_consistency_error": {
-          "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Penalizes disagreement between reported sparse-token counts and trace-derived counts."
-        },
-        "selector_calls": {
+        "needle_kl": {
           "higher_is_better": false,
           "coefficient": 0.0,
-          "description": "Diagnostic raw selector invocation count for the scored slice."
+          "description": "Diagnostic: mean KL(full || sparse) on the needle-digit steps (capped at 10)."
         },
-        "selector_call_rate": {
-          "higher_is_better": false,
-          "coefficient": -0.1,
-          "description": "Penalizes selector invocations normalized by scored query positions."
-        },
-        "sparse_attention_tokens": {
+        "work_fraction": {
           "higher_is_better": false,
           "coefficient": 0.0,
-          "description": "Diagnostic absolute sparse attention-token count used to compute work reduction."
-        },
-        "dense_attention_tokens": {
-          "higher_is_better": false,
-          "coefficient": 0.0,
-          "description": "Diagnostic absolute dense attention-token count used to compute work reduction."
+          "description": "Diagnostic: decode KV-cache traffic used (attended prompt pages + selector metadata reads) as a fraction of full attention. Bounded by the experiment's budget; a run over budget fails."
         }
       },
       "results": {
         "dense": {
           "type": "baseline",
-          "output_cosine": 1.0,
-          "relative_mse": 0.0,
-          "anchor_page_recall": 1.0,
-          "attention_token_reduction": 0.0,
-          "selector_calls": 0.0,
-          "sparse_attention_tokens": 2097152.0,
-          "dense_attention_tokens": 2097152.0
+          "needle_accuracy": 0.0,
+          "needle_tv": 0.0,
+          "needle_kl": 0.0,
+          "work_fraction": 0.0
         },
         "streaming_only": {
           "type": "baseline",
-          "output_cosine": 0.5,
-          "relative_mse": 0.5,
-          "anchor_page_recall": 0.0,
-          "attention_token_reduction": 0.9609375,
-          "selector_calls": 0.0,
-          "sparse_attention_tokens": 81920.0,
-          "dense_attention_tokens": 2097152.0
+          "needle_accuracy": 0.0,
+          "needle_tv": 0.0,
+          "needle_kl": 0.0,
+          "work_fraction": 0.0
+        },
+        "quest_page64": {
+          "type": "baseline",
+          "needle_accuracy": 0.0,
+          "needle_tv": 0.0,
+          "needle_kl": 0.0,
+          "work_fraction": 0.0
         },
         "lserve": {
           "type": "proposed",
-          "output_cosine": 0.99,
-          "relative_mse": 0.05,
-          "anchor_page_recall": 0.99,
-          "attention_token_reduction": 0.9,
-          "selector_calls": 32.0,
-          "sparse_attention_tokens": 106496.0,
-          "dense_attention_tokens": 2097152.0
+          "needle_accuracy": 0.0,
+          "needle_tv": 0.0,
+          "needle_kl": 0.0,
+          "work_fraction": 0.0
         }
+      },
+      "_paper_reported": {
+        "niah_llama3_8b": "LServe matches dense accuracy across depths and lengths (Fig. 9)",
+        "page_size_dilemma": "Quest-style selection with 64-token pages loses NIAH accuracy even with a proportionally larger budget (Fig. 6); hierarchical paging with 16-token logical pages restores it at the same budget (Fig. 13)",
+        "note": "Figures only; no numeric table."
       }
     },
-    "selector_reuse_efficiency": {
-      "description": "Scaled secondary-claim reproduction: reusing context-choice decisions should reduce auxiliary selector invocations by the reuse interval while preserving sparse-attention fidelity.",
-      "notes": "These are scaled synthetic-gym targets, not copied paper table values. The paper reports serving-system overhead reductions; this gym scores the corresponding machine-independent selector-call count on saved artifacts.",
+    "tight_budget": {
+      "description": "The same episodes at a tighter decode work budget (352 token-equivalents per KV head per step, 4.3% of full attention): next-token fidelity and needle retrieval when pages are scarce.",
+      "notes": "Measured on Qwen2.5-0.5B-Instruct (GQA, 24 layers x 2 KV heads) decoding 12 held-out LongBench gov_report/qmsum prompts of 8192 tokens with two inserted needle facts, 64-token KV pages, under a fixed decode work budget. The paper reports task accuracy of Llama-3-8B / Llama-2-7B on LongBench, RULER and NIAH at 32K-256K context with a 4096-token budget; those numbers are not on this scale and are kept under _paper_reported. The tighter operating point is a stress setting added for headroom; the paper's own budget ablation is LServe-4096 vs LServe-8192.",
       "weight": 0.25,
-      "primary_metric": "reuse_relative_mse",
+      "primary_metric": "next_token_tv",
       "metrics": {
-        "output_cosine": {
-          "higher_is_better": true,
+        "next_token_tv": {
+          "higher_is_better": false,
           "coefficient": 1.0,
-          "description": "Measures whether candidate sparse-attention outputs preserve the dense-attention reference."
+          "description": "Mean total-variation distance to full attention over the reference-answer steps."
         },
-        "relative_mse": {
-          "higher_is_better": false,
-          "coefficient": -0.5,
-          "description": "Penalizes dense-reference output drift that cosine similarity can hide."
-        },
-        "tail_output_cosine": {
+        "top1_agreement": {
           "higher_is_better": true,
           "coefficient": 0.3,
-          "description": "Checks output fidelity on later query positions so candidates cannot only tune early visible positions."
+          "description": "Fraction of reference-answer steps with the same most likely next token as full attention."
         },
-        "tail_relative_mse": {
-          "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Penalizes late-query output drift on the train/test slice."
-        },
-        "reuse_output_cosine": {
+        "needle_accuracy": {
           "higher_is_better": true,
-          "coefficient": 0.3,
-          "description": "Checks output fidelity specifically at positions that should use reused selector decisions."
+          "coefficient": 0.5,
+          "description": "Teacher-forced accuracy on needle-answer digits."
         },
-        "reuse_relative_mse": {
-          "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Penalizes output drift at selector-reuse positions."
-        },
-        "anchor_page_recall": {
-          "higher_is_better": true,
-          "coefficient": 0.4,
-          "description": "Checks whether the selected pages include the planted long-context retrieval targets."
-        },
-        "distant_anchor_page_recall": {
-          "higher_is_better": true,
-          "coefficient": 0.4,
-          "description": "Restricts selection recall to targets outside sink/local streaming pages."
-        },
-        "reuse_anchor_page_recall": {
-          "higher_is_better": true,
-          "coefficient": 0.3,
-          "description": "Checks target-page retention at selector-reuse positions."
-        },
-        "attention_token_reduction": {
-          "higher_is_better": true,
-          "coefficient": 0.3,
-          "description": "Rewards machine-independent reduction in attention-token work."
-        },
-        "trace_attention_token_reduction": {
-          "higher_is_better": true,
-          "coefficient": 0.2,
-          "description": "Rewards token-work reduction derived from selector traces rather than reported summary stats."
-        },
-        "token_count_consistency_error": {
-          "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Penalizes disagreement between reported sparse-token counts and trace-derived counts."
-        },
-        "selector_calls": {
+        "work_fraction": {
           "higher_is_better": false,
           "coefficient": 0.0,
-          "description": "Diagnostic raw selector invocation count for the scored slice."
+          "description": "Diagnostic: decode KV-cache traffic used (attended prompt pages + selector metadata reads) as a fraction of full attention. Bounded by the experiment's budget; a run over budget fails."
         },
-        "selector_call_rate": {
-          "higher_is_better": false,
-          "coefficient": -0.1,
-          "description": "Penalizes selector invocations normalized by scored query positions."
-        },
-        "sparse_attention_tokens": {
+        "selector_work_fraction": {
           "higher_is_better": false,
           "coefficient": 0.0,
-          "description": "Diagnostic absolute sparse attention-token count used to compute work reduction."
-        },
-        "dense_attention_tokens": {
-          "higher_is_better": false,
-          "coefficient": 0.0,
-          "description": "Diagnostic absolute dense attention-token count used to compute work reduction."
+          "description": "Diagnostic: the part of work_fraction spent reading selector metadata."
         }
       },
       "results": {
         "dense": {
           "type": "baseline",
-          "output_cosine": 1.0,
-          "relative_mse": 0.0,
-          "anchor_page_recall": 1.0,
-          "attention_token_reduction": 0.0,
-          "selector_calls": 0.0,
-          "sparse_attention_tokens": 1048576.0,
-          "dense_attention_tokens": 1048576.0
+          "next_token_tv": 0.0,
+          "top1_agreement": 0.0,
+          "needle_accuracy": 0.0,
+          "work_fraction": 0.0,
+          "selector_work_fraction": 0.0
         },
-        "lserve_reuse1": {
-          "type": "proposed",
-          "output_cosine": 0.99,
-          "relative_mse": 0.05,
-          "reuse_relative_mse": 0.0,
-          "anchor_page_recall": 0.99,
-          "attention_token_reduction": 0.5,
-          "selector_calls": 128.0,
-          "sparse_attention_tokens": 106496.0,
-          "dense_attention_tokens": 1048576.0
+        "streaming_only": {
+          "type": "baseline",
+          "next_token_tv": 0.0,
+          "top1_agreement": 0.0,
+          "needle_accuracy": 0.0,
+          "work_fraction": 0.0,
+          "selector_work_fraction": 0.0
         },
-        "lserve_reuse4": {
+        "quest_page64": {
+          "type": "baseline",
+          "next_token_tv": 0.0,
+          "top1_agreement": 0.0,
+          "needle_accuracy": 0.0,
+          "work_fraction": 0.0,
+          "selector_work_fraction": 0.0
+        },
+        "lserve": {
           "type": "proposed",
-          "output_cosine": 0.99,
-          "relative_mse": 0.05,
-          "reuse_relative_mse": 0.0,
-          "anchor_page_recall": 0.99,
-          "attention_token_reduction": 0.5,
-          "selector_calls": 32.0,
-          "sparse_attention_tokens": 106496.0,
-          "dense_attention_tokens": 1048576.0
+          "next_token_tv": 0.0,
+          "top1_agreement": 0.0,
+          "needle_accuracy": 0.0,
+          "work_fraction": 0.0,
+          "selector_work_fraction": 0.0
         }
+      },
+      "_paper_reported": {
+        "ruler_256k_llama3_8b": {
+          "dense": 79.4,
+          "lserve_4096": 75.7,
+          "lserve_8192": 79.1
+        },
+        "reuse_interval_ruler_64k_lserve_4096": {
+          "1": 86.2,
+          "2": 85.6,
+          "4": 85.6,
+          "8": 84.8,
+          "16": 83.2,
+          "dense": 86.8
+        },
+        "note": "Table 3 and Table 6. Task accuracy (%), not on this gym's scale."
       }
     }
   }

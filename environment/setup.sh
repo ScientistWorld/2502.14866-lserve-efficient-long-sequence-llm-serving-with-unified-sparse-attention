@@ -6,14 +6,12 @@
 # job submissions without rebuilding the container.
 #
 # Put ALL pip installs here, NOT in container.def.
-# Only use container.def for the base Docker image and apt-get packages.
+# Use: uv pip install --system <packages>  (no virtual environments)
 #
-# IMPORTANT: Install into the SYSTEM Python, not a virtual environment.
-# The overlay may be recreated on container rebuilds — a venv inside
-# it will be lost and all subsequent jobs will fail.
-# Use: uv pip install --system <packages>
-# Do NOT create a venv (python -m venv, virtualenv, etc.).
+# torch, numpy: model + evaluator; safetensors, tokenizers: loading the frozen
+# Qwen2.5-0.5B-Instruct weights/tokenizer; transformers: only used by the
+# one-off cross-check of the gym's own Qwen2 forward (redteam/hardening).
 
 set -e
 
-uv pip install --system torch numpy
+uv pip install --system torch numpy safetensors tokenizers transformers

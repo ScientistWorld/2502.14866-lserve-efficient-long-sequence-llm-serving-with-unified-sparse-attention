@@ -1,19 +1,13 @@
 #!/bin/bash
-# Example job script submitted via the end-of-turn YAML block.
-#
-# This runs inside the compute container with:
-#   - Your workspace mounted at /home/user
-#   - GPU(s) available
-#   - No internet access
-#
-# Make sure all data, code, and dependencies are already in the
-# workspace or baked into the container before submitting.
-
-set -e
-
+# Job script: rebuild the reference end to end (scripts/reproduce.sh), validate,
+# then run the hardening audit (variants and shortcuts through the hidden test).
 cd /home/user
-
-bash scripts/reproduce.sh
-bash scripts/evaluate_train.sh
-bash scripts/evaluate_test.sh
-python validate.py --compare
+R=redteam/hardening/results
+mkdir -p $R
+python -c "import torch, safetensors, tokenizers; print('torch', torch.__version__, 'cuda', torch.cuda.is_available())"
+python -m redteam.hardening.check_runner 2>&1 | tee $R/check_runner.log
+set -e -o pipefail
+bash scripts/reproduce.sh 2>&1 | tee $R/reproduce.log
+set +e
+python validate.py 2>&1 | tee $R/validate.log
+bash redteam/hardening/run_all.sh

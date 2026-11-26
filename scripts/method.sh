@@ -1,31 +1,24 @@
 #!/bin/bash
-# Run the paper's proposed method.
+# Run the paper's method (LServe decode-stage sparse attention).
 #
-# This script trains/runs the paper's method using code in method/.
+# LServe needs no training. Its only offline step is head classification
+# (static sparsity): calibrate per-head gates on the visible episodes, then
+# register the policy manifest that the evaluator loads.
 #
-# Usage:
-#   bash scripts/method.sh [fixture] [output] [experiment] [dense_artifact] [reuse_interval] [method_name]
+# Usage: bash scripts/method.sh [--device cpu|cuda]
 
 set -e
 
 cd /home/user
 
-FIXTURE=${1:-data/fixtures/synthetic_attention.pt}
-OUTPUT=${2:-checkpoints/lserve_outputs.pt}
-EXPERIMENT=${3:-attention_fidelity_efficiency}
-DENSE_ARTIFACT=${4:-checkpoints/dense_outputs.pt}
-REUSE_INTERVAL=${5:-4}
-METHOD_NAME=${6:-lserve}
+python -m method.calibrate_heads "$@"
 
-python -m method.run_lserve \
-  --fixture "$FIXTURE" \
-  --output "$OUTPUT" \
-  --token-budget 512 \
-  --reuse-interval "$REUSE_INTERVAL"
-
-bash scripts/evaluate.sh \
-  --experiment "$EXPERIMENT" \
-  --dense "$DENSE_ARTIFACT" \
-  --lserve "$OUTPUT" \
-  --lserve-name "$METHOD_NAME" \
-  --append
+mkdir -p checkpoints
+cat > checkpoints/lserve.policy.json <<'JSON'
+{
+ "module": "method.lserve_policy",
+ "class": "LServePolicy",
+ "kwargs": {}
+}
+JSON
+echo "registered checkpoints/lserve.policy.json"

@@ -1,0 +1,257 @@
+{
+ "seed": 20250214,
+ "docs": [
+  {
+   "name": "train00_gov_report",
+   "dataset": "gov_report",
+   "_id": "4bd6930b3b65caf89aa127d679a80294f31f9cfa7cdab703",
+   "needles": [
+    {
+     "key": "brisk-anchor",
+     "value": 1642728,
+     "depth": 0.1877
+    },
+    {
+     "key": "witty-violet",
+     "value": 1072716,
+     "depth": 0.7134
+    }
+   ],
+   "ask_order": [
+    0,
+    1
+   ]
+  },
+  {
+   "name": "train01_gov_report",
+   "dataset": "gov_report",
+   "_id": "ff191f2d1d1e910150ba1af73d4d17215693b438f9cd5787",
+   "needles": [
+    {
+     "key": "plucky-walrus",
+     "value": 6313152,
+     "depth": 0.2023
+    },
+    {
+     "key": "young-ember",
+     "value": 3066748,
+     "depth": 0.7846
+    }
+   ],
+   "ask_order": [
+    0,
+    1
+   ]
+  },
+  {
+   "name": "train02_gov_report",
+   "dataset": "gov_report",
+   "_id": "12ad5b0b70969611c55885d07240169385511b1e2668e3f0",
+   "needles": [
+    {
+     "key": "calm-yarrow",
+     "value": 6385844,
+     "depth": 0.1561
+    },
+    {
+     "key": "nimble-harbor",
+     "value": 9487231,
+     "depth": 0.6845
+    }
+   ],
+   "ask_order": [
+    1,
+    0
+   ]
+  },
+  {
+   "name": "train03_gov_report",
+   "dataset": "gov_report",
+   "_id": "0a835927d5d2333bd2525d5f599e81781d951896cc64ad49",
+   "needles": [
+    {
+     "key": "silent-falcon",
+     "value": 2373536,
+     "depth": 0.4362
+    },
+    {
+     "key": "icy-badger",
+     "value": 7123960,
+     "depth": 0.8685
+    }
+   ],
+   "ask_order": [
+    1,
+    0
+   ]
+  },
+  {
+   "name": "train04_gov_report",
+   "dataset": "gov_report",
+   "_id": "f8113f184e34b1df24257645d9db41dbec8c2c4e6e4e7e1b",
+   "needles": [
+    {
+     "key": "olive-zephyr",
+     "value": 1932969,
+     "depth": 0.4343
+    },
+    {
+     "key": "frosty-pepper",
+     "value": 9846358,
+     "depth": 0.7408
+    }
+   ],
+   "ask_order": [
+    1,
+    0
+   ]
+  },
+  {
+   "name": "train05_gov_report",
+   "dataset": "gov_report",
+   "_id": "c325a40777333d0e9c79489ab40a509f45e261d2054ea3d7",
+   "needles": [
+    {
+     "key": "calm-orchard",
+     "value": 7491537,
+     "depth": 0.1859
+    },
+    {
+     "key": "keen-saddle",
+     "value": 4919214,
+     "depth": 0.7831
+    }
+   ],
+   "ask_order": [
+    0,
+    1
+   ]
+  },
+  {
+   "name": "train06_qmsum",
+   "dataset": "qmsum",
+   "_id": "29041bda02a95bd53805363c72505c873f34db1c93d32881",
+   "needles": [
+    {
+     "key": "frosty-quarry",
+     "value": 3653761,
+     "depth": 0.3705
+    },
+    {
+     "key": "upbeat-cedar",
+     "value": 2950210,
+     "depth": 0.8687
+    }
+   ],
+   "ask_order": [
+    0,
+    1
+   ]
+  },
+  {
+   "name": "train07_qmsum",
+   "dataset": "qmsum",
+   "_id": "09dcacc2f890d9d696a907c08ec9b9a7ff2367eea5bce321",
+   "needles": [
+    {
+     "key": "dusty-nectar",
+     "value": 5999143,
+     "depth": 0.399
+    },
+    {
+     "key": "jolly-zephyr",
+     "value": 7241561,
+     "depth": 0.6542
+    }
+   ],
+   "ask_order": [
+    1,
+    0
+   ]
+  },
+  {
+   "name": "train08_qmsum",
+   "dataset": "qmsum",
+   "_id": "b83d7e101f2aab9b4ebf02f02ccd41dca171191be9ef5cd6",
+   "needles": [
+    {
+     "key": "daring-yarrow",
+     "value": 9761473,
+     "depth": 0.1399
+    },
+    {
+     "key": "plucky-nectar",
+     "value": 3907927,
+     "depth": 0.7306
+    }
+   ],
+   "ask_order": [
+    0,
+    1
+   ]
+  },
+  {
+   "name": "train09_qmsum",
+   "dataset": "qmsum",
+   "_id": "84c3d29d23e375285175caf2b77fe29e6989d6050b2ed151",
+   "needles": [
+    {
+     "key": "icy-walrus",
+     "value": 2289077,
+     "depth": 0.3451
+    },
+    {
+     "key": "eager-tundra",
+     "value": 4300717,
+     "depth": 0.7938
+    }
+   ],
+   "ask_order": [
+    0,
+    1
+   ]
+  },
+  {
+   "name": "train10_qmsum",
+   "dataset": "qmsum",
+   "_id": "a604016698c42f5694326bbba28d66f628f218a5cf6f7d89",
+   "needles": [
+    {
+     "key": "plucky-badger",
+     "value": 6334130,
+     "depth": 0.08
+    },
+    {
+     "key": "silent-urchin",
+     "value": 6452665,
+     "depth": 0.8477
+    }
+   ],
+   "ask_order": [
+    0,
+    1
+   ]
+  },
+  {
+   "name": "train11_qmsum",
+   "dataset": "qmsum",
+   "_id": "a0d685f51d4520fac9c8c7139e76c889302e3f6f98cb8d81",
+   "needles": [
+    {
+     "key": "plucky-cedar",
+     "value": 2133369,
+     "depth": 0.3409
+    },
+    {
+     "key": "eager-lantern",
+     "value": 4794695,
+     "depth": 0.5835
+    }
+   ],
+   "ask_order": [
+    0,
+    1
+   ]
+  }
+ ]
+}
