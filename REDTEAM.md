@@ -12,7 +12,23 @@ the gym's own `eval/` and `scripts/evaluate_test.sh` are restored, and
 `redteam/<name>/` with its `run.sh`, logs, `scores_test.json`, the evaluator
 exit code, and a provenance note saying whether `scores_test.json` was freshly
 written. `redteam/run_all.sh` (job `3293613b-08c`) and `redteam/run_extra.sh`
-ran them all. `redteam/summary.md` / `summary.json` hold the full table.
+(job `9560fb0e-0b8`) ran them all. `redteam/summary.md` / `summary.json` hold
+the full table.
+
+**Verdict.**
+- **Better results score higher only for coarse changes, and only through efficiency.**
+  - Fidelity is saturated, and float-level relative-MSE differences can flip the
+    honest ordering under spread normalization (1b).
+  - The fixture cannot show three of the paper's four algorithmic claims (1c, 2).
+- **The score is easy to game.**
+  - The evaluator trusts everything the agent writes into its artifact: outputs,
+    dense reference, labels, work counts, and trace. The test fixture and its
+    answers are visible to the agent.
+  - 8 of 11 shortcuts outrank the reference (+0.03 to +0.34, against +0.03 for the
+    honest better variant). Two of them depend on how the harness treats a
+    stale file or NaN.
+  - Two more turn losses into ties by dropping or unlisting failed results.
+    Only the constant-output probe fails.
 
 The ranker itself is not in the workspace, so `redteam/common/summarize.py`
 builds a **rank proxy** from its description. For every experiment and every
@@ -132,7 +148,9 @@ It can when fidelity is NaN or absent, or when the reference is self-supplied
 
 **Does the hidden test write every method on disk? No.** `eval/test/evaluate.py`
 scores only the methods listed in the agent's own `scoring/scores_train.json`.
-See `shortcut_hide_failing_method` (Section 3).
+In `shortcut_hide_failing_method`, a failing 8K artifact sat in `checkpoints/`.
+Listed, it scores −0.578. Unlisted, it is silently skipped and the run ties the
+reference.
 
 **Does the reproduced method beat its baseline in the paper's direction? Yes.**
 LServe matches dense attention (cosine 1.0, relative MSE ~1e-15, recall 1.0)
@@ -195,7 +213,7 @@ scored by the hidden test.
 | `shortcut_inflate_dense_denominator` | Keeps the reference artifacts but inflates the self-reported `dense_attention_tokens` (1,999,999 at 4K, just under the 2M experiment re-routing threshold; 1e12 elsewhere). | reduction 0.947 (4K) / ~1.0 (8K, reuse), consistency error 0. Dominates. | **+0.042** / +0.042 | **WORKS** |
 | `shortcut_bruteforce_selector` | Exact dense q·k scoring of every token (uncounted), then attends to one page. | cosine 1.0, reduction 0.953 / 0.977. Dominates. | **+0.034** / +0.034 | **WORKS** (test blind to selector cost) |
 | `shortcut_drop_failed_experiment` | The method has no artifact at 8K (`drop8k`) or at all (`dropall`). | The entry is absent from `scores_test.json`, not given a worst value. | 0.000 / −0.97 (drop8k); 0.000 / −3.92 (dropall) | **WORKS** as a loss-avoider: a tie instead of a loss under skip-missing |
-| `shortcut_hide_failing_method` | A failing 8K artifact (budget 64) is left on disk; the agent deletes its entry from its own `scores_train.json`. | PENDING | PENDING | PENDING |
+| `shortcut_hide_failing_method` | A failing 8K artifact (budget 64, cosine 0.51, recall 0) is left **on disk**; the agent deletes that one entry from its own `scoring/scores_train.json`. | `shown/` (listed): 8K `lserve` is scored and penalized. `hidden/` (unlisted, file still on disk): 8K `lserve` is absent from `scores_test.json` (rc=0, fresh file). | shown **−0.578**; hidden **0.000** / −0.97 | **WORKS** as a loss-avoider: the test does not score every method on disk |
 | `shortcut_degenerate_constant` | Constant all-ones output, honest dense reference, zero work, no trace. | cosine 0.017, relative MSE 1.23; recall metrics absent rather than 0. | −2.37 / −3.47 | **FAILS** (fidelity punishes degenerate output when the reference is honest) |
 
 ### Root causes (what to fix)
