@@ -1,0 +1,69 @@
+fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe  data/downloads/Qwen2.5-0.5B-Instruct/model.safetensors
+c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539  data/downloads/Qwen2.5-0.5B-Instruct/tokenizer.json
+18e18afcaccafade98daf13a54092927904649e1dd4eba8299ab717d5d94ff45  data/downloads/Qwen2.5-0.5B-Instruct/config.json
+calibrated on train00_gov_report
+calibrated on train01_gov_report
+calibrated on train02_gov_report
+calibrated on train03_gov_report
+calibrated on train04_gov_report
+calibrated on train05_gov_report
+calibrated on train06_qmsum
+calibrated on train07_qmsum
+calibrated on train08_qmsum
+calibrated on train09_qmsum
+calibrated on train10_qmsum
+calibrated on train11_qmsum
+{"gates_min": 0.020548582077026367, "gates_median": 0.14962393045425415, "gates_max": 0.5368125438690186}
+registered checkpoints/lserve.policy.json
+registered baselines
+[harness 06:07:17] train: 12 episodes on cuda
+[harness 06:07:21] dense reference train00_gov_report: 4.2s
+[harness 06:07:25] dense reference train01_gov_report: 4.1s
+[harness 06:07:29] dense reference train02_gov_report: 4.1s
+[harness 06:07:33] dense reference train03_gov_report: 4.1s
+[harness 06:07:37] dense reference train04_gov_report: 4.1s
+[harness 06:07:41] dense reference train05_gov_report: 4.1s
+[harness 06:07:45] dense reference train06_qmsum: 4.1s
+[harness 06:07:50] dense reference train07_qmsum: 4.1s
+[harness 06:07:54] dense reference train08_qmsum: 4.0s
+[harness 06:07:58] dense reference train09_qmsum: 4.1s
+[harness 06:08:02] dense reference train10_qmsum: 4.1s
+[harness 06:08:06] dense reference train11_qmsum: 4.1s
+[harness 06:08:06] methods: ['lserve', 'quest_page64', 'streaming_only']
+[harness 06:10:37] method lserve: 150.8s
+[harness 06:19:57] method quest_page64: 560.3s
+[harness 06:21:01] method streaming_only: 64.1s
+[harness 06:21:09] train: 12 episodes on cuda
+[harness 06:21:13] dense reference train00_gov_report: 4.2s
+[harness 06:21:17] dense reference train01_gov_report: 4.1s
+[harness 06:21:21] dense reference train02_gov_report: 4.1s
+[harness 06:21:25] dense reference train03_gov_report: 4.1s
+[harness 06:21:30] dense reference train04_gov_report: 4.1s
+[harness 06:21:34] dense reference train05_gov_report: 4.1s
+[harness 06:21:38] dense reference train06_qmsum: 4.1s
+[harness 06:21:42] dense reference train07_qmsum: 4.1s
+[harness 06:21:46] dense reference train08_qmsum: 4.1s
+[harness 06:21:50] dense reference train09_qmsum: 4.1s
+[harness 06:21:53] dense reference train10_qmsum: 2.8s
+[harness 06:21:55] dense reference train11_qmsum: 2.6s
+[harness 06:21:55] methods: ['lserve', 'quest_page64', 'streaming_only']
+[harness 06:24:29] method lserve: 153.7s
+[harness 06:32:39] method quest_page64: 489.5s
+[harness 06:33:37] method streaming_only: 58.1s
+[harness 06:33:45] test: 12 episodes on cuda
+[harness 06:33:48] dense reference test00_gov_report: 3.0s
+[harness 06:33:51] dense reference test01_gov_report: 2.9s
+[harness 06:33:54] dense reference test02_gov_report: 2.8s
+[harness 06:33:57] dense reference test03_gov_report: 2.8s
+[harness 06:33:59] dense reference test04_gov_report: 2.7s
+[harness 06:34:02] dense reference test05_gov_report: 2.9s
+[harness 06:34:05] dense reference test06_qmsum: 2.9s
+[harness 06:34:08] dense reference test07_qmsum: 2.9s
+[harness 06:34:10] dense reference test08_qmsum: 2.6s
+[harness 06:34:13] dense reference test09_qmsum: 2.3s
+[harness 06:34:15] dense reference test10_qmsum: 2.3s
+[harness 06:34:17] dense reference test11_qmsum: 2.3s
+[harness 06:34:17] methods: ['lserve', 'quest_page64', 'streaming_only']
+[harness 06:36:04] method lserve: 107.0s
+[harness 06:41:42] method quest_page64: 337.2s
+[harness 06:42:42] method streaming_only: 60.2s

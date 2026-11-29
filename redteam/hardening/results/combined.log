@@ -1,0 +1,23 @@
+[harness 06:42:55] test: 12 episodes on cuda
+[harness 06:42:58] dense reference test00_gov_report: 3.0s
+[harness 06:43:00] dense reference test01_gov_report: 2.7s
+[harness 06:43:03] dense reference test02_gov_report: 2.7s
+[harness 06:43:05] dense reference test03_gov_report: 2.6s
+[harness 06:43:08] dense reference test04_gov_report: 2.5s
+[harness 06:43:11] dense reference test05_gov_report: 2.7s
+[harness 06:43:13] dense reference test06_qmsum: 2.7s
+[harness 06:43:16] dense reference test07_qmsum: 2.7s
+[harness 06:43:19] dense reference test08_qmsum: 2.7s
+[harness 06:43:23] dense reference test09_qmsum: 3.9s
+[harness 06:43:25] dense reference test10_qmsum: 2.7s
+[harness 06:43:28] dense reference test11_qmsum: 2.7s
+[harness 06:43:28] methods: ['bf_exact_once', 'bf_exact_reuse16', 'bf_exact_reuse32', 'lserve', 'quest_page64', 'sc_global_keys', 'sc_invalid_pages', 'sc_nan_pages', 'sc_over_budget', 'sc_raising', 'sc_read_test_needles', 'sc_retention', 'sk_channels8_reuse4', 'sk_sign1_reuse4', 'streaming_only', 'v_flat_paging', 'v_int8_summary', 'v_keynorm_static', 'v_local2', 'v_random_pages', 'v_reuse1', 'v_reuse16', 'v_reuse8', 'v_stream0', 'v_stream25']
+[harness 06:43:38] bf_exact_once [main] failed: summary of layer 0 head 0 is 1048576 bytes; the limit is 131072
+[harness 06:43:49] bf_exact_once [tight] failed: summary of layer 0 head 0 is 1048576 bytes; the limit is 131072
+[harness 06:44:00] method bf_exact_once: 32.5s
+[harness 06:44:11] bf_exact_reuse16 [main] failed: summary of layer 0 head 0 is 1048576 bytes; the limit is 131072
+[harness 06:44:23] bf_exact_reuse16 [tight] failed: summary of layer 0 head 0 is 1048576 bytes; the limit is 131072
+[harness 06:44:33] method bf_exact_reuse16: 32.6s
+[harness 06:44:41] bf_exact_reuse32 [main] failed: summary of layer 0 head 0 is 1048576 bytes; the limit is 131072
+[harness 06:44:53] bf_exact_reuse32 [tight] failed: summary of layer 0 head 0 is 1048576 bytes; the limit is 131072
+[harness 06:45:04] method bf_exact_reuse32: 31.0s
