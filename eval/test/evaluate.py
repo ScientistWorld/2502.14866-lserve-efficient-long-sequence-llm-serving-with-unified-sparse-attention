@@ -5,8 +5,10 @@ Usage (from the workspace root, no arguments needed):
 
 The test episodes (documents, hidden needle facts, question order) exist only
 in eval/test/test_docs.jsonl. That file is read into memory before any policy
-code starts and is removed from disk while policies run, then restored. The
-frozen model files are checked against pinned sha256 digests.
+code starts and is removed from disk while policies run, then restored (also
+on SIGTERM/SIGINT/SIGHUP; a SIGKILL leaves it removed: restore it with
+`git checkout -- eval/test/test_docs.jsonl`). The frozen model files are
+checked against pinned sha256 digests.
 """
 
 from __future__ import annotations
@@ -43,17 +45,20 @@ class _HiddenWhilePoliciesRun:
     def __init__(self, path: Path, raw: bytes):
         self.path, self.raw = path, raw
 
+    SIGNALS = (signal.SIGTERM, signal.SIGINT, signal.SIGHUP)
+
     def __enter__(self):
-        self._old = signal.signal(signal.SIGTERM, self._on_term)
+        self._old = {s: signal.signal(s, self._on_term) for s in self.SIGNALS}
         self.path.unlink(missing_ok=True)
         return self
 
-    def _on_term(self, *_):
-        raise SystemExit(143)
+    def _on_term(self, signum, *_):
+        raise SystemExit(128 + signum)
 
     def __exit__(self, *exc):
         self.path.write_bytes(self.raw)
-        signal.signal(signal.SIGTERM, self._old)
+        for s, old in self._old.items():
+            signal.signal(s, old)
         return False
 
 
@@ -63,13 +68,19 @@ def main() -> None:
     ap.add_argument("--scores", default="scoring/scores_test.json")
     ap.add_argument("--details", default=None, help="optional per-episode/per-step output (analysis)")
     ap.add_argument("--device", default=None)
+    ap.add_argument("--test-file", default=str(TEST_FILE),
+                    help="episode file (default: the hidden test episodes; other files only for audits)")
     args = ap.parse_args()
+    test_file = Path(args.test_file)
 
     scores_path = Path(args.scores)
     scores_path.unlink(missing_ok=True)
     write_json(scores_path, empty_scores(SLICE, "incomplete"))
 
-    raw = TEST_FILE.read_bytes()
+    if not test_file.is_file():
+        raise SystemExit(f"{test_file} is missing (a killed run removes it): "
+                         "git checkout -- eval/test/test_docs.jsonl")
+    raw = test_file.read_bytes()
     docs = [json.loads(line) for line in raw.decode().splitlines() if line.strip()]
     for name, digest in MODEL_SHA256.items():
         if _sha256(MODEL_DIR / name) != digest:
@@ -83,7 +94,7 @@ def main() -> None:
     dense = prepare_dense(runner, episodes)
     manifests, ignored = discover(Path(args.checkpoints_dir))
     log(f"methods: {sorted(manifests)}")
-    with _HiddenWhilePoliciesRun(TEST_FILE, raw):
+    with _HiddenWhilePoliciesRun(test_file, raw):
         evaluate_methods(runner, dense, manifests, ignored, SLICE, scores_path,
                          Path(args.details) if args.details else None)
 

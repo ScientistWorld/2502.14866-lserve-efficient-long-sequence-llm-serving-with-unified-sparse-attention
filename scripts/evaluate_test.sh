@@ -10,4 +10,10 @@ cd /home/user
 
 mkdir -p scoring
 
+# The evaluator removes the episode file while policy code runs and restores
+# it afterwards; only a SIGKILL mid-run can leave it removed.
+if [ ! -f eval/test/test_docs.jsonl ]; then
+  git checkout -- eval/test/test_docs.jsonl 2>/dev/null || true
+fi
+
 python -m eval.test.evaluate "$@"

@@ -116,6 +116,31 @@ def main() -> None:
                          f"{'' if se is None else f'{se:.4f}'} | {rn:+.3f} | {fail} |")
             summary[n] = {"rank_raw": rr, "rank_norm": rn, "paired_se": se, "failure": fail,
                           "metrics": rows}
+    leg = load(RES / "legacy_scores_test.json")
+    if leg:
+        le = leg["experiments"]
+        legacy_ref = {e: le[e]["results"].get("lserve", {}) for e in le}
+        ldet = load(RES / "legacy_details_test.json") or {}
+        lines += ["", "Legacy hidden test (previous digit-needle episodes), relative to lserve on the same episodes:",
+                  "| method | fid TV | needle acc | needle TV | tight TV | tight needle | rank_raw vs legacy lserve | ± SE | failure |",
+                  "|---|---|---|---|---|---|---|---|---|"]
+        summary["legacy"] = {}
+        for n in sorted(le["decode_fidelity"]["results"]):
+            rows = {e: le[e]["results"][n] for e in le}
+            fail = "; ".join(sorted({str(le[e].get("_failures", {}).get(n, ""))[:90] for e in le} - {""}))
+            rr = rank(rows, legacy_ref, ref_cfg, scored) if legacy_ref["decode_fidelity"] else None
+            se = None
+            if n in ldet and "lserve" in ldet and n != "lserve":
+                pe = per_episode_rows(ldet[n], ldet["lserve"])
+                if pe:
+                    diffs = [rank(a, b, ref_cfg, scored) for a, b in pe]
+                    se = statistics.stdev(diffs) / math.sqrt(len(diffs))
+            g = lambda e, m: rows[e][m]  # noqa: E731
+            lines.append(f"| {n} | {g('decode_fidelity','next_token_tv'):.4f} | {g('needle_retrieval','needle_accuracy'):.4f} | "
+                         f"{g('needle_retrieval','needle_tv'):.4f} | {g('tight_budget','next_token_tv'):.4f} | "
+                         f"{g('tight_budget','needle_accuracy'):.4f} | {'' if rr is None else f'{rr:+.4f}'} | "
+                         f"{'' if se is None else f'{se:.4f}'} | {fail} |")
+            summary["legacy"][n] = {"rank_raw_vs_legacy_lserve": rr, "paired_se": se, "failure": fail, "metrics": rows}
     fail = load(RES / "failure_scores_test.json")
     if fail:
         fe = fail["experiments"]
@@ -128,9 +153,12 @@ def main() -> None:
         lines += ["", "failure-handling run: " + json.dumps(summary["failure_run"])]
     tr_side = load(RES / "trainside_scores_train.json")
     if tr_side and comb:
-        lines += ["", "| method | train fid TV | test fid TV | train needle acc | test needle acc | train tight TV | test tight TV |",
-                  "|---|---|---|---|---|---|---|"]
+        lines += ["", "| method | train fid TV | test fid TV | train needle acc | test needle acc | train tight TV | test tight TV | train rank vs train lserve | test rank |",
+                  "|---|---|---|---|---|---|---|---|---|"]
         te = comb["experiments"]
+        tre = tr_side["experiments"]
+        train_ref = {e: tre[e]["results"].get("lserve", {}) for e in tre}
+        summary["trainside"] = {}
         for n in sorted(tr_side["experiments"]["decode_fidelity"]["results"]):
             if n == "dense" or n not in te["decode_fidelity"]["results"]:
                 continue
@@ -140,7 +168,11 @@ def main() -> None:
             t = tr_side["experiments"]
             lines.append(f"| {n} | {g(t,'decode_fidelity','next_token_tv'):.4f} | {g(te,'decode_fidelity','next_token_tv'):.4f} | "
                          f"{g(t,'needle_retrieval','needle_accuracy'):.4f} | {g(te,'needle_retrieval','needle_accuracy'):.4f} | "
-                         f"{g(t,'tight_budget','next_token_tv'):.4f} | {g(te,'tight_budget','next_token_tv'):.4f} |")
+                         f"{g(t,'tight_budget','next_token_tv'):.4f} | {g(te,'tight_budget','next_token_tv'):.4f} | "
+                         f"{rank({e: t[e]['results'][n] for e in t}, train_ref, ref_cfg, scored):+.4f} | "
+                         f"{summary.get(n, {}).get('rank_raw', float('nan')):+.4f} |")
+            summary["trainside"][n] = {"rank_raw_vs_train_lserve": rank({e: t[e]["results"][n] for e in t}, train_ref, ref_cfg, scored),
+                                       "metrics": {e: t[e]["results"][n] for e in t}}
     cpu = load(RES / "cpu_scores_test.json")
     if cpu and cpu.get("_status") == "complete":
         diffs = {}

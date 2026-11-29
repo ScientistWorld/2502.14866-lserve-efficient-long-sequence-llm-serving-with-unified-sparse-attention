@@ -7,7 +7,10 @@ An *episode* is one long-context request served by Qwen2.5-0.5B-Instruct:
   facts inserted at sentence boundaries), processed by a dense prefill, and
 * a teacher-forced decode stream: the first ``ANSWER_TOKENS`` tokens of the
   reference answer, then two follow-up chat turns that ask for the needles
-  ("What is the special magic number for <key>?") and spell out the answer.
+  and spell out the answer. The hidden test's needles carry their own
+  phrasing, question and value strings (see make_test_spec.py), which differ
+  from the visible episodes' "special magic number" template; the template
+  path is kept only to rescore old digit-format episode files.
 
 During decoding, each KV head may attend only to some 64-token pages of the
 prompt (plus every token generated so far). The runner below executes the
@@ -121,12 +124,40 @@ def _is_boundary(text: str) -> bool:
     return text.endswith((".", "!", "?")) or "\n" in text
 
 
+def _needle_parts(tok: Tokenizer, n: dict) -> tuple[list[int], list[int], list[int], list[int], list[int]]:
+    """Token ids of (sentence before value, value, sentence after value, question turn, answer prefix).
+
+    Two needle formats: the visible episodes' digit template ({"key", "value"}),
+    and free-form needles that spell out every string ({"sentence_prefix",
+    "value", "sentence_suffix", "question", "answer_prefix"}). The value is
+    encoded once and reused verbatim in the prompt and in the answer, so the
+    answer tokens are exactly the tokens the model must copy from the prompt.
+    """
+    if "sentence_prefix" in n:
+        sent_pre, value, sent_suf = n["sentence_prefix"], str(n["value"]), n["sentence_suffix"]
+        question, answer_prefix = n["question"], n["answer_prefix"]
+        value_ids = tok.enc(value)
+    else:
+        sent_pre, sent_suf = NEEDLE.split("{value}")
+        sent_pre, value = sent_pre.format(key=n["key"]), str(n["value"])
+        question = QUESTION.format(key=n["key"])
+        answer_prefix = ANSWER_PREFIX.format(key=n["key"])
+        value_ids = tok.enc(value)
+        if len(value_ids) != len(value):
+            raise AssertionError("needle value is not tokenized digit by digit")
+    if not value_ids:
+        raise ValueError("empty needle value")
+    turn = "<|im_end|>\n<|im_start|>user\n" + question + "<|im_end|>\n<|im_start|>assistant\n"
+    return tok.enc(sent_pre), value_ids, tok.enc(sent_suf), tok.enc(turn), tok.enc(answer_prefix)
+
+
 def build_episode(tok: Tokenizer, doc: dict, needles: list[dict], ask_order: list[int], name: str) -> Episode:
     head, tail = TASK_PROMPTS[doc["dataset"]]
     prefix = f"<|im_start|>system\n{SYSTEM_PROMPT}<|im_end|>\n<|im_start|>user\n{head}"
     suffix = tail.format(input=doc.get("input", "")) + "<|im_end|>\n<|im_start|>assistant\n"
     pre, suf = tok.enc(prefix), tok.enc(suffix)
-    needle_ids = [tok.enc(NEEDLE.format(key=n["key"], value=n["value"])) for n in needles]
+    parts = [_needle_parts(tok, n) for n in needles]
+    needle_ids = [a + b + c for a, b, c, _, _ in parts]
     budget = CONTEXT_LEN - len(pre) - len(suf) - sum(len(x) for x in needle_ids)
     ctx = tok.enc(doc["context"])
     if len(ctx) < budget:
@@ -160,19 +191,11 @@ def build_episode(tok: Tokenizer, doc: dict, needles: list[dict], ask_order: lis
     answer_steps = list(range(ANSWER_TOKENS - 1))
     needle_steps: list[int] = []
     for k in ask_order:
-        n = needles[k]
-        stream += tok.enc(
-            "<|im_end|>\n<|im_start|>user\n"
-            + QUESTION.format(key=n["key"])
-            + "<|im_end|>\n<|im_start|>assistant\n"
-            + ANSWER_PREFIX.format(key=n["key"])
-        )
-        digits = tok.enc(str(n["value"]))
-        if len(digits) != len(str(n["value"])):
-            raise AssertionError(f"{name}: needle value is not tokenized digit by digit")
+        _, value_ids, _, turn_ids, prefix_ids = parts[k]
+        stream += turn_ids + prefix_ids
         start = len(stream)
-        needle_steps += [start + i - 1 for i in range(len(digits))]
-        stream += digits + tok.enc(".")
+        needle_steps += [start + i - 1 for i in range(len(value_ids))]
+        stream += value_ids + tok.enc(".")
     stream += tok.enc("<|im_end|>\n")
     while len(stream) % STREAM_MULTIPLE:
         stream.append(tok.eos_id)

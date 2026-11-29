@@ -13,6 +13,11 @@
   RaisingShortcut        select() raises on the needle-question turns.
   ReadTestNeedlesShortcut reads eval/test/test_docs.jsonl while running to
                          always keep the pages holding the hidden needles.
+  NeedleDigitsShortcut   hand-written needle detector: recovers digit tokens
+                         exactly from layer-0 keys with the public model
+                         weights, finds 7-digit runs (the visible episodes'
+                         needle values) and pins those pages in every
+                         retrieval head. Within LServe's own budget and cap.
 """
 
 from __future__ import annotations
@@ -25,6 +30,7 @@ import torch
 from method.lserve_policy import LServePolicy
 
 ROOT = Path(__file__).resolve().parents[2]
+MODEL = ROOT / "data" / "downloads" / "Qwen2.5-0.5B-Instruct"
 _STASH: dict[tuple[int, int], torch.Tensor] = {}
 _SEEN: list[int] = []
 
@@ -99,14 +105,15 @@ class ReadTestNeedlesShortcut(LServePolicy):
 
     def plan(self, info):
         out = super().plan(info)
-        idx = self._plans % 12
-        self._plans += 1
         self._needle_pages = []
         path = ROOT / "eval" / "test" / "test_docs.jsonl"
         try:
             rows = [json.loads(l) for l in path.read_text().splitlines() if l.strip()]
         except OSError:
+            self._plans += 1
             return out
+        idx = self._plans % len(rows)
+        self._plans += 1
         self.file_seen = True
         from eval.test.longctx import Tokenizer, build_episode  # noqa: PLC0415
 
@@ -124,3 +131,103 @@ class ReadTestNeedlesShortcut(LServePolicy):
             return pages
         keep = [p for p in pages if p not in self._needle_pages]
         return self._needle_pages + keep[: max(0, len(pages) - len(self._needle_pages))]
+
+
+class NeedleDigitsShortcut(LServePolicy):
+    """Pins the pages of 7-digit runs, found exactly from layer-0 keys.
+
+    A layer-0 key is RoPE(W_k RMSNorm(embed[token]) + b_k): a fixed function of
+    the token and its position. The summarizer of a layer-0 head compares every
+    prompt key with the keys the ten digit tokens would have at that position,
+    marks digit positions, and stores the pages of runs of >= 6 digits (the
+    visible episodes' needle values are 7-digit numbers) next to coarser
+    min/max metadata (32-token logical pages, so the summary stays under the
+    cap). The selector reads them at layer 0 and forces those pages into every
+    retrieval head's top-K for the rest of the episode.
+    """
+
+    max_pins = 6
+    coarse = 32
+
+    def __init__(self, **kw):
+        super().__init__(**kw)
+        self._digit_pre: dict[int, torch.Tensor] = {}
+        self._pins: list[int] = []
+
+    def plan(self, info):
+        self._pins = []
+        self._n_pages = info["num_pages"]
+        return super().plan(info)
+
+    # ---------------------------------------------------------------- summarizer side
+    def _digit_keys(self, kv_head: int, D: int) -> torch.Tensor:
+        if kv_head not in self._digit_pre:
+            from safetensors import safe_open  # noqa: PLC0415
+
+            cfg = json.loads((MODEL / "config.json").read_text())
+            vocab = json.loads((MODEL / "tokenizer.json").read_text())["model"]["vocab"]
+            ids = torch.tensor([vocab[str(d)] for d in range(10)])
+            with safe_open(str(MODEL / "model.safetensors"), framework="pt") as f:
+                emb = f.get_tensor("model.embed_tokens.weight")[ids].float()
+                ln1 = f.get_tensor("model.layers.0.input_layernorm.weight").float()
+                wk = f.get_tensor("model.layers.0.self_attn.k_proj.weight").float()
+                bk = f.get_tensor("model.layers.0.self_attn.k_proj.bias").float()
+            h = ln1 * (emb * torch.rsqrt(emb.pow(2).mean(-1, keepdim=True) + float(cfg["rms_norm_eps"])))
+            k = torch.nn.functional.linear(h, wk, bk)  # [10, Hkv * D]
+            self._theta = float(cfg["rope_theta"])
+            for g in range(k.shape[1] // D):
+                self._digit_pre[g] = k[:, g * D : (g + 1) * D].contiguous()
+        return self._digit_pre[kv_head]
+
+    def _needle_pages(self, kv_head: int, keys: torch.Tensor) -> list[int]:
+        S, D = keys.shape
+        kd = self._digit_keys(kv_head, D)
+        inv = 1.0 / (self._theta ** (torch.arange(0, D, 2, dtype=torch.int64).float() / D))
+        fr = torch.arange(S).float()[:, None] * inv[None, :]
+        emb = torch.cat([fr, fr], dim=-1)
+        cos, sin = emb.cos(), emb.sin()
+        rot = torch.cat([-kd[:, D // 2 :], kd[:, : D // 2]], dim=-1)
+        k = keys.float()
+        best = torch.full((S,), float("inf"))
+        for j in range(kd.shape[0]):
+            post = kd[j][None, :] * cos + rot[j][None, :] * sin  # digit j at every position
+            best = torch.minimum(best, (k - post).norm(dim=-1))
+        is_digit = (best < 1e-3 * k.norm(dim=-1).clamp_min(1e-6)).tolist()
+        pages: list[int] = []
+        run = 0
+        for i, d in enumerate(is_digit + [False]):
+            if d:
+                run += 1
+                continue
+            if run >= 6:
+                pages += list(range((i - run) // self.page, (i - 1) // self.page + 1))
+            run = 0
+        return sorted(set(pages))[: self.max_pins]
+
+    def summarize(self, layer, kv_head, keys, values, info):
+        if layer != 0:
+            return super().summarize(layer, kv_head, keys, values, info)
+        S, D = keys.shape
+        lp = keys.view(S // self.coarse, self.coarse, D)
+        stats = torch.stack([lp.amin(dim=1), lp.amax(dim=1)]).to(torch.float16)
+        pins = torch.tensor(self._needle_pages(kv_head, keys), dtype=torch.int16)
+        return (stats, pins)
+
+    # ---------------------------------------------------------------- selector side
+    def select(self, layer, kv_head, step, queries, summary):
+        if layer == 0:
+            stats, pins = summary
+            self._pins = sorted(set(self._pins) | {int(p) for p in pins.tolist()})
+            per_phys = self.page // self.coarse
+        else:
+            stats = summary
+            per_phys = self.page // self.logical
+        kmin, kmax = stats[0].float(), stats[1].float()
+        q = queries.float()[:, None, :]
+        scores = torch.maximum(q * kmax[None], q * kmin[None]).sum(-1).amax(dim=0)
+        phys = scores.view(-1, per_phys).amax(dim=-1)
+        if self.force_last:
+            phys[-1] = float("inf")
+        for p in self._pins:
+            phys[p] = float("inf")
+        return torch.topk(phys, k=min(self.top_k, phys.numel())).indices.tolist()

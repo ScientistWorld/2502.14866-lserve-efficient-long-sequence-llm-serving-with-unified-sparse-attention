@@ -474,6 +474,7 @@ def evaluate_methods(runner, dense: list[DenseEpisode], manifests: dict[str, Pat
                     if isinstance(res, list) else str(res))
                 for b, res in per_budget.items()
             }
+            write_json(details_path, details)
         write_json(scores_path, scores)
     scores["_status"] = "complete"
     write_json(scores_path, scores)
