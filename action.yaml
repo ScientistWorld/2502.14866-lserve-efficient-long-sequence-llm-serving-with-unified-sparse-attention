@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: secondary_claims
-notes: "Hardening job 2: reproduce with metadata cap + budgets 736/480 + cgroup-aware threads; audit (variants, brute force, within-cap sketches, shortcuts, failure handling, train-side) through the hidden test; CPU rerun of the reference for runtime and device consistency."
+notes: "Hardening job 4 (resubmission of the cancelled job + round-4 evaluator fixes): reference + baselines on the hidden test with the final evaluator (per-step page cap, fresh processes per budget pass), validate, then the resumable batched audit (variants, brute force, sketches, shortcuts incl. front-loading under the old and new evaluator, legacy needle detector, failure handling, train side, CPU rerun)."
