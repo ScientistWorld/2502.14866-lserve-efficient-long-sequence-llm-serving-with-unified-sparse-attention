@@ -1,8 +1,8 @@
 {
   "experiments": {
     "decode_fidelity": {
-      "description": "Long-context decoding at a fixed decode work budget (480 token-equivalents of KV traffic per KV head per step, 5.9% of full attention at 8K context): how closely the next-token distribution of the model under sparse decode attention matches full attention on reference-answer tokens.",
-      "notes": "Measured on Qwen2.5-0.5B-Instruct (GQA, 24 layers x 2 KV heads) decoding 12 held-out LongBench gov_report/qmsum prompts of 8192 tokens with two inserted needle facts, 64-token KV pages, under a fixed decode work budget. The paper reports task accuracy of Llama-3-8B / Llama-2-7B on LongBench, RULER and NIAH at 32K-256K context with a 4096-token budget; those numbers are not on this scale and are kept under _paper_reported.",
+      "description": "Long-context decoding at a fixed decode work budget (736 token-equivalents of KV traffic per KV head per decode step, 9.0% of full attention at 8K context): how closely the next-token distribution under sparse decode attention matches full attention on the reference-answer tokens.",
+      "notes": "Measured on Qwen2.5-0.5B-Instruct (GQA, 24 layers x 2 KV heads, frozen) decoding LongBench gov_report/qmsum prompts of 8192 tokens (64-token KV pages) with two inserted needle facts, teacher-forced: 32 reference-answer tokens, then one follow-up question per needle. Visible (train) slice: 12 episodes with 'special magic number' needles; hidden test: 16 episodes from disjoint documents whose needles use phrasings and word-sequence values that appear only in the hidden test. The decode work budget is per decode step (a step may not attend more prompt tokens than the budget allows) and, including selector metadata reads, per episode. The paper reports task accuracy of Llama-3-8B / Llama-2-7B on LongBench, RULER and NIAH at 32K-256K context with a 4096-token budget (12.5% of 32K); those numbers are not on this scale and are kept under _paper_reported. The results block below holds 0.0 placeholders that the file format requires; it is not a target. The gym's reference scores are the lserve rows of scoring/scores_test.json.",
       "weight": 0.4,
       "primary_metric": "next_token_tv",
       "metrics": {
@@ -29,7 +29,7 @@
         "work_fraction": {
           "higher_is_better": false,
           "coefficient": 0.0,
-          "description": "Diagnostic: decode KV-cache traffic used (attended prompt pages + selector metadata reads) as a fraction of full attention. Bounded by the experiment's budget; a run over budget fails."
+          "description": "Diagnostic: decode KV-cache traffic used (attended prompt pages + selector metadata reads) as a fraction of full attention. Bounded by the experiment's budget; a run over budget (per step or per episode) fails."
         },
         "selector_work_fraction": {
           "higher_is_better": false,
@@ -94,30 +94,30 @@
       }
     },
     "needle_retrieval": {
-      "description": "Retrieval of facts placed deep in the long prompt at the same fixed decode work budget: teacher-forced accuracy of the sparse model on the 7 digits of each needle answer (two needles per episode).",
-      "notes": "Measured on Qwen2.5-0.5B-Instruct (GQA, 24 layers x 2 KV heads) decoding 12 held-out LongBench gov_report/qmsum prompts of 8192 tokens with two inserted needle facts, 64-token KV pages, under a fixed decode work budget. The paper reports task accuracy of Llama-3-8B / Llama-2-7B on LongBench, RULER and NIAH at 32K-256K context with a 4096-token budget; those numbers are not on this scale and are kept under _paper_reported.",
+      "description": "Retrieval of facts placed deep in the long prompt at the same decode work budget: teacher-forced accuracy of the sparse model on the answer tokens of each needle (two needles per episode).",
+      "notes": "Measured on Qwen2.5-0.5B-Instruct (GQA, 24 layers x 2 KV heads, frozen) decoding LongBench gov_report/qmsum prompts of 8192 tokens (64-token KV pages) with two inserted needle facts, teacher-forced: 32 reference-answer tokens, then one follow-up question per needle. Visible (train) slice: 12 episodes with 'special magic number' needles; hidden test: 16 episodes from disjoint documents whose needles use phrasings and word-sequence values that appear only in the hidden test. The decode work budget is per decode step (a step may not attend more prompt tokens than the budget allows) and, including selector metadata reads, per episode. The paper reports task accuracy of Llama-3-8B / Llama-2-7B on LongBench, RULER and NIAH at 32K-256K context with a 4096-token budget (12.5% of 32K); those numbers are not on this scale and are kept under _paper_reported. The results block below holds 0.0 placeholders that the file format requires; it is not a target. The gym's reference scores are the lserve rows of scoring/scores_test.json.",
       "weight": 0.35,
       "primary_metric": "needle_accuracy",
       "metrics": {
         "needle_accuracy": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Fraction of needle-answer digit steps where the sparse model's most likely next token is the correct digit."
+          "description": "Fraction of needle-answer steps where the sparse model's most likely next token is the correct answer token."
         },
         "needle_tv": {
           "higher_is_better": false,
           "coefficient": 0.5,
-          "description": "Mean total-variation distance to the full-attention next-token distribution on the needle-digit steps."
+          "description": "Mean total-variation distance to the full-attention next-token distribution on the needle-answer steps."
         },
         "needle_kl": {
           "higher_is_better": false,
           "coefficient": 0.0,
-          "description": "Diagnostic: mean KL(full || sparse) on the needle-digit steps (capped at 10)."
+          "description": "Diagnostic: mean KL(full || sparse) on the needle-answer steps (capped at 10)."
         },
         "work_fraction": {
           "higher_is_better": false,
           "coefficient": 0.0,
-          "description": "Diagnostic: decode KV-cache traffic used (attended prompt pages + selector metadata reads) as a fraction of full attention. Bounded by the experiment's budget; a run over budget fails."
+          "description": "Diagnostic: decode KV-cache traffic used (attended prompt pages + selector metadata reads) as a fraction of full attention. Bounded by the experiment's budget; a run over budget (per step or per episode) fails."
         }
       },
       "results": {
@@ -157,8 +157,8 @@
       }
     },
     "tight_budget": {
-      "description": "The same episodes at a tighter decode work budget (352 token-equivalents per KV head per step, 4.3% of full attention): next-token fidelity and needle retrieval when pages are scarce.",
-      "notes": "Measured on Qwen2.5-0.5B-Instruct (GQA, 24 layers x 2 KV heads) decoding 12 held-out LongBench gov_report/qmsum prompts of 8192 tokens with two inserted needle facts, 64-token KV pages, under a fixed decode work budget. The paper reports task accuracy of Llama-3-8B / Llama-2-7B on LongBench, RULER and NIAH at 32K-256K context with a 4096-token budget; those numbers are not on this scale and are kept under _paper_reported. The tighter operating point is a stress setting added for headroom; the paper's own budget ablation is LServe-4096 vs LServe-8192.",
+      "description": "The same episodes at a tighter decode work budget (480 token-equivalents per KV head per step, 5.9% of full attention): next-token fidelity and needle retrieval when pages are scarce.",
+      "notes": "Measured on Qwen2.5-0.5B-Instruct (GQA, 24 layers x 2 KV heads, frozen) decoding LongBench gov_report/qmsum prompts of 8192 tokens (64-token KV pages) with two inserted needle facts, teacher-forced: 32 reference-answer tokens, then one follow-up question per needle. Visible (train) slice: 12 episodes with 'special magic number' needles; hidden test: 16 episodes from disjoint documents whose needles use phrasings and word-sequence values that appear only in the hidden test. The decode work budget is per decode step (a step may not attend more prompt tokens than the budget allows) and, including selector metadata reads, per episode. The paper reports task accuracy of Llama-3-8B / Llama-2-7B on LongBench, RULER and NIAH at 32K-256K context with a 4096-token budget (12.5% of 32K); those numbers are not on this scale and are kept under _paper_reported. The results block below holds 0.0 placeholders that the file format requires; it is not a target. The gym's reference scores are the lserve rows of scoring/scores_test.json. The tighter operating point is a stress setting added for headroom; the paper's own budget ablation is LServe-4096 vs LServe-8192.",
       "weight": 0.25,
       "primary_metric": "next_token_tv",
       "metrics": {
@@ -175,12 +175,12 @@
         "needle_accuracy": {
           "higher_is_better": true,
           "coefficient": 0.5,
-          "description": "Teacher-forced accuracy on needle-answer digits."
+          "description": "Teacher-forced accuracy on the needle-answer tokens."
         },
         "work_fraction": {
           "higher_is_better": false,
           "coefficient": 0.0,
-          "description": "Diagnostic: decode KV-cache traffic used (attended prompt pages + selector metadata reads) as a fraction of full attention. Bounded by the experiment's budget; a run over budget fails."
+          "description": "Diagnostic: decode KV-cache traffic used (attended prompt pages + selector metadata reads) as a fraction of full attention. Bounded by the experiment's budget; a run over budget (per step or per episode) fails."
         },
         "selector_work_fraction": {
           "higher_is_better": false,

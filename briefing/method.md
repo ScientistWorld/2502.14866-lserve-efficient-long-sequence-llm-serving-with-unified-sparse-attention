@@ -23,9 +23,31 @@ budget. Adjacent decoding steps reuse selected pages for a short interval to
 reduce selector overhead.
 
 The full paper implements these computations with fused CUDA/PTX kernels and KV
-quantization. This reproduction implements the same attention-level algorithm in
-PyTorch at smaller scale so that the computational steps are inspectable and
-portable in the gym.
+quantization. This reproduction implements LServe's decode-stage algorithm as a
+page-selection policy for a real, frozen LLM (`method/lserve_policy.py`), run by
+the gym's evaluator on Qwen2.5-0.5B-Instruct with 8192-token LongBench prompts:
+
+- 50% of the KV heads are streaming heads (one 64-token sink page plus four
+  local pages, i.e. sink 64 + local 256 tokens). Heads are ranked by a gate
+  value, and the threshold is the median gate, as in the paper. The paper takes
+  its gates from DuoAttention's optimization. Here a KV head's gate is
+  calibrated on the visible episodes as the dense attention mass it puts
+  outside the streaming pattern (`method/calibrate_heads.py`). This is the
+  main deviation from the paper's pipeline.
+- Retrieval heads use hierarchical paging: 16-token logical pages inside
+  64-token physical pages, with channel-wise key min/max per logical page
+  stored in fp16. Pages are scored with Eq. 2, then max-reduced to physical
+  pages, and the top-K pages are kept (always including the most recent page).
+  For GQA, a page's score is the max over the group's query heads.
+- Reusable page selection with reuse interval 4.
+- The token budget of the retrieval heads is derived from the evaluator's
+  per-step work budget, after paying for the streaming heads and the amortized
+  selector metadata reads. At the main budget this gives 1024 tokens (16
+  pages, 12.5% of the context, the paper's LServe-4096 at 32K ratio). At the
+  tight budget it gives 512 tokens.
+
+KV quantization, prefill sparsity and wall-clock speed are not reproduced.
+Work is counted as bytes of KV traffic instead of time.
 
 ## Main Claims
 

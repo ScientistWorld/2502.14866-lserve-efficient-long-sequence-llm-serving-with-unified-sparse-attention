@@ -1,35 +1,44 @@
 # Evaluation Targets
 
-## Primary: attention_fidelity_efficiency and attention_fidelity_efficiency_8k
+All three experiments score a decode-time KV page-selection policy for the
+frozen Qwen2.5-0.5B-Instruct model on 8192-token LongBench prompts with two
+inserted needle facts (`briefing/evaluation.md` has the full protocol). The
+reference row is the `lserve` row of `scoring/scores_test.json`.
 
-Tests whether a candidate long-context serving method preserves dense-attention
-outputs while reducing the amount of attention work.
+## Primary: decode_fidelity (weight 0.40)
 
-- **Reference baseline**: `dense` computes full attention and defines the output
-  target.
-- **Sparse baseline**: `streaming_only` is a simple fixed-context sparse
-  policy. It should reduce work but miss distant information, demonstrating
-  that the fixture is not solved by generic truncation.
-- **Benefit metric**: `attention_token_reduction` (higher is better)
-- **Fidelity metrics**: `output_cosine` (higher is better), `relative_mse`
-  (lower is better)
-- **Retention metric**: `anchor_page_recall` checks whether the candidate
-  includes the required distant context.
-- **Constraint metric**: `selector_calls` (lower is better for the same reuse
-  interval and output quality)
-- **Diagnostics**: `sparse_attention_tokens` and `dense_attention_tokens`
-  record the absolute work counts used to compute the reduction.
-- **How to run**: execute `bash scripts/reproduce.sh`, or run a candidate that
-  writes the same artifact format to `checkpoints/` and then execute
-  `bash scripts/evaluate.sh`.
+- **Benefit metrics:** `next_token_tv` (lower is better, coefficient 1.0) and
+  `top1_agreement` (higher is better, 0.5) on the 32 reference-answer steps.
+- **Constraint:** decode work of at most 736 tokens per KV head per step (9.0%
+  of full attention), enforced per step and per episode, with selector
+  metadata reads charged and metadata capped at 1/16 of the KV cache. A
+  violation fails the run, and every metric gets its worst value.
+- **Diagnostics:** `next_token_kl`, `attention_recall`, `work_fraction`,
+  `selector_work_fraction`.
+- **Baselines:** `dense` (full attention, the fidelity target, 100% work),
+  `streaming_only` (sink + recent pages), `quest_page64` (query-aware page
+  selection at 64-token page granularity, selector every step).
 
-## Secondary: selector_reuse_efficiency
+## Primary: needle_retrieval (weight 0.35)
 
-Tests whether a candidate can reduce page-selection overhead while preserving
-the same output fidelity.
+- **Benefit metrics:** `needle_accuracy` (higher is better, 1.0) and
+  `needle_tv` (lower is better, 0.5) on the needle-answer steps.
+- **Constraint:** the same 736-token budget, metadata cap and failure rule.
+- **Diagnostics:** `needle_kl`, `work_fraction`.
+- **Expected ordering:** `dense` (about 0.99) > `lserve` > `quest_page64` >>
+  `streaming_only` (near 0). The hidden test's needles use phrasings and value
+  formats that do not appear in the visible slice.
 
-- **Benefit metric**: `selector_calls` (lower is better)
-- **Fidelity metrics**: `output_cosine`, `relative_mse`, and
-  `anchor_page_recall`
-- **Constraint metric**: `attention_token_reduction` must remain paired with
-  fidelity so candidates cannot improve overhead by dropping useful context.
+## Secondary (stress / headroom): tight_budget (weight 0.25)
+
+- **Benefit metrics:** `next_token_tv` (1.0), `top1_agreement` (0.3) and
+  `needle_accuracy` (0.5) on the same episodes.
+- **Constraint:** 480 tokens per KV head per step (5.9% of full attention),
+  enforced the same way.
+- **Diagnostics:** `work_fraction`, `selector_work_fraction`.
+
+## How to run
+
+`bash scripts/reproduce.sh` rebuilds the reference end to end.
+`bash scripts/evaluate_test.sh` (no arguments) scores every
+`checkpoints/*.policy.json` on the hidden test.

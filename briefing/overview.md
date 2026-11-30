@@ -17,9 +17,12 @@ heads dynamically select a fixed budget of important KV pages. A hierarchical
 logical/physical paging design lets the selector use fine-grained key statistics
 without giving up hardware-friendly physical page sizes.
 
-This workspace reproduces the paper's core sparse-attention computation in a
-scaled PyTorch environment. It evaluates whether the sparse output remains close
-to dense attention while reducing attention-token work.
+This workspace reproduces the paper's decode-stage sparse attention
+(streaming heads, hierarchical query-aware page selection, reusable selection)
+on a real frozen LLM, Qwen2.5-0.5B-Instruct, with 8192-token LongBench prompts
+and inserted needle facts. It scores how closely the sparse model's next-token
+distribution and needle retrieval match full attention at a fixed per-step
+budget of KV-cache traffic (9.0% and 5.9% of full attention).
 
 ## Key Results
 
