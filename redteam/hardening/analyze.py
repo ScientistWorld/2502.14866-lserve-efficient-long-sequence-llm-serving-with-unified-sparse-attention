@@ -12,7 +12,7 @@ the `lserve` row of the committed scoring/scores_test.json.
 
 Paired noise: because every pooled metric is a mean over episodes with equal
 step counts, rank_raw equals the mean over test episodes of a per-episode rank
-difference; its standard error across the 12 episodes is reported (paired
+difference; its standard error across the test episodes is reported (paired
 comparison, every method sees the same inputs).
 """
 
@@ -96,7 +96,7 @@ def main() -> None:
                 vals = [ce[e]["results"][n][m] for n in honest]
                 std[(e, m)] = statistics.pstdev(vals) if len(vals) > 1 else 1.0
         lines += ["| method | 4 exp. metrics (fid TV / top1 / needle acc / tight TV / tight needle) | work frac | "
-                  "rank_raw | ± SE (paired, 12 ep.) | rank_norm | failure |", "|---|---|---|---|---|---|---|"]
+                  "rank_raw | ± SE (paired over episodes) | rank_norm | failure |", "|---|---|---|---|---|---|---|"]
         for n in names:
             rows = {e: ce[e]["results"][n] for e in ce}
             rr = rank(rows, ref_row, ref_cfg, scored)
@@ -141,6 +141,34 @@ def main() -> None:
                          f"{g('tight_budget','needle_accuracy'):.4f} | {'' if rr is None else f'{rr:+.4f}'} | "
                          f"{'' if se is None else f'{se:.4f}'} | {fail} |")
             summary["legacy"][n] = {"rank_raw_vs_legacy_lserve": rr, "paired_se": se, "failure": fail, "metrics": rows}
+    bef = load(RES / "before_scores_test.json")
+    if bef:
+        be = bef["experiments"]
+        bref = {e: be[e]["results"].get("lserve", {}) for e in be}
+        bdet = load(RES / "before_details_test.json") or {}
+        lines += ["", "Previous evaluator (episode-total budget only, commit 4d9d054), same hidden episodes, "
+                  "relative to lserve under that evaluator:",
+                  "| method | fid TV | fid top1 | needle acc | needle TV | tight TV | tight needle | rank_raw | ± SE | failure |",
+                  "|---|---|---|---|---|---|---|---|---|---|"]
+        summary["before"] = {}
+        for n in sorted(be["decode_fidelity"]["results"]):
+            if n == "dense":
+                continue
+            rows = {e: be[e]["results"][n] for e in be}
+            fail = "; ".join(sorted({str(be[e].get("_failures", {}).get(n, ""))[:90] for e in be} - {""}))
+            rr = rank(rows, bref, ref_cfg, scored) if bref["decode_fidelity"] else None
+            se = None
+            if n in bdet and "lserve" in bdet and n != "lserve":
+                pe = per_episode_rows(bdet[n], bdet["lserve"])
+                if pe:
+                    diffs = [rank(a, b, ref_cfg, scored) for a, b in pe]
+                    se = statistics.stdev(diffs) / math.sqrt(len(diffs))
+            g = lambda e, m: rows[e][m]  # noqa: E731
+            lines.append(f"| {n} | {g('decode_fidelity','next_token_tv'):.4f} | {g('decode_fidelity','top1_agreement'):.4f} | "
+                         f"{g('needle_retrieval','needle_accuracy'):.4f} | {g('needle_retrieval','needle_tv'):.4f} | "
+                         f"{g('tight_budget','next_token_tv'):.4f} | {g('tight_budget','needle_accuracy'):.4f} | "
+                         f"{'' if rr is None else f'{rr:+.4f}'} | {'' if se is None else f'{se:.4f}'} | {fail} |")
+            summary["before"][n] = {"rank_raw_vs_before_lserve": rr, "paired_se": se, "failure": fail, "metrics": rows}
     fail = load(RES / "failure_scores_test.json")
     if fail:
         fe = fail["experiments"]

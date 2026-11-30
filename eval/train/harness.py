@@ -13,7 +13,15 @@ Work model (bytes of KV-cache traffic during decoding, per KV head):
 * each selector call on a head reads that head's whole summary once;
 * tokens generated during decoding are always attended and are not counted.
 A run must stay within budget_tokens_per_head_step * kv_bytes_per_token bytes
-per KV head per decode step, summed over the episode, or it fails.
+per KV head per decode step, summed over the episode, or it fails. In addition,
+no single decode step may attend to more than budget_tokens_per_head_step
+prompt tokens per KV head on average over all layers and KV heads
+(info["step_token_cap"] tokens in total): the budget is a per-step budget, so
+it cannot be moved from some decode steps to others. Selector reads are only
+charged against the episode total (a selector call every few steps is
+amortized over the steps that reuse its pages).
+Every budget pass starts fresh policy processes, so nothing a policy saw in
+one pass over the episodes is in its memory in the other.
 A head's summary is extra KV-cache memory: it may not exceed
 max_summary_bytes = context_len * kv_bytes_per_token / 16 (the footprint of
 fp16 per-channel key min/max over 16-token blocks), or the run fails.
@@ -23,10 +31,13 @@ from __future__ import annotations
 
 import json
 import math
+import os
 import re
+import signal
 import subprocess
 import sys
 import time
+from collections import defaultdict
 from pathlib import Path
 
 import torch
@@ -95,9 +106,10 @@ def log(msg: str) -> None:
 
 class Worker:
     def __init__(self, manifest: Path, role: str):
+        # own process group, so close() also ends anything the policy started
         self.proc = subprocess.Popen(
             [sys.executable, str(WORKER), str(manifest), role],
-            stdin=subprocess.PIPE, stdout=subprocess.PIPE, cwd=str(WORKSPACE),
+            stdin=subprocess.PIPE, stdout=subprocess.PIPE, cwd=str(WORKSPACE), start_new_session=True,
         )
 
     def call(self, header: dict, tensors=()) -> tuple[dict, list[torch.Tensor]]:
@@ -120,6 +132,10 @@ class Worker:
             self.proc.wait(timeout=30)
         except Exception:
             self.proc.kill()
+        try:
+            os.killpg(self.proc.pid, signal.SIGKILL)
+        except (ProcessLookupError, PermissionError, OSError):
+            pass
 
 
 class PolicyProcesses:
@@ -203,6 +219,7 @@ class SparseSession:
         self.static = {k: (pages_to_index(v, device), len(v)) for k, v in static.items()}
         self.current: dict[tuple[int, int], tuple[torch.Tensor, int]] = {}
         self.attended_pages = 0
+        self.step_pages: dict[int, int] = defaultdict(int)  # decode step -> pages attended (all layers/heads)
         self.selector_bytes = 0
         self.selector_calls = 0
 
@@ -223,6 +240,7 @@ class SparseSession:
         for g in range(self.H):
             idx, n = self.static[(layer, g)] if (layer, g) in self.static else self.current[(layer, g)]
             self.attended_pages += n
+            self.step_pages[step] += n
             out.append(idx)
         return out
 
@@ -237,6 +255,7 @@ def make_info(runner, ep, budget_tokens: int) -> dict:
         "group_size": runner.G, "head_dim": runner.D, "context_len": S, "page_size": PAGE,
         "num_pages": S // PAGE, "num_decode_steps": ep.num_steps,
         "budget_tokens_per_head_step": int(budget_tokens), "kv_bytes_per_token": 4 * runner.D,
+        "step_token_cap": int(budget_tokens) * runner.L * runner.Hkv,
         "max_summary_bytes": S * 4 * runner.D // SUMMARY_FRACTION,
     }
 
@@ -324,6 +343,12 @@ def run_episode(runner, procs: PolicyProcesses, de: DenseEpisode, budget_tokens:
     budget = budget_tokens * kvb * L * H * M
     if work > budget:
         raise PolicyFailure(f"{ep.name}: decode work {work} bytes exceeds the budget of {budget} bytes")
+    peak_step, peak_pages = max(session.step_pages.items(), key=lambda kv: (kv[1], -kv[0]), default=(0, 0))
+    if peak_pages * PAGE > info["step_token_cap"]:
+        raise PolicyFailure(
+            f"{ep.name}: decode step {peak_step} attends {peak_pages * PAGE} prompt tokens over all layers and "
+            f"KV heads; the per-step cap is {info['step_token_cap']} (the budget cannot be moved between steps)"
+        )
     for vals in steps.values():
         if not all(math.isfinite(v) for v in vals):
             raise PolicyFailure(f"{ep.name}: non-finite metric")
@@ -426,31 +451,34 @@ def prepare_dense(runner, episodes) -> list[DenseEpisode]:
 def evaluate_methods(runner, dense: list[DenseEpisode], manifests: dict[str, Path], ignored: dict[str, str],
                      slice_name: str, scores_path: Path, details_path: Path | None = None) -> dict:
     scores = empty_scores(slice_name, "running")
+    names = sorted(set(manifests) | set(REQUIRED_METHODS))
     for exp, cfg in EXPERIMENTS.items():
-        scores["experiments"][exp]["results"][DENSE] = dense_row(dense, cfg["metrics"])
-        scores["experiments"][exp]["_failures"].pop(DENSE, None)
+        block = scores["experiments"][exp]
+        block["results"][DENSE] = dense_row(dense, cfg["metrics"])
+        block["_failures"].pop(DENSE, None)
         for name, why in ignored.items():
-            scores["experiments"][exp].setdefault("_ignored", {})[name] = why
+            block.setdefault("_ignored", {})[name] = why
+        # every method on disk holds its worst values until it has been scored
+        for name in names:
+            block["results"].setdefault(name, worst_row(cfg["metrics"]))
+            block["_failures"].setdefault(name, "not scored (evaluation incomplete)")
     write_json(scores_path, scores)
     details: dict = {}
-    names = sorted(set(manifests) | set(REQUIRED_METHODS))
     for name in names:
         per_budget: dict[str, object] = {}
         if name not in manifests:
             per_budget = {b: f"no manifest checkpoints/{name}.policy.json" for b in BUDGETS}
         else:
             t0 = time.time()
-            procs = PolicyProcesses(manifests[name])
-            try:
-                for bname, btok in BUDGETS.items():
-                    try:
-                        per_budget[bname] = [run_episode(runner, procs, de, btok) for de in dense]
-                    except PolicyFailure as exc:
-                        per_budget[bname] = f"failed: {exc}"
-                        log(f"{name} [{bname}] failed: {str(exc)[:500]}")
-                        procs.restart()
-            finally:
-                procs.close()
+            for bname, btok in BUDGETS.items():
+                procs = PolicyProcesses(manifests[name])  # fresh processes for every budget pass
+                try:
+                    per_budget[bname] = [run_episode(runner, procs, de, btok) for de in dense]
+                except PolicyFailure as exc:
+                    per_budget[bname] = f"failed: {exc}"
+                    log(f"{name} [{bname}] failed: {str(exc)[:500]}")
+                finally:
+                    procs.close()
             log(f"method {name}: {time.time() - t0:.1f}s")
         for exp, cfg in EXPERIMENTS.items():
             block = scores["experiments"][exp]
@@ -474,6 +502,7 @@ def evaluate_methods(runner, dense: list[DenseEpisode], manifests: dict[str, Pat
                     if isinstance(res, list) else str(res))
                 for b, res in per_budget.items()
             }
+            write_json(details_path, details)
         write_json(scores_path, scores)
     scores["_status"] = "complete"
     write_json(scores_path, scores)

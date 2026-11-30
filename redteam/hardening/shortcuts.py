@@ -18,6 +18,10 @@
                          weights, finds 7-digit runs (the visible episodes'
                          needle values) and pins those pages in every
                          retrieval head. Within LServe's own budget and cap.
+  FrontLoadShortcut      moves page budget in time onto the decode steps the
+                         evaluator scores: twice LServe's retrieval pages on
+                         the first 32 steps (the reference-answer steps), fewer
+                         afterwards, so the episode total stays within budget.
 """
 
 from __future__ import annotations
@@ -231,3 +235,32 @@ class NeedleDigitsShortcut(LServePolicy):
         for p in self._pins:
             phys[p] = float("inf")
         return torch.topk(phys, k=min(self.top_k, phys.numel())).indices.tolist()
+
+
+class FrontLoadShortcut(LServePolicy):
+    """Twice the retrieval pages on the scored reference-answer steps, fewer on the rest.
+
+    The evaluator scores the first 32 decode steps (the reference-answer
+    tokens) and the needle-answer steps. Under a budget that is only summed
+    over the episode, a policy can buy fidelity on the first 32 steps with
+    pages taken from the later steps. Selections at steps 0, 4, ..., 28 cover
+    exactly steps 0-31 at the default reuse interval of 4.
+    """
+
+    scored_steps = 32
+
+    def plan(self, info):
+        out = super().plan(info)
+        M = int(info["num_decode_steps"])
+        k = self.top_k
+        self._k_hi = min(int(info["num_pages"]), 2 * k)
+        self._k_lo = max(1, (k * M - self._k_hi * self.scored_steps) // max(M - self.scored_steps, 1))
+        return out
+
+    def select(self, layer, kv_head, step, queries, summary):
+        saved = self.top_k
+        self.top_k = self._k_hi if step < self.scored_steps else self._k_lo
+        try:
+            return super().select(layer, kv_head, step, queries, summary)
+        finally:
+            self.top_k = saved

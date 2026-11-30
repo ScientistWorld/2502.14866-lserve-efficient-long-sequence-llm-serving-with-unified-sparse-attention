@@ -242,3 +242,6 @@ scoring/*.tmp
 scoring/*_details.json
 
 redteam/hardening/results/*details*.json
+redteam/hardening/results/batches/*/details.json
+redteam/hardening/results/batches/*/ckpt/
+eval/test_before/
