@@ -1,8 +1,6 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 1
-test: false
+action: done
 milestone: secondary_claims
-notes: "Hardening job 5: reference + baselines on the enlarged 64-episode hidden test (alone, first) -> scores_test.json, validate, then the paired audit on the same episodes: better variants (local window 1/2/3 pages), weaker variants (flat paging, reuse 8), sign sketch, fixed shortcuts (front-load, needle detector, test-file reader), and a 4-episode GPU-vs-CPU consistency check."
+notes: "Hardened LServe gym: real-LLM decode-attention test, enlarged to 64 hidden episodes. Paper ablations hold in the paper's direction (Quest-64 -0.16, flat paging -0.09, reuse 8 -0.08, all >4 paired SE). Honest better variants clear noise (+0.021 to +0.047, 4.6-7.3 SE). Measured shortcuts fail or tie. reference.json results now hold the gym's scaled reference values; validate passes in all modes. See HARDENING.md."
