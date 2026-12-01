@@ -1,5 +1,18 @@
 # Progress
 
+## Current state (hardening, 2026-12-01)
+
+The gym is a decode-time sparse-attention benchmark on a real frozen LLM
+(Qwen2.5-0.5B-Instruct, 8192-token LongBench prompts with inserted needles):
+methods are page-selection policies, and the evaluator computes everything
+under a per-step and per-episode KV-traffic budget. The hidden test has 64
+episodes. See `HARDENING.md` for the audit (variants, shortcuts, headroom) and
+`briefing/evaluation.md` for the protocol. Reference on the hidden test:
+next-token TV 0.254, needle accuracy 0.650 (dense 0.995), tight-budget needle
+accuracy 0.307; Quest at 64-token pages and streaming-only are clearly below.
+Everything below this section describes earlier iterations (the old
+synthetic-fixture gym) and is kept as history.
+
 ## What Works
 
 - 2026-06-11 evaluator hardening: `scripts/evaluate.sh` now emits the full

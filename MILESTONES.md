@@ -4,6 +4,10 @@
 
 ## Progress Log
 
+### [2026-12-01] - secondary_claims (hardening)
+- Rebuilt the gym on a real LLM (Qwen2.5-0.5B-Instruct + LongBench + hidden needles) with an evaluator that computes every number; LServe's decode-stage method (50% streaming heads, hierarchical 16/64 paging with Eq. 2, reuse interval 4) runs as a page-selection policy.
+- Hidden test (64 episodes): LServe beats Quest-64 (+0.16 rank), streaming-only (+0.41), flat paging (+0.09) and reuse 8 (+0.08), all >4 paired SE; honest better variants (shorter streaming windows) beat it by 4.6-7.3 SE. Not near-dense at this scale (needle accuracy 0.65 vs 0.995). Details in HARDENING.md.
+
 ### [2026-06-11 11:03] - secondary_claims
 - Hardened the default `scripts/evaluate.sh` path so `scoring/scores.json` includes the same trace-derived work, distant retrieval, selector-rate, tail, and reuse-slice metrics as the train/test evaluators.
 - Submitting a CPU container test job to regenerate all artifacts with the stricter evaluator and re-run `validate.py --compare`.

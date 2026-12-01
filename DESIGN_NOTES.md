@@ -1,3 +1,5 @@
+> Superseded: this file describes the earlier synthetic-fixture gym. The current gym and its audit are described in `briefing/evaluation.md` and `HARDENING.md`.
+
 # Design Notes
 
 ## Checked
