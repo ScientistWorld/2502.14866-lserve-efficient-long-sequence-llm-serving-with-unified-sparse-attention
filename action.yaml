@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: secondary_claims
-notes: "Hardening job 4 (resubmission of the cancelled job + round-4 evaluator fixes): reference + baselines on the hidden test with the final evaluator (per-step page cap, fresh processes per budget pass), validate, then the resumable batched audit (variants, brute force, sketches, shortcuts incl. front-loading under the old and new evaluator, legacy needle detector, failure handling, train side, CPU rerun)."
+notes: "Hardening job 5: reference + baselines on the enlarged 64-episode hidden test (alone, first) -> scores_test.json, validate, then the paired audit on the same episodes: better variants (local window 1/2/3 pages), weaker variants (flat paging, reuse 8), sign sketch, fixed shortcuts (front-load, needle detector, test-file reader), and a 4-episode GPU-vs-CPU consistency check."
