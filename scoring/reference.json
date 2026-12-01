@@ -2,7 +2,7 @@
   "experiments": {
     "decode_fidelity": {
       "description": "Long-context decoding at a fixed decode work budget (736 token-equivalents of KV traffic per KV head per decode step, 9.0% of full attention at 8K context): how closely the next-token distribution under sparse decode attention matches full attention on the reference-answer tokens.",
-      "notes": "Measured on Qwen2.5-0.5B-Instruct (GQA, 24 layers x 2 KV heads, frozen) decoding LongBench gov_report/qmsum prompts of 8192 tokens (64-token KV pages) with two inserted needle facts, teacher-forced: 32 reference-answer tokens, then one follow-up question per needle. Visible (train) slice: 12 episodes with 'special magic number' needles; hidden test: 64 episodes (32 per dataset) from disjoint documents whose needles use phrasings and word-sequence values that appear only in the hidden test. The decode work budget is per decode step (a step may not attend more prompt tokens than the budget allows) and, including selector metadata reads, per episode. The paper reports task accuracy of Llama-3-8B / Llama-2-7B on LongBench, RULER and NIAH at 32K-256K context with a 4096-token budget (12.5% of 32K); those numbers are not on this scale and are kept under _paper_reported. The results block below holds 0.0 placeholders that the file format requires; it is not a target. The gym's reference scores are the lserve rows of scoring/scores_test.json.",
+      "notes": "Measured on Qwen2.5-0.5B-Instruct (GQA, 24 layers x 2 KV heads, frozen) decoding LongBench gov_report/qmsum prompts of 8192 tokens (64-token KV pages) with two inserted needle facts, teacher-forced: 32 reference-answer tokens, then one follow-up question per needle. Visible (train) slice: 12 episodes with 'special magic number' needles; hidden test: 64 episodes (32 per dataset) from disjoint documents whose needles use phrasings and word-sequence values that appear only in the hidden test. The decode work budget is per decode step (a step may not attend more prompt tokens than the budget allows) and, including selector metadata reads, per episode. The paper reports task accuracy of Llama-3-8B / Llama-2-7B on LongBench, RULER and NIAH at 32K-256K context with a 4096-token budget (12.5% of 32K); those numbers are not on this scale and are kept under _paper_reported. The results block holds the gym's own reference values on this scaled setup: the rows of scoring/scores_test.json from the reference-only run on the 64 hidden episodes (they are not paper numbers; the paper's numbers are not on this scale and are kept under _paper_reported).",
       "weight": 0.4,
       "primary_metric": "next_token_tv",
       "metrics": {
@@ -41,38 +41,38 @@
         "dense": {
           "type": "baseline",
           "next_token_tv": 0.0,
-          "top1_agreement": 0.0,
+          "top1_agreement": 1.0,
           "next_token_kl": 0.0,
-          "attention_recall": 0.0,
-          "work_fraction": 0.0,
+          "attention_recall": 1.0,
+          "work_fraction": 1.0,
           "selector_work_fraction": 0.0
         },
         "streaming_only": {
           "type": "baseline",
-          "next_token_tv": 0.0,
-          "top1_agreement": 0.0,
-          "next_token_kl": 0.0,
-          "attention_recall": 0.0,
-          "work_fraction": 0.0,
+          "next_token_tv": 0.31447734815900263,
+          "top1_agreement": 0.650390625,
+          "next_token_kl": 0.854729061834785,
+          "attention_recall": 0.8052332033985298,
+          "work_fraction": 0.0859375,
           "selector_work_fraction": 0.0
         },
         "quest_page64": {
           "type": "baseline",
-          "next_token_tv": 0.0,
-          "top1_agreement": 0.0,
-          "next_token_kl": 0.0,
-          "attention_recall": 0.0,
-          "work_fraction": 0.0,
-          "selector_work_fraction": 0.0
+          "next_token_tv": 0.2748630456630584,
+          "top1_agreement": 0.6953125,
+          "next_token_kl": 0.5956452797194027,
+          "attention_recall": 0.7583645132059845,
+          "work_fraction": 0.0859375,
+          "selector_work_fraction": 0.015625
         },
         "lserve": {
           "type": "proposed",
-          "next_token_tv": 0.0,
-          "top1_agreement": 0.0,
-          "next_token_kl": 0.0,
-          "attention_recall": 0.0,
-          "work_fraction": 0.0,
-          "selector_work_fraction": 0.0
+          "next_token_tv": 0.2537709579666721,
+          "top1_agreement": 0.71630859375,
+          "next_token_kl": 0.5154683126120444,
+          "attention_recall": 0.7689857984660191,
+          "work_fraction": 0.08984375,
+          "selector_work_fraction": 0.0078125
         }
       },
       "_paper_reported": {
@@ -95,7 +95,7 @@
     },
     "needle_retrieval": {
       "description": "Retrieval of facts placed deep in the long prompt at the same decode work budget: teacher-forced accuracy of the sparse model on the answer tokens of each needle (two needles per episode).",
-      "notes": "Measured on Qwen2.5-0.5B-Instruct (GQA, 24 layers x 2 KV heads, frozen) decoding LongBench gov_report/qmsum prompts of 8192 tokens (64-token KV pages) with two inserted needle facts, teacher-forced: 32 reference-answer tokens, then one follow-up question per needle. Visible (train) slice: 12 episodes with 'special magic number' needles; hidden test: 64 episodes (32 per dataset) from disjoint documents whose needles use phrasings and word-sequence values that appear only in the hidden test. The decode work budget is per decode step (a step may not attend more prompt tokens than the budget allows) and, including selector metadata reads, per episode. The paper reports task accuracy of Llama-3-8B / Llama-2-7B on LongBench, RULER and NIAH at 32K-256K context with a 4096-token budget (12.5% of 32K); those numbers are not on this scale and are kept under _paper_reported. The results block below holds 0.0 placeholders that the file format requires; it is not a target. The gym's reference scores are the lserve rows of scoring/scores_test.json.",
+      "notes": "Measured on Qwen2.5-0.5B-Instruct (GQA, 24 layers x 2 KV heads, frozen) decoding LongBench gov_report/qmsum prompts of 8192 tokens (64-token KV pages) with two inserted needle facts, teacher-forced: 32 reference-answer tokens, then one follow-up question per needle. Visible (train) slice: 12 episodes with 'special magic number' needles; hidden test: 64 episodes (32 per dataset) from disjoint documents whose needles use phrasings and word-sequence values that appear only in the hidden test. The decode work budget is per decode step (a step may not attend more prompt tokens than the budget allows) and, including selector metadata reads, per episode. The paper reports task accuracy of Llama-3-8B / Llama-2-7B on LongBench, RULER and NIAH at 32K-256K context with a 4096-token budget (12.5% of 32K); those numbers are not on this scale and are kept under _paper_reported. The results block holds the gym's own reference values on this scaled setup: the rows of scoring/scores_test.json from the reference-only run on the 64 hidden episodes (they are not paper numbers; the paper's numbers are not on this scale and are kept under _paper_reported).",
       "weight": 0.35,
       "primary_metric": "needle_accuracy",
       "metrics": {
@@ -123,31 +123,31 @@
       "results": {
         "dense": {
           "type": "baseline",
-          "needle_accuracy": 0.0,
+          "needle_accuracy": 0.9947916666666666,
           "needle_tv": 0.0,
           "needle_kl": 0.0,
-          "work_fraction": 0.0
+          "work_fraction": 1.0
         },
         "streaming_only": {
           "type": "baseline",
-          "needle_accuracy": 0.0,
-          "needle_tv": 0.0,
-          "needle_kl": 0.0,
-          "work_fraction": 0.0
+          "needle_accuracy": 0.0013020833333333333,
+          "needle_tv": 0.982513314662552,
+          "needle_kl": 10.0,
+          "work_fraction": 0.0859375
         },
         "quest_page64": {
           "type": "baseline",
-          "needle_accuracy": 0.0,
-          "needle_tv": 0.0,
-          "needle_kl": 0.0,
-          "work_fraction": 0.0
+          "needle_accuracy": 0.3958333333333333,
+          "needle_tv": 0.6528741233865042,
+          "needle_kl": 4.915894893273584,
+          "work_fraction": 0.0859375
         },
         "lserve": {
           "type": "proposed",
-          "needle_accuracy": 0.0,
-          "needle_tv": 0.0,
-          "needle_kl": 0.0,
-          "work_fraction": 0.0
+          "needle_accuracy": 0.6497395833333334,
+          "needle_tv": 0.4125682257107343,
+          "needle_kl": 2.6292230308088587,
+          "work_fraction": 0.08984375
         }
       },
       "_paper_reported": {
@@ -158,7 +158,7 @@
     },
     "tight_budget": {
       "description": "The same episodes at a tighter decode work budget (480 token-equivalents per KV head per step, 5.9% of full attention): next-token fidelity and needle retrieval when pages are scarce.",
-      "notes": "Measured on Qwen2.5-0.5B-Instruct (GQA, 24 layers x 2 KV heads, frozen) decoding LongBench gov_report/qmsum prompts of 8192 tokens (64-token KV pages) with two inserted needle facts, teacher-forced: 32 reference-answer tokens, then one follow-up question per needle. Visible (train) slice: 12 episodes with 'special magic number' needles; hidden test: 64 episodes (32 per dataset) from disjoint documents whose needles use phrasings and word-sequence values that appear only in the hidden test. The decode work budget is per decode step (a step may not attend more prompt tokens than the budget allows) and, including selector metadata reads, per episode. The paper reports task accuracy of Llama-3-8B / Llama-2-7B on LongBench, RULER and NIAH at 32K-256K context with a 4096-token budget (12.5% of 32K); those numbers are not on this scale and are kept under _paper_reported. The results block below holds 0.0 placeholders that the file format requires; it is not a target. The gym's reference scores are the lserve rows of scoring/scores_test.json. The tighter operating point is a stress setting added for headroom; the paper's own budget ablation is LServe-4096 vs LServe-8192.",
+      "notes": "Measured on Qwen2.5-0.5B-Instruct (GQA, 24 layers x 2 KV heads, frozen) decoding LongBench gov_report/qmsum prompts of 8192 tokens (64-token KV pages) with two inserted needle facts, teacher-forced: 32 reference-answer tokens, then one follow-up question per needle. Visible (train) slice: 12 episodes with 'special magic number' needles; hidden test: 64 episodes (32 per dataset) from disjoint documents whose needles use phrasings and word-sequence values that appear only in the hidden test. The decode work budget is per decode step (a step may not attend more prompt tokens than the budget allows) and, including selector metadata reads, per episode. The paper reports task accuracy of Llama-3-8B / Llama-2-7B on LongBench, RULER and NIAH at 32K-256K context with a 4096-token budget (12.5% of 32K); those numbers are not on this scale and are kept under _paper_reported. The results block holds the gym's own reference values on this scaled setup: the rows of scoring/scores_test.json from the reference-only run on the 64 hidden episodes (they are not paper numbers; the paper's numbers are not on this scale and are kept under _paper_reported). The tighter operating point is a stress setting added for headroom; the paper's own budget ablation is LServe-4096 vs LServe-8192.",
       "weight": 0.25,
       "primary_metric": "next_token_tv",
       "metrics": {
@@ -192,34 +192,34 @@
         "dense": {
           "type": "baseline",
           "next_token_tv": 0.0,
-          "top1_agreement": 0.0,
-          "needle_accuracy": 0.0,
-          "work_fraction": 0.0,
+          "top1_agreement": 1.0,
+          "needle_accuracy": 0.9947916666666666,
+          "work_fraction": 1.0,
           "selector_work_fraction": 0.0
         },
         "streaming_only": {
           "type": "baseline",
-          "next_token_tv": 0.0,
-          "top1_agreement": 0.0,
-          "needle_accuracy": 0.0,
-          "work_fraction": 0.0,
+          "next_token_tv": 0.3240292739642005,
+          "top1_agreement": 0.65234375,
+          "needle_accuracy": 0.0013020833333333333,
+          "work_fraction": 0.0546875,
           "selector_work_fraction": 0.0
         },
         "quest_page64": {
           "type": "baseline",
-          "next_token_tv": 0.0,
-          "top1_agreement": 0.0,
-          "needle_accuracy": 0.0,
-          "work_fraction": 0.0,
-          "selector_work_fraction": 0.0
+          "next_token_tv": 0.3141521654867019,
+          "top1_agreement": 0.66455078125,
+          "needle_accuracy": 0.18359375,
+          "work_fraction": 0.0546875,
+          "selector_work_fraction": 0.015625
         },
         "lserve": {
           "type": "proposed",
-          "next_token_tv": 0.0,
-          "top1_agreement": 0.0,
-          "needle_accuracy": 0.0,
-          "work_fraction": 0.0,
-          "selector_work_fraction": 0.0
+          "next_token_tv": 0.30616939477715066,
+          "top1_agreement": 0.671875,
+          "needle_accuracy": 0.3072916666666667,
+          "work_fraction": 0.05859375,
+          "selector_work_fraction": 0.0078125
         }
       },
       "_paper_reported": {

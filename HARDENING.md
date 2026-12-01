@@ -312,3 +312,18 @@ the budget in Table 3.
   nodes: the same 16-episode reference set took about 46 minutes on one node
   and about 6 minutes on another. Scores do not depend on time; there is no
   wall-clock limit anywhere in the method's path.
+
+## 9. reference.json
+
+The `results` block of `scoring/reference.json` used to hold 0.0 for every
+method and metric. Those were placeholders, not paper numbers, and
+`validate.py --post-design` rejected them. It now holds the gym's own
+reference values on the scaled setup: the rows of `scoring/scores_test.json`
+from the reference-only run on the 64 hidden episodes. The notes say so.
+
+The paper's reported numbers, which are not on this scale, are unchanged
+under `_paper_reported`:
+- LongBench averages;
+- RULER at 64K/256K for LServe-4096/8192;
+- the reuse-interval table;
+- the NIAH and page-size statements.
