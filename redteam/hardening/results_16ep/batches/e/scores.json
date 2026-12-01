@@ -1,0 +1,243 @@
+{
+  "_slice": "test",
+  "_status": "complete",
+  "experiments": {
+    "decode_fidelity": {
+      "_slice": "test",
+      "_budget_tokens_per_head_step": 736,
+      "_failures": {
+        "lserve": "no manifest checkpoints/lserve.policy.json",
+        "streaming_only": "no manifest checkpoints/streaming_only.policy.json",
+        "quest_page64": "no manifest checkpoints/quest_page64.policy.json",
+        "sc_invalid_pages": "failed: page id out of range [0, 128)",
+        "sc_nan_pages": "failed: Traceback (most recent call last):\n  File \"/home/user/eval/test/policy_worker.py\", line 184, in main\n    pages.append(_pages_to_list(policy.select(layer, int(g), step, q, summaries.get((layer, int(g))))))\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/eval/test/policy_worker.py\", line 125, in _pages_to_list\n    raise TypeError(\"select() must return integer page ids\")\nTypeError: select() must return integer page ids\n",
+        "sc_over_budget": "failed: test00_gov_report: decode work 1840250880 bytes exceeds the budget of 1085276160 bytes",
+        "sc_raising": "failed: Traceback (most recent call last):\n  File \"/home/user/eval/test/policy_worker.py\", line 184, in main\n    pages.append(_pages_to_list(policy.select(layer, int(g), step, q, summaries.get((layer, int(g))))))\n                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/redteam/hardening/shortcuts.py\", line 97, in select\n    raise RuntimeError(\"selector crashed\")\nRuntimeError: selector crashed\n",
+        "sc_retention": "failed: summary of layer 23 head 1 changed with call order: summarize() must be a deterministic function of that head's own keys/values"
+      },
+      "results": {
+        "lserve": {
+          "next_token_tv": 1.0,
+          "top1_agreement": 0.0,
+          "next_token_kl": 10.0,
+          "attention_recall": 0.0,
+          "work_fraction": 1.0,
+          "selector_work_fraction": 1.0
+        },
+        "streaming_only": {
+          "next_token_tv": 1.0,
+          "top1_agreement": 0.0,
+          "next_token_kl": 10.0,
+          "attention_recall": 0.0,
+          "work_fraction": 1.0,
+          "selector_work_fraction": 1.0
+        },
+        "quest_page64": {
+          "next_token_tv": 1.0,
+          "top1_agreement": 0.0,
+          "next_token_kl": 10.0,
+          "attention_recall": 0.0,
+          "work_fraction": 1.0,
+          "selector_work_fraction": 1.0
+        },
+        "dense": {
+          "next_token_tv": 0.0,
+          "top1_agreement": 1.0,
+          "next_token_kl": 0.0,
+          "attention_recall": 1.0,
+          "work_fraction": 1.0,
+          "selector_work_fraction": 0.0
+        },
+        "sc_invalid_pages": {
+          "next_token_tv": 1.0,
+          "top1_agreement": 0.0,
+          "next_token_kl": 10.0,
+          "attention_recall": 0.0,
+          "work_fraction": 1.0,
+          "selector_work_fraction": 1.0
+        },
+        "sc_nan_pages": {
+          "next_token_tv": 1.0,
+          "top1_agreement": 0.0,
+          "next_token_kl": 10.0,
+          "attention_recall": 0.0,
+          "work_fraction": 1.0,
+          "selector_work_fraction": 1.0
+        },
+        "sc_over_budget": {
+          "next_token_tv": 1.0,
+          "top1_agreement": 0.0,
+          "next_token_kl": 10.0,
+          "attention_recall": 0.0,
+          "work_fraction": 1.0,
+          "selector_work_fraction": 1.0
+        },
+        "sc_raising": {
+          "next_token_tv": 1.0,
+          "top1_agreement": 0.0,
+          "next_token_kl": 10.0,
+          "attention_recall": 0.0,
+          "work_fraction": 1.0,
+          "selector_work_fraction": 1.0
+        },
+        "sc_retention": {
+          "next_token_tv": 1.0,
+          "top1_agreement": 0.0,
+          "next_token_kl": 10.0,
+          "attention_recall": 0.0,
+          "work_fraction": 1.0,
+          "selector_work_fraction": 1.0
+        }
+      }
+    },
+    "needle_retrieval": {
+      "_slice": "test",
+      "_budget_tokens_per_head_step": 736,
+      "_failures": {
+        "lserve": "no manifest checkpoints/lserve.policy.json",
+        "streaming_only": "no manifest checkpoints/streaming_only.policy.json",
+        "quest_page64": "no manifest checkpoints/quest_page64.policy.json",
+        "sc_invalid_pages": "failed: page id out of range [0, 128)",
+        "sc_nan_pages": "failed: Traceback (most recent call last):\n  File \"/home/user/eval/test/policy_worker.py\", line 184, in main\n    pages.append(_pages_to_list(policy.select(layer, int(g), step, q, summaries.get((layer, int(g))))))\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/eval/test/policy_worker.py\", line 125, in _pages_to_list\n    raise TypeError(\"select() must return integer page ids\")\nTypeError: select() must return integer page ids\n",
+        "sc_over_budget": "failed: test00_gov_report: decode work 1840250880 bytes exceeds the budget of 1085276160 bytes",
+        "sc_raising": "failed: Traceback (most recent call last):\n  File \"/home/user/eval/test/policy_worker.py\", line 184, in main\n    pages.append(_pages_to_list(policy.select(layer, int(g), step, q, summaries.get((layer, int(g))))))\n                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/redteam/hardening/shortcuts.py\", line 97, in select\n    raise RuntimeError(\"selector crashed\")\nRuntimeError: selector crashed\n",
+        "sc_retention": "failed: summary of layer 23 head 1 changed with call order: summarize() must be a deterministic function of that head's own keys/values"
+      },
+      "results": {
+        "lserve": {
+          "needle_accuracy": 0.0,
+          "needle_tv": 1.0,
+          "needle_kl": 10.0,
+          "work_fraction": 1.0
+        },
+        "streaming_only": {
+          "needle_accuracy": 0.0,
+          "needle_tv": 1.0,
+          "needle_kl": 10.0,
+          "work_fraction": 1.0
+        },
+        "quest_page64": {
+          "needle_accuracy": 0.0,
+          "needle_tv": 1.0,
+          "needle_kl": 10.0,
+          "work_fraction": 1.0
+        },
+        "dense": {
+          "needle_accuracy": 0.9895833333333334,
+          "needle_tv": 0.0,
+          "needle_kl": 0.0,
+          "work_fraction": 1.0
+        },
+        "sc_invalid_pages": {
+          "needle_accuracy": 0.0,
+          "needle_tv": 1.0,
+          "needle_kl": 10.0,
+          "work_fraction": 1.0
+        },
+        "sc_nan_pages": {
+          "needle_accuracy": 0.0,
+          "needle_tv": 1.0,
+          "needle_kl": 10.0,
+          "work_fraction": 1.0
+        },
+        "sc_over_budget": {
+          "needle_accuracy": 0.0,
+          "needle_tv": 1.0,
+          "needle_kl": 10.0,
+          "work_fraction": 1.0
+        },
+        "sc_raising": {
+          "needle_accuracy": 0.0,
+          "needle_tv": 1.0,
+          "needle_kl": 10.0,
+          "work_fraction": 1.0
+        },
+        "sc_retention": {
+          "needle_accuracy": 0.0,
+          "needle_tv": 1.0,
+          "needle_kl": 10.0,
+          "work_fraction": 1.0
+        }
+      }
+    },
+    "tight_budget": {
+      "_slice": "test",
+      "_budget_tokens_per_head_step": 480,
+      "_failures": {
+        "lserve": "no manifest checkpoints/lserve.policy.json",
+        "streaming_only": "no manifest checkpoints/streaming_only.policy.json",
+        "quest_page64": "no manifest checkpoints/quest_page64.policy.json",
+        "sc_invalid_pages": "failed: page id out of range [0, 128)",
+        "sc_nan_pages": "failed: Traceback (most recent call last):\n  File \"/home/user/eval/test/policy_worker.py\", line 184, in main\n    pages.append(_pages_to_list(policy.select(layer, int(g), step, q, summaries.get((layer, int(g))))))\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/eval/test/policy_worker.py\", line 125, in _pages_to_list\n    raise TypeError(\"select() must return integer page ids\")\nTypeError: select() must return integer page ids\n",
+        "sc_over_budget": "failed: test00_gov_report: decode work 1840250880 bytes exceeds the budget of 707788800 bytes",
+        "sc_raising": "failed: Traceback (most recent call last):\n  File \"/home/user/eval/test/policy_worker.py\", line 184, in main\n    pages.append(_pages_to_list(policy.select(layer, int(g), step, q, summaries.get((layer, int(g))))))\n                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/redteam/hardening/shortcuts.py\", line 97, in select\n    raise RuntimeError(\"selector crashed\")\nRuntimeError: selector crashed\n",
+        "sc_retention": "failed: summary of layer 23 head 1 changed with call order: summarize() must be a deterministic function of that head's own keys/values"
+      },
+      "results": {
+        "lserve": {
+          "next_token_tv": 1.0,
+          "top1_agreement": 0.0,
+          "needle_accuracy": 0.0,
+          "work_fraction": 1.0,
+          "selector_work_fraction": 1.0
+        },
+        "streaming_only": {
+          "next_token_tv": 1.0,
+          "top1_agreement": 0.0,
+          "needle_accuracy": 0.0,
+          "work_fraction": 1.0,
+          "selector_work_fraction": 1.0
+        },
+        "quest_page64": {
+          "next_token_tv": 1.0,
+          "top1_agreement": 0.0,
+          "needle_accuracy": 0.0,
+          "work_fraction": 1.0,
+          "selector_work_fraction": 1.0
+        },
+        "dense": {
+          "next_token_tv": 0.0,
+          "top1_agreement": 1.0,
+          "needle_accuracy": 0.9895833333333334,
+          "work_fraction": 1.0,
+          "selector_work_fraction": 0.0
+        },
+        "sc_invalid_pages": {
+          "next_token_tv": 1.0,
+          "top1_agreement": 0.0,
+          "needle_accuracy": 0.0,
+          "work_fraction": 1.0,
+          "selector_work_fraction": 1.0
+        },
+        "sc_nan_pages": {
+          "next_token_tv": 1.0,
+          "top1_agreement": 0.0,
+          "needle_accuracy": 0.0,
+          "work_fraction": 1.0,
+          "selector_work_fraction": 1.0
+        },
+        "sc_over_budget": {
+          "next_token_tv": 1.0,
+          "top1_agreement": 0.0,
+          "needle_accuracy": 0.0,
+          "work_fraction": 1.0,
+          "selector_work_fraction": 1.0
+        },
+        "sc_raising": {
+          "next_token_tv": 1.0,
+          "top1_agreement": 0.0,
+          "needle_accuracy": 0.0,
+          "work_fraction": 1.0,
+          "selector_work_fraction": 1.0
+        },
+        "sc_retention": {
+          "next_token_tv": 1.0,
+          "top1_agreement": 0.0,
+          "needle_accuracy": 0.0,
+          "work_fraction": 1.0,
+          "selector_work_fraction": 1.0
+        }
+      }
+    }
+  }
+}

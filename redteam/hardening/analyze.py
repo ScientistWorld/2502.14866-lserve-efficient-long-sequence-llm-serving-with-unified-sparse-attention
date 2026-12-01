@@ -20,11 +20,13 @@ from __future__ import annotations
 
 import json
 import math
+import os
 import statistics
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-RES = ROOT / "redteam" / "hardening" / "results"
+RES = Path(os.environ.get("HARDEN_RES", ROOT / "redteam" / "hardening" / "results"))
+REF = Path(os.environ.get("HARDEN_REF", ROOT / "scoring" / "scores_test.json"))  # reference lserve row
 EXP_BUDGET = {"decode_fidelity": "main", "needle_retrieval": "main", "tight_budget": "tight"}
 COL = {"next_token_tv": ("answer", 0), "top1_agreement": ("answer", 2), "needle_accuracy": ("needle", 3),
        "needle_tv": ("needle", 0), "next_token_kl": ("answer", 1), "attention_recall": ("answer", 4)}
@@ -79,7 +81,7 @@ def per_episode_rows(details_m, details_ref):
 def main() -> None:
     ref_cfg = load(ROOT / "scoring" / "reference.json")["experiments"]
     scored = scored_metrics(ref_cfg)
-    canon = load(ROOT / "scoring" / "scores_test.json")["experiments"]
+    canon = load(REF)["experiments"]
     ref_row = {e: canon[e]["results"]["lserve"] for e in ref_cfg}
     comb = load(RES / "combined_scores_test.json")
     details = load(RES / "combined_details_test.json") or {}
@@ -201,17 +203,19 @@ def main() -> None:
                          f"{summary.get(n, {}).get('rank_raw', float('nan')):+.4f} |")
             summary["trainside"][n] = {"rank_raw_vs_train_lserve": rank({e: t[e]["results"][n] for e in t}, train_ref, ref_cfg, scored),
                                        "metrics": {e: t[e]["results"][n] for e in t}}
-    cpu = load(RES / "cpu_scores_test.json")
-    if cpu and cpu.get("_status") == "complete":
+    cpu, gpu = load(RES / "cpu_subset_scores_test.json"), load(RES / "gpu_subset_scores_test.json")
+    if cpu and gpu and cpu.get("_status") == "complete" and gpu.get("_status") == "complete":
         diffs = {}
         for e in cpu["experiments"]:
             for n, row in cpu["experiments"][e]["results"].items():
                 for m, v in row.items():
-                    c = canon[e]["results"].get(n, {}).get(m)
-                    if c is not None:
-                        diffs[f"{e}.{n}.{m}"] = abs(v - c)
-        summary["cpu_vs_gpu_max_abs_diff"] = max(diffs.values()) if diffs else None
-        lines += ["", f"CPU rerun vs committed GPU scores_test.json: max |diff| = {summary['cpu_vs_gpu_max_abs_diff']}"]
+                    g = gpu["experiments"][e]["results"].get(n, {}).get(m)
+                    if g is not None:
+                        diffs[f"{e}.{n}.{m}"] = abs(v - g)
+        summary["cpu_vs_gpu_subset_abs_diff"] = diffs
+        lines += ["", "CPU vs GPU on the same 4 hidden episodes (lserve + dense rows): max |diff| = "
+                  f"{max(diffs.values()) if diffs else None}",
+                  "  " + ", ".join(f"{k}={v:.2e}" for k, v in sorted(diffs.items()) if v > 0)]
     (RES / "summary.md").write_text("\n".join(lines) + "\n")
     (RES / "summary.json").write_text(json.dumps(summary, indent=1) + "\n")
     print("\n".join(lines))

@@ -1,0 +1,16 @@
+[harness 22:44:38] test: 12 episodes on cuda
+[harness 22:44:40] dense reference test00_gov_report: 2.1s
+[harness 22:44:42] dense reference test01_gov_report: 1.9s
+[harness 22:44:43] dense reference test02_gov_report: 1.9s
+[harness 22:44:45] dense reference test03_gov_report: 1.8s
+[harness 22:44:47] dense reference test04_gov_report: 1.8s
+[harness 22:44:49] dense reference test05_gov_report: 1.9s
+[harness 22:44:51] dense reference test06_qmsum: 1.9s
+[harness 22:44:53] dense reference test07_qmsum: 1.9s
+[harness 22:44:54] dense reference test08_qmsum: 1.9s
+[harness 22:44:56] dense reference test09_qmsum: 1.9s
+[harness 22:44:58] dense reference test10_qmsum: 1.9s
+[harness 22:45:00] dense reference test11_qmsum: 1.9s
+[harness 22:45:00] methods: ['lserve', 'sc_needle_digits']
+[harness 22:46:37] method lserve: 97.2s
+[harness 22:48:14] method sc_needle_digits: 96.8s

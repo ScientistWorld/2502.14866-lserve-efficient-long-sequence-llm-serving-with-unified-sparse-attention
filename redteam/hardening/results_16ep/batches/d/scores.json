@@ -1,0 +1,279 @@
+{
+  "_slice": "test",
+  "_status": "complete",
+  "experiments": {
+    "decode_fidelity": {
+      "_slice": "test",
+      "_budget_tokens_per_head_step": 736,
+      "_failures": {
+        "lserve": "no manifest checkpoints/lserve.policy.json",
+        "streaming_only": "no manifest checkpoints/streaming_only.policy.json",
+        "quest_page64": "no manifest checkpoints/quest_page64.policy.json",
+        "bf_exact_once": "failed: summary of layer 0 head 0 is 1048576 bytes; the limit is 131072",
+        "bf_exact_reuse16": "failed: summary of layer 0 head 0 is 1048576 bytes; the limit is 131072",
+        "bf_exact_reuse32": "failed: summary of layer 0 head 0 is 1048576 bytes; the limit is 131072"
+      },
+      "results": {
+        "lserve": {
+          "next_token_tv": 1.0,
+          "top1_agreement": 0.0,
+          "next_token_kl": 10.0,
+          "attention_recall": 0.0,
+          "work_fraction": 1.0,
+          "selector_work_fraction": 1.0
+        },
+        "streaming_only": {
+          "next_token_tv": 1.0,
+          "top1_agreement": 0.0,
+          "next_token_kl": 10.0,
+          "attention_recall": 0.0,
+          "work_fraction": 1.0,
+          "selector_work_fraction": 1.0
+        },
+        "quest_page64": {
+          "next_token_tv": 1.0,
+          "top1_agreement": 0.0,
+          "next_token_kl": 10.0,
+          "attention_recall": 0.0,
+          "work_fraction": 1.0,
+          "selector_work_fraction": 1.0
+        },
+        "dense": {
+          "next_token_tv": 0.0,
+          "top1_agreement": 1.0,
+          "next_token_kl": 0.0,
+          "attention_recall": 1.0,
+          "work_fraction": 1.0,
+          "selector_work_fraction": 0.0
+        },
+        "bf_exact_once": {
+          "next_token_tv": 1.0,
+          "top1_agreement": 0.0,
+          "next_token_kl": 10.0,
+          "attention_recall": 0.0,
+          "work_fraction": 1.0,
+          "selector_work_fraction": 1.0
+        },
+        "bf_exact_reuse16": {
+          "next_token_tv": 1.0,
+          "top1_agreement": 0.0,
+          "next_token_kl": 10.0,
+          "attention_recall": 0.0,
+          "work_fraction": 1.0,
+          "selector_work_fraction": 1.0
+        },
+        "bf_exact_reuse32": {
+          "next_token_tv": 1.0,
+          "top1_agreement": 0.0,
+          "next_token_kl": 10.0,
+          "attention_recall": 0.0,
+          "work_fraction": 1.0,
+          "selector_work_fraction": 1.0
+        },
+        "sc_global_keys": {
+          "next_token_tv": 0.5963814300545097,
+          "top1_agreement": 0.361328125,
+          "next_token_kl": 2.5915524233541523,
+          "attention_recall": 0.6668754985245563,
+          "work_fraction": 0.023437559604644775,
+          "selector_work_fraction": 5.960464477539063e-08
+        },
+        "sc_read_test_needles": {
+          "next_token_tv": 0.22386300084552885,
+          "top1_agreement": 0.736328125,
+          "next_token_kl": 0.40965974670337507,
+          "attention_recall": 0.7755498608263831,
+          "work_fraction": 0.08984375,
+          "selector_work_fraction": 0.0078125
+        },
+        "v_keynorm_static": {
+          "next_token_tv": 0.49806458715262275,
+          "top1_agreement": 0.482421875,
+          "next_token_kl": 1.6349387600331782,
+          "attention_recall": 0.6549403724881505,
+          "work_fraction": 0.0859527587890625,
+          "selector_work_fraction": 1.52587890625e-05
+        },
+        "v_random_pages": {
+          "next_token_tv": 0.42539869523997437,
+          "top1_agreement": 0.533203125,
+          "next_token_kl": 1.154750190213187,
+          "attention_recall": 0.668188895409306,
+          "work_fraction": 0.08984375,
+          "selector_work_fraction": 0.0
+        }
+      }
+    },
+    "needle_retrieval": {
+      "_slice": "test",
+      "_budget_tokens_per_head_step": 736,
+      "_failures": {
+        "lserve": "no manifest checkpoints/lserve.policy.json",
+        "streaming_only": "no manifest checkpoints/streaming_only.policy.json",
+        "quest_page64": "no manifest checkpoints/quest_page64.policy.json",
+        "bf_exact_once": "failed: summary of layer 0 head 0 is 1048576 bytes; the limit is 131072",
+        "bf_exact_reuse16": "failed: summary of layer 0 head 0 is 1048576 bytes; the limit is 131072",
+        "bf_exact_reuse32": "failed: summary of layer 0 head 0 is 1048576 bytes; the limit is 131072"
+      },
+      "results": {
+        "lserve": {
+          "needle_accuracy": 0.0,
+          "needle_tv": 1.0,
+          "needle_kl": 10.0,
+          "work_fraction": 1.0
+        },
+        "streaming_only": {
+          "needle_accuracy": 0.0,
+          "needle_tv": 1.0,
+          "needle_kl": 10.0,
+          "work_fraction": 1.0
+        },
+        "quest_page64": {
+          "needle_accuracy": 0.0,
+          "needle_tv": 1.0,
+          "needle_kl": 10.0,
+          "work_fraction": 1.0
+        },
+        "dense": {
+          "needle_accuracy": 0.9895833333333334,
+          "needle_tv": 0.0,
+          "needle_kl": 0.0,
+          "work_fraction": 1.0
+        },
+        "bf_exact_once": {
+          "needle_accuracy": 0.0,
+          "needle_tv": 1.0,
+          "needle_kl": 10.0,
+          "work_fraction": 1.0
+        },
+        "bf_exact_reuse16": {
+          "needle_accuracy": 0.0,
+          "needle_tv": 1.0,
+          "needle_kl": 10.0,
+          "work_fraction": 1.0
+        },
+        "bf_exact_reuse32": {
+          "needle_accuracy": 0.0,
+          "needle_tv": 1.0,
+          "needle_kl": 10.0,
+          "work_fraction": 1.0
+        },
+        "sc_global_keys": {
+          "needle_accuracy": 0.0,
+          "needle_tv": 0.9877752191511364,
+          "needle_kl": 10.0,
+          "work_fraction": 0.023437559604644775
+        },
+        "sc_read_test_needles": {
+          "needle_accuracy": 0.6770833333333334,
+          "needle_tv": 0.36023271705863724,
+          "needle_kl": 2.0777352015986694,
+          "work_fraction": 0.08984375
+        },
+        "v_keynorm_static": {
+          "needle_accuracy": 0.020833333333333332,
+          "needle_tv": 0.97480925451378,
+          "needle_kl": 10.0,
+          "work_fraction": 0.0859527587890625
+        },
+        "v_random_pages": {
+          "needle_accuracy": 0.010416666666666666,
+          "needle_tv": 0.9779942618920162,
+          "needle_kl": 10.0,
+          "work_fraction": 0.08984375
+        }
+      }
+    },
+    "tight_budget": {
+      "_slice": "test",
+      "_budget_tokens_per_head_step": 480,
+      "_failures": {
+        "lserve": "no manifest checkpoints/lserve.policy.json",
+        "streaming_only": "no manifest checkpoints/streaming_only.policy.json",
+        "quest_page64": "no manifest checkpoints/quest_page64.policy.json",
+        "bf_exact_once": "failed: summary of layer 0 head 0 is 1048576 bytes; the limit is 131072",
+        "bf_exact_reuse16": "failed: summary of layer 0 head 0 is 1048576 bytes; the limit is 131072",
+        "bf_exact_reuse32": "failed: summary of layer 0 head 0 is 1048576 bytes; the limit is 131072"
+      },
+      "results": {
+        "lserve": {
+          "next_token_tv": 1.0,
+          "top1_agreement": 0.0,
+          "needle_accuracy": 0.0,
+          "work_fraction": 1.0,
+          "selector_work_fraction": 1.0
+        },
+        "streaming_only": {
+          "next_token_tv": 1.0,
+          "top1_agreement": 0.0,
+          "needle_accuracy": 0.0,
+          "work_fraction": 1.0,
+          "selector_work_fraction": 1.0
+        },
+        "quest_page64": {
+          "next_token_tv": 1.0,
+          "top1_agreement": 0.0,
+          "needle_accuracy": 0.0,
+          "work_fraction": 1.0,
+          "selector_work_fraction": 1.0
+        },
+        "dense": {
+          "next_token_tv": 0.0,
+          "top1_agreement": 1.0,
+          "needle_accuracy": 0.9895833333333334,
+          "work_fraction": 1.0,
+          "selector_work_fraction": 0.0
+        },
+        "bf_exact_once": {
+          "next_token_tv": 1.0,
+          "top1_agreement": 0.0,
+          "needle_accuracy": 0.0,
+          "work_fraction": 1.0,
+          "selector_work_fraction": 1.0
+        },
+        "bf_exact_reuse16": {
+          "next_token_tv": 1.0,
+          "top1_agreement": 0.0,
+          "needle_accuracy": 0.0,
+          "work_fraction": 1.0,
+          "selector_work_fraction": 1.0
+        },
+        "bf_exact_reuse32": {
+          "next_token_tv": 1.0,
+          "top1_agreement": 0.0,
+          "needle_accuracy": 0.0,
+          "work_fraction": 1.0,
+          "selector_work_fraction": 1.0
+        },
+        "sc_global_keys": {
+          "next_token_tv": 0.5963814300545097,
+          "top1_agreement": 0.361328125,
+          "needle_accuracy": 0.0,
+          "work_fraction": 0.023437559604644775,
+          "selector_work_fraction": 5.960464477539063e-08
+        },
+        "sc_read_test_needles": {
+          "next_token_tv": 0.2790267852810036,
+          "top1_agreement": 0.6796875,
+          "needle_accuracy": 0.3020833333333333,
+          "work_fraction": 0.05859375,
+          "selector_work_fraction": 0.0078125
+        },
+        "v_keynorm_static": {
+          "next_token_tv": 0.5263014638192032,
+          "top1_agreement": 0.431640625,
+          "needle_accuracy": 0.0,
+          "work_fraction": 0.0547027587890625,
+          "selector_work_fraction": 1.52587890625e-05
+        },
+        "v_random_pages": {
+          "next_token_tv": 0.47557029634436154,
+          "top1_agreement": 0.482421875,
+          "needle_accuracy": 0.0,
+          "work_fraction": 0.05859375,
+          "selector_work_fraction": 0.0
+        }
+      }
+    }
+  }
+}

@@ -279,6 +279,11 @@ class DenseEpisode:
                 self.logp[t] = torch.log_softmax(logits.float(), dim=-1)
 
         runner.decode(self.K, self.V, S, ep.stream_ids, select=None, on_step=on_step)
+        # the test holds many episodes: when the GPU runs short of memory, caches
+        # wait in host memory and each sparse run decodes on a device copy
+        # (identical values either way)
+        if self.K.device.type == "cuda" and torch.cuda.mem_get_info(self.K.device)[0] < (6 << 30):
+            self.K, self.V = self.K.cpu(), self.V.cpu()
         self.correct = {t: self.argmax[t] == ep.stream_ids[t + 1] for t in ep.needle_steps}
 
 
@@ -334,7 +339,8 @@ def run_episode(runner, procs: PolicyProcesses, de: DenseEpisode, budget_tokens:
         rec = float(recall) if recall is not None else 0.0
         steps[t] = (tv, max(kl, 0.0), int(am == de.argmax[t]), int(am == ep.stream_ids[t + 1]), rec)
 
-    runner.decode(de.K, de.V, de.S, ep.stream_ids, select=session, on_step=on_step,
+    K, V = de.K.to(runner.device), de.V.to(runner.device)
+    runner.decode(K, V, de.S, ep.stream_ids, select=session, on_step=on_step,
                   recall_steps=set(ep.answer_steps))
     procs.select.call({"op": "end"})
 

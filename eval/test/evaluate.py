@@ -1,6 +1,6 @@
 """Hidden test slice: score every policy on disk on held-out episodes.
 
-Usage (from the workspace root, no arguments needed):
+Usage (from the workspace root, no arguments needed; 64 held-out episodes):
     python -m eval.test.evaluate
 
 The test episodes (documents, hidden needle facts, question order) exist only

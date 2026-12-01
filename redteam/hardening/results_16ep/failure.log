@@ -1,0 +1,41 @@
+[harness 22:48:24] test: 16 episodes on cuda
+[harness 22:48:26] dense reference test00_gov_report: 1.9s
+[harness 22:48:28] dense reference test01_gov_report: 1.6s
+[harness 22:48:30] dense reference test02_gov_report: 1.6s
+[harness 22:48:31] dense reference test03_gov_report: 1.7s
+[harness 22:48:33] dense reference test04_gov_report: 1.8s
+[harness 22:48:35] dense reference test05_gov_report: 1.6s
+[harness 22:48:36] dense reference test06_gov_report: 1.5s
+[harness 22:48:38] dense reference test07_gov_report: 1.9s
+[harness 22:48:40] dense reference test08_qmsum: 1.7s
+[harness 22:48:42] dense reference test09_qmsum: 1.7s
+[harness 22:48:43] dense reference test10_qmsum: 1.6s
+[harness 22:48:45] dense reference test11_qmsum: 1.7s
+[harness 22:48:47] dense reference test12_qmsum: 1.6s
+[harness 22:48:48] dense reference test13_qmsum: 1.6s
+[harness 22:48:50] dense reference test14_qmsum: 1.6s
+[harness 22:48:51] dense reference test15_qmsum: 1.6s
+[harness 22:48:51] methods: ['broken', 'quest_page64', 'streaming_only']
+[harness 22:49:05] broken [main] failed: policy failed to load:
+Traceback (most recent call last):
+  File "/home/user/eval/test/policy_worker.py", line 143, in main
+    manifest = json.loads(Path(manifest_path).read_text())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/json/decoder.py", line 337, in decode
+    obj, end = self.raw_decode(s, idx=
+[harness 22:49:20] broken [tight] failed: policy failed to load:
+Traceback (most recent call last):
+  File "/home/user/eval/test/policy_worker.py", line 143, in main
+    manifest = json.loads(Path(manifest_path).read_text())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/json/decoder.py", line 337, in decode
+    obj, end = self.raw_decode(s, idx=
+[harness 22:49:21] method broken: 29.5s
+[harness 22:52:06] method quest_page64: 165.3s
+[harness 22:53:28] method streaming_only: 81.3s

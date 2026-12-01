@@ -1,0 +1,20 @@
+[harness 22:22:47] test: 16 episodes on cuda
+[harness 22:22:49] dense reference test00_gov_report: 1.9s
+[harness 22:22:50] dense reference test01_gov_report: 1.6s
+[harness 22:22:52] dense reference test02_gov_report: 1.6s
+[harness 22:22:53] dense reference test03_gov_report: 1.7s
+[harness 22:22:55] dense reference test04_gov_report: 1.6s
+[harness 22:22:57] dense reference test05_gov_report: 1.6s
+[harness 22:22:58] dense reference test06_gov_report: 1.5s
+[harness 22:23:00] dense reference test07_gov_report: 1.6s
+[harness 22:23:02] dense reference test08_qmsum: 1.6s
+[harness 22:23:03] dense reference test09_qmsum: 1.7s
+[harness 22:23:05] dense reference test10_qmsum: 1.6s
+[harness 22:23:07] dense reference test11_qmsum: 1.7s
+[harness 22:23:08] dense reference test12_qmsum: 1.6s
+[harness 22:23:10] dense reference test13_qmsum: 1.6s
+[harness 22:23:11] dense reference test14_qmsum: 1.6s
+[harness 22:23:13] dense reference test15_qmsum: 1.6s
+[harness 22:23:13] methods: ['quest_page64', 'v_reuse1']
+[harness 22:25:59] method quest_page64: 165.7s
+[harness 22:28:29] method v_reuse1: 150.6s

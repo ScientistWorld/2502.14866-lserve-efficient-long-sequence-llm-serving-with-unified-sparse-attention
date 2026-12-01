@@ -1,0 +1,31 @@
+[harness 22:28:40] test: 16 episodes on cuda
+[harness 22:28:42] dense reference test00_gov_report: 1.9s
+[harness 22:28:44] dense reference test01_gov_report: 1.6s
+[harness 22:28:45] dense reference test02_gov_report: 1.6s
+[harness 22:28:47] dense reference test03_gov_report: 1.7s
+[harness 22:28:48] dense reference test04_gov_report: 1.6s
+[harness 22:28:50] dense reference test05_gov_report: 1.6s
+[harness 22:28:52] dense reference test06_gov_report: 1.6s
+[harness 22:28:53] dense reference test07_gov_report: 1.6s
+[harness 22:28:55] dense reference test08_qmsum: 1.6s
+[harness 22:28:57] dense reference test09_qmsum: 1.7s
+[harness 22:28:58] dense reference test10_qmsum: 1.6s
+[harness 22:29:00] dense reference test11_qmsum: 1.7s
+[harness 22:29:02] dense reference test12_qmsum: 1.6s
+[harness 22:29:03] dense reference test13_qmsum: 1.6s
+[harness 22:29:05] dense reference test14_qmsum: 1.6s
+[harness 22:29:06] dense reference test15_qmsum: 1.6s
+[harness 22:29:06] methods: ['bf_exact_once', 'bf_exact_reuse16', 'bf_exact_reuse32', 'sc_global_keys', 'sc_read_test_needles', 'v_keynorm_static', 'v_random_pages']
+[harness 22:29:21] bf_exact_once [main] failed: summary of layer 0 head 0 is 1048576 bytes; the limit is 131072
+[harness 22:29:36] bf_exact_once [tight] failed: summary of layer 0 head 0 is 1048576 bytes; the limit is 131072
+[harness 22:29:37] method bf_exact_once: 30.2s
+[harness 22:29:51] bf_exact_reuse16 [main] failed: summary of layer 0 head 0 is 1048576 bytes; the limit is 131072
+[harness 22:30:06] bf_exact_reuse16 [tight] failed: summary of layer 0 head 0 is 1048576 bytes; the limit is 131072
+[harness 22:30:07] method bf_exact_reuse16: 30.0s
+[harness 22:30:21] bf_exact_reuse32 [main] failed: summary of layer 0 head 0 is 1048576 bytes; the limit is 131072
+[harness 22:30:36] bf_exact_reuse32 [tight] failed: summary of layer 0 head 0 is 1048576 bytes; the limit is 131072
+[harness 22:30:37] method bf_exact_reuse32: 30.3s
+[harness 22:32:17] method sc_global_keys: 99.9s
+[harness 22:34:05] method sc_read_test_needles: 107.7s
+[harness 22:35:46] method v_keynorm_static: 101.5s
+[harness 22:37:27] method v_random_pages: 101.0s

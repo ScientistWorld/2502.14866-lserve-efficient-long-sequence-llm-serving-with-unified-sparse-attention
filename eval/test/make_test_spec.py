@@ -83,18 +83,25 @@ def single_token_words() -> list[str]:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--seed", type=int, required=True)
-    ap.add_argument("--per-dataset", type=int, default=8)
+    ap.add_argument("--per-dataset", type=int, default=32)
     ap.add_argument("--output", default=str(Path(__file__).with_name("test_docs.jsonl")))
+    ap.add_argument("--extend", action="store_true",
+                    help="keep the episodes already in --output and add new documents up to --per-dataset")
     a = ap.parse_args()
     rng = random.Random(a.seed)
     words = single_token_words()
     if len(words) < 60:
         raise SystemExit(f"only {len(words)} single-token words")
     out = []
+    if a.extend and Path(a.output).exists():
+        out = [json.loads(l) for l in open(a.output) if l.strip()]
+    used = {r["_id"] for r in out}
     for name in ("gov_report", "qmsum"):
         rows = [json.loads(l) for l in open(ROOT / "data" / "downloads" / "longbench" / f"{name}.jsonl")]
-        cand = sorted((r for r in rows if eligible(r) and pool_of(r["_id"]) == "test"), key=lambda r: r["_id"])
-        for r in rng.sample(cand, a.per_dataset):
+        cand = sorted((r for r in rows if eligible(r) and pool_of(r["_id"]) == "test" and r["_id"] not in used),
+                      key=lambda r: r["_id"])
+        have = sum(1 for r in out if r["dataset"] == name)
+        for r in rng.sample(cand, max(0, a.per_dataset - have)):
             keys: set[str] = set()
             while len(keys) < 2:
                 keys.add(f"{rng.choice(FIRST)} {rng.choice(LAST)}")

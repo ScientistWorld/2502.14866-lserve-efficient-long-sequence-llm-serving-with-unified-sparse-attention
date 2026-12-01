@@ -1,0 +1,20 @@
+[harness 22:40:52] test: 16 episodes on cuda
+[harness 22:40:54] dense reference test00_gov_report: 1.9s
+[harness 22:40:55] dense reference test01_gov_report: 1.7s
+[harness 22:40:57] dense reference test02_gov_report: 1.7s
+[harness 22:40:59] dense reference test03_gov_report: 1.8s
+[harness 22:41:00] dense reference test04_gov_report: 1.7s
+[harness 22:41:02] dense reference test05_gov_report: 1.7s
+[harness 22:41:04] dense reference test06_gov_report: 1.6s
+[harness 22:41:05] dense reference test07_gov_report: 1.7s
+[harness 22:41:07] dense reference test08_qmsum: 1.7s
+[harness 22:41:09] dense reference test09_qmsum: 1.8s
+[harness 22:41:10] dense reference test10_qmsum: 1.7s
+[harness 22:41:12] dense reference test11_qmsum: 1.7s
+[harness 22:41:14] dense reference test12_qmsum: 1.7s
+[harness 22:41:15] dense reference test13_qmsum: 1.6s
+[harness 22:41:17] dense reference test14_qmsum: 1.7s
+[harness 22:41:19] dense reference test15_qmsum: 1.7s
+[harness 22:41:19] methods: ['lserve', 'sc_front_load']
+[harness 22:42:54] method lserve: 94.9s
+[harness 22:44:27] method sc_front_load: 93.5s

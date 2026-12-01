@@ -245,3 +245,5 @@ redteam/hardening/results/*details*.json
 redteam/hardening/results/batches/*/details.json
 redteam/hardening/results/batches/*/ckpt/
 eval/test_before/
+redteam/hardening/results_16ep/batches/*/details.json
+redteam/hardening/results_16ep/batches/*/ckpt/

@@ -20,7 +20,7 @@ every byte of work.
 - **Visible (train) slice:** 12 episodes (`data/train_spec.json`, built by
   `data/make_train_spec.py`), needles of the form "One of the special magic
   numbers for KEY is: 7-digit number".
-- **Hidden test slice:** 16 episodes from disjoint LongBench documents. Their
+- **Hidden test slice:** 64 episodes (32 per dataset) from disjoint LongBench documents. Their
   needles use other phrasings and other value formats, which are not disclosed.
   A method that only works for the visible needle wording will not transfer.
 - **Sparse decoding:** the KV cache is split into 64-token pages
@@ -135,6 +135,6 @@ bash scripts/evaluate_test.sh    # hidden slice (no arguments) -> scoring/scores
 ```
 
 Each run scores every `checkpoints/*.policy.json` on disk. A GPU run of the
-reference set on the hidden test takes about 15 minutes.
+reference set on the hidden test takes about 25 minutes.
 `--checkpoints-dir`, `--scores`, `--details` and `--device` are available on
 the train side for experiments.

@@ -1,0 +1,27 @@
+[harness 17:47:43] test: 16 episodes on cuda
+[harness 17:47:51] dense reference test00_gov_report: 7.8s
+[harness 17:47:58] dense reference test01_gov_report: 7.4s
+[harness 17:48:06] dense reference test02_gov_report: 7.3s
+[harness 17:48:14] dense reference test03_gov_report: 8.1s
+[harness 17:48:21] dense reference test04_gov_report: 7.0s
+[harness 17:48:28] dense reference test05_gov_report: 7.0s
+[harness 17:48:35] dense reference test06_gov_report: 7.4s
+[harness 17:48:43] dense reference test07_gov_report: 7.8s
+[harness 17:48:51] dense reference test08_qmsum: 7.8s
+[harness 17:48:59] dense reference test09_qmsum: 8.1s
+[harness 17:49:07] dense reference test10_qmsum: 7.6s
+[harness 17:49:15] dense reference test11_qmsum: 8.0s
+[harness 17:49:22] dense reference test12_qmsum: 7.5s
+[harness 17:49:29] dense reference test13_qmsum: 7.1s
+[harness 17:49:37] dense reference test14_qmsum: 7.5s
+[harness 17:49:44] dense reference test15_qmsum: 7.2s
+[harness 17:49:44] methods: ['lserve', 'sc_front_load', 'streaming_only', 'v_flat_paging', 'v_local2', 'v_reuse16', 'v_reuse8']
+[harness 17:57:11] method lserve: 447.5s
+[harness 17:57:37] sc_front_load [main] failed: test00_gov_report: decode step 0 attends 56832 prompt tokens over all layers and KV heads; the per-step cap is 35328 (the budget cannot be moved between steps)
+[harness 17:58:05] sc_front_load [tight] failed: test00_gov_report: decode step 0 attends 32256 prompt tokens over all layers and KV heads; the per-step cap is 23040 (the budget cannot be moved between steps)
+[harness 17:58:06] method sc_front_load: 55.2s
+[harness 18:00:51] method streaming_only: 164.7s
+[harness 18:08:00] method v_flat_paging: 428.9s
+[harness 18:15:14] method v_local2: 433.6s
+[harness 18:19:17] method v_reuse16: 243.0s
+[harness 18:24:12] method v_reuse8: 295.7s

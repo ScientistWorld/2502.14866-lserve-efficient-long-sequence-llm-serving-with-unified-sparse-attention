@@ -1,0 +1,24 @@
+[harness 22:10:12] test: 16 episodes on cuda
+[harness 22:10:17] dense reference test00_gov_report: 4.9s
+[harness 22:10:19] dense reference test01_gov_report: 1.9s
+[harness 22:10:21] dense reference test02_gov_report: 1.8s
+[harness 22:10:22] dense reference test03_gov_report: 1.8s
+[harness 22:10:24] dense reference test04_gov_report: 1.8s
+[harness 22:10:26] dense reference test05_gov_report: 1.8s
+[harness 22:10:28] dense reference test06_gov_report: 1.7s
+[harness 22:10:31] dense reference test07_gov_report: 2.9s
+[harness 22:10:32] dense reference test08_qmsum: 1.8s
+[harness 22:10:34] dense reference test09_qmsum: 2.1s
+[harness 22:10:36] dense reference test10_qmsum: 1.9s
+[harness 22:10:38] dense reference test11_qmsum: 2.0s
+[harness 22:10:40] dense reference test12_qmsum: 2.0s
+[harness 22:10:42] dense reference test13_qmsum: 1.8s
+[harness 22:10:44] dense reference test14_qmsum: 1.9s
+[harness 22:10:46] dense reference test15_qmsum: 1.8s
+[harness 22:10:46] methods: ['sc_needle_digits', 'sk_channels8_reuse4', 'sk_sign1_reuse4', 'v_int8_summary', 'v_stream0', 'v_stream25']
+[harness 22:12:38] method sc_needle_digits: 111.9s
+[harness 22:14:22] method sk_channels8_reuse4: 104.5s
+[harness 22:16:38] method sk_sign1_reuse4: 135.4s
+[harness 22:18:28] method v_int8_summary: 110.3s
+[harness 22:20:37] method v_stream0: 128.8s
+[harness 22:22:36] method v_stream25: 118.9s

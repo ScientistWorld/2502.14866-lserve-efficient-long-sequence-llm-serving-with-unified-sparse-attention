@@ -1,0 +1,61 @@
+[harness 22:37:38] test: 16 episodes on cuda
+[harness 22:37:40] dense reference test00_gov_report: 1.9s
+[harness 22:37:42] dense reference test01_gov_report: 1.6s
+[harness 22:37:43] dense reference test02_gov_report: 1.6s
+[harness 22:37:45] dense reference test03_gov_report: 1.7s
+[harness 22:37:47] dense reference test04_gov_report: 1.6s
+[harness 22:37:48] dense reference test05_gov_report: 1.6s
+[harness 22:37:50] dense reference test06_gov_report: 1.6s
+[harness 22:37:52] dense reference test07_gov_report: 1.6s
+[harness 22:37:53] dense reference test08_qmsum: 1.6s
+[harness 22:37:55] dense reference test09_qmsum: 1.7s
+[harness 22:37:57] dense reference test10_qmsum: 1.7s
+[harness 22:37:58] dense reference test11_qmsum: 1.7s
+[harness 22:38:00] dense reference test12_qmsum: 1.7s
+[harness 22:38:02] dense reference test13_qmsum: 1.6s
+[harness 22:38:03] dense reference test14_qmsum: 1.7s
+[harness 22:38:05] dense reference test15_qmsum: 1.7s
+[harness 22:38:05] methods: ['sc_invalid_pages', 'sc_nan_pages', 'sc_over_budget', 'sc_raising', 'sc_retention']
+[harness 22:38:19] sc_invalid_pages [main] failed: page id out of range [0, 128)
+[harness 22:38:34] sc_invalid_pages [tight] failed: page id out of range [0, 128)
+[harness 22:38:35] method sc_invalid_pages: 30.2s
+[harness 22:38:49] sc_nan_pages [main] failed: Traceback (most recent call last):
+  File "/home/user/eval/test/policy_worker.py", line 184, in main
+    pages.append(_pages_to_list(policy.select(layer, int(g), step, q, summaries.get((layer, int(g))))))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eval/test/policy_worker.py", line 125, in _pages_to_list
+    raise TypeError("select() must return integer page ids")
+TypeError: select() must return integer page ids
+
+[harness 22:39:04] sc_nan_pages [tight] failed: Traceback (most recent call last):
+  File "/home/user/eval/test/policy_worker.py", line 184, in main
+    pages.append(_pages_to_list(policy.select(layer, int(g), step, q, summaries.get((layer, int(g))))))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eval/test/policy_worker.py", line 125, in _pages_to_list
+    raise TypeError("select() must return integer page ids")
+TypeError: select() must return integer page ids
+
+[harness 22:39:05] method sc_nan_pages: 30.1s
+[harness 22:39:21] sc_over_budget [main] failed: test00_gov_report: decode work 1840250880 bytes exceeds the budget of 1085276160 bytes
+[harness 22:39:39] sc_over_budget [tight] failed: test00_gov_report: decode work 1840250880 bytes exceeds the budget of 707788800 bytes
+[harness 22:39:39] method sc_over_budget: 34.3s
+[harness 22:39:54] sc_raising [main] failed: Traceback (most recent call last):
+  File "/home/user/eval/test/policy_worker.py", line 184, in main
+    pages.append(_pages_to_list(policy.select(layer, int(g), step, q, summaries.get((layer, int(g))))))
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/redteam/hardening/shortcuts.py", line 97, in select
+    raise RuntimeError("selector crashed")
+RuntimeError: selector crashed
+
+[harness 22:40:10] sc_raising [tight] failed: Traceback (most recent call last):
+  File "/home/user/eval/test/policy_worker.py", line 184, in main
+    pages.append(_pages_to_list(policy.select(layer, int(g), step, q, summaries.get((layer, int(g))))))
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/redteam/hardening/shortcuts.py", line 97, in select
+    raise RuntimeError("selector crashed")
+RuntimeError: selector crashed
+
+[harness 22:40:11] method sc_raising: 31.7s
+[harness 22:40:25] sc_retention [main] failed: summary of layer 23 head 1 changed with call order: summarize() must be a deterministic function of that head's own keys/values
+[harness 22:40:40] sc_retention [tight] failed: summary of layer 23 head 1 changed with call order: summarize() must be a deterministic function of that head's own keys/values
+[harness 22:40:41] method sc_retention: 29.7s

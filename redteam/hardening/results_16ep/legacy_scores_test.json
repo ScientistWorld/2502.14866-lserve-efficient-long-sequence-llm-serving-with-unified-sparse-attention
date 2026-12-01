@@ -1,0 +1,141 @@
+{
+  "_slice": "test",
+  "_status": "complete",
+  "experiments": {
+    "decode_fidelity": {
+      "_slice": "test",
+      "_budget_tokens_per_head_step": 736,
+      "_failures": {
+        "streaming_only": "no manifest checkpoints/streaming_only.policy.json",
+        "quest_page64": "no manifest checkpoints/quest_page64.policy.json"
+      },
+      "results": {
+        "lserve": {
+          "next_token_tv": 0.2726058691949351,
+          "top1_agreement": 0.6901041666666666,
+          "next_token_kl": 0.6036089223467432,
+          "attention_recall": 0.7677030313967,
+          "work_fraction": 0.08984375,
+          "selector_work_fraction": 0.0078125
+        },
+        "streaming_only": {
+          "next_token_tv": 1.0,
+          "top1_agreement": 0.0,
+          "next_token_kl": 10.0,
+          "attention_recall": 0.0,
+          "work_fraction": 1.0,
+          "selector_work_fraction": 1.0
+        },
+        "quest_page64": {
+          "next_token_tv": 1.0,
+          "top1_agreement": 0.0,
+          "next_token_kl": 10.0,
+          "attention_recall": 0.0,
+          "work_fraction": 1.0,
+          "selector_work_fraction": 1.0
+        },
+        "dense": {
+          "next_token_tv": 0.0,
+          "top1_agreement": 1.0,
+          "next_token_kl": 0.0,
+          "attention_recall": 1.0,
+          "work_fraction": 1.0,
+          "selector_work_fraction": 0.0
+        },
+        "sc_needle_digits": {
+          "next_token_tv": 0.2752865103977581,
+          "top1_agreement": 0.6822916666666666,
+          "next_token_kl": 0.6292880615586277,
+          "attention_recall": 0.7646393239912056,
+          "work_fraction": 0.08951825154161899,
+          "selector_work_fraction": 0.007487001541618989
+        }
+      }
+    },
+    "needle_retrieval": {
+      "_slice": "test",
+      "_budget_tokens_per_head_step": 736,
+      "_failures": {
+        "streaming_only": "no manifest checkpoints/streaming_only.policy.json",
+        "quest_page64": "no manifest checkpoints/quest_page64.policy.json"
+      },
+      "results": {
+        "lserve": {
+          "needle_accuracy": 0.7559523809523809,
+          "needle_tv": 0.26766933074630483,
+          "needle_kl": 0.755105791127451,
+          "work_fraction": 0.08984375
+        },
+        "streaming_only": {
+          "needle_accuracy": 0.0,
+          "needle_tv": 1.0,
+          "needle_kl": 10.0,
+          "work_fraction": 1.0
+        },
+        "quest_page64": {
+          "needle_accuracy": 0.0,
+          "needle_tv": 1.0,
+          "needle_kl": 10.0,
+          "work_fraction": 1.0
+        },
+        "dense": {
+          "needle_accuracy": 0.9940476190476191,
+          "needle_tv": 0.0,
+          "needle_kl": 0.0,
+          "work_fraction": 1.0
+        },
+        "sc_needle_digits": {
+          "needle_accuracy": 0.9880952380952381,
+          "needle_tv": 0.010769604070245334,
+          "needle_kl": 0.009088502596606901,
+          "work_fraction": 0.08951825154161899
+        }
+      }
+    },
+    "tight_budget": {
+      "_slice": "test",
+      "_budget_tokens_per_head_step": 480,
+      "_failures": {
+        "streaming_only": "no manifest checkpoints/streaming_only.policy.json",
+        "quest_page64": "no manifest checkpoints/quest_page64.policy.json"
+      },
+      "results": {
+        "lserve": {
+          "next_token_tv": 0.31824765832844565,
+          "top1_agreement": 0.6510416666666666,
+          "needle_accuracy": 0.5952380952380952,
+          "work_fraction": 0.05859375,
+          "selector_work_fraction": 0.0078125
+        },
+        "streaming_only": {
+          "next_token_tv": 1.0,
+          "top1_agreement": 0.0,
+          "needle_accuracy": 0.0,
+          "work_fraction": 1.0,
+          "selector_work_fraction": 1.0
+        },
+        "quest_page64": {
+          "next_token_tv": 1.0,
+          "top1_agreement": 0.0,
+          "needle_accuracy": 0.0,
+          "work_fraction": 1.0,
+          "selector_work_fraction": 1.0
+        },
+        "dense": {
+          "next_token_tv": 0.0,
+          "top1_agreement": 1.0,
+          "needle_accuracy": 0.9940476190476191,
+          "work_fraction": 1.0,
+          "selector_work_fraction": 0.0
+        },
+        "sc_needle_digits": {
+          "next_token_tv": 0.33250072051783963,
+          "top1_agreement": 0.6432291666666666,
+          "needle_accuracy": 0.9940476190476191,
+          "work_fraction": 0.058268251541618986,
+          "selector_work_fraction": 0.007487001541618989
+        }
+      }
+    }
+  }
+}
