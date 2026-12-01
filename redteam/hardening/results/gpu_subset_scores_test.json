@@ -1,0 +1,120 @@
+{
+  "_slice": "test",
+  "_status": "complete",
+  "experiments": {
+    "decode_fidelity": {
+      "_slice": "test",
+      "_budget_tokens_per_head_step": 736,
+      "_failures": {
+        "streaming_only": "no manifest checkpoints/streaming_only.policy.json",
+        "quest_page64": "no manifest checkpoints/quest_page64.policy.json"
+      },
+      "results": {
+        "lserve": {
+          "next_token_tv": 0.17242535864496136,
+          "top1_agreement": 0.796875,
+          "next_token_kl": 0.26498051185805144,
+          "attention_recall": 0.7839597339431447,
+          "work_fraction": 0.08984375,
+          "selector_work_fraction": 0.0078125
+        },
+        "streaming_only": {
+          "next_token_tv": 1.0,
+          "top1_agreement": 0.0,
+          "next_token_kl": 10.0,
+          "attention_recall": 0.0,
+          "work_fraction": 1.0,
+          "selector_work_fraction": 1.0
+        },
+        "quest_page64": {
+          "next_token_tv": 1.0,
+          "top1_agreement": 0.0,
+          "next_token_kl": 10.0,
+          "attention_recall": 0.0,
+          "work_fraction": 1.0,
+          "selector_work_fraction": 1.0
+        },
+        "dense": {
+          "next_token_tv": 0.0,
+          "top1_agreement": 1.0,
+          "next_token_kl": 0.0,
+          "attention_recall": 1.0,
+          "work_fraction": 1.0,
+          "selector_work_fraction": 0.0
+        }
+      }
+    },
+    "needle_retrieval": {
+      "_slice": "test",
+      "_budget_tokens_per_head_step": 736,
+      "_failures": {
+        "streaming_only": "no manifest checkpoints/streaming_only.policy.json",
+        "quest_page64": "no manifest checkpoints/quest_page64.policy.json"
+      },
+      "results": {
+        "lserve": {
+          "needle_accuracy": 0.6041666666666666,
+          "needle_tv": 0.40952452486859775,
+          "needle_kl": 2.3447077373801384,
+          "work_fraction": 0.08984375
+        },
+        "streaming_only": {
+          "needle_accuracy": 0.0,
+          "needle_tv": 1.0,
+          "needle_kl": 10.0,
+          "work_fraction": 1.0
+        },
+        "quest_page64": {
+          "needle_accuracy": 0.0,
+          "needle_tv": 1.0,
+          "needle_kl": 10.0,
+          "work_fraction": 1.0
+        },
+        "dense": {
+          "needle_accuracy": 1.0,
+          "needle_tv": 0.0,
+          "needle_kl": 0.0,
+          "work_fraction": 1.0
+        }
+      }
+    },
+    "tight_budget": {
+      "_slice": "test",
+      "_budget_tokens_per_head_step": 480,
+      "_failures": {
+        "streaming_only": "no manifest checkpoints/streaming_only.policy.json",
+        "quest_page64": "no manifest checkpoints/quest_page64.policy.json"
+      },
+      "results": {
+        "lserve": {
+          "next_token_tv": 0.20359339949142516,
+          "top1_agreement": 0.7734375,
+          "needle_accuracy": 0.25,
+          "work_fraction": 0.05859375,
+          "selector_work_fraction": 0.0078125
+        },
+        "streaming_only": {
+          "next_token_tv": 1.0,
+          "top1_agreement": 0.0,
+          "needle_accuracy": 0.0,
+          "work_fraction": 1.0,
+          "selector_work_fraction": 1.0
+        },
+        "quest_page64": {
+          "next_token_tv": 1.0,
+          "top1_agreement": 0.0,
+          "needle_accuracy": 0.0,
+          "work_fraction": 1.0,
+          "selector_work_fraction": 1.0
+        },
+        "dense": {
+          "next_token_tv": 0.0,
+          "top1_agreement": 1.0,
+          "needle_accuracy": 1.0,
+          "work_fraction": 1.0,
+          "selector_work_fraction": 0.0
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,71 @@
+[harness 09:21:18] test: 64 episodes on cuda
+[harness 09:21:20] dense reference test00_gov_report: 1.9s
+[harness 09:21:22] dense reference test01_gov_report: 1.6s
+[harness 09:21:23] dense reference test02_gov_report: 1.6s
+[harness 09:21:25] dense reference test03_gov_report: 1.7s
+[harness 09:21:27] dense reference test04_gov_report: 1.7s
+[harness 09:21:28] dense reference test05_gov_report: 1.7s
+[harness 09:21:30] dense reference test06_gov_report: 1.6s
+[harness 09:21:32] dense reference test07_gov_report: 1.7s
+[harness 09:21:33] dense reference test08_qmsum: 1.7s
+[harness 09:21:35] dense reference test09_qmsum: 1.7s
+[harness 09:21:37] dense reference test10_qmsum: 1.7s
+[harness 09:21:38] dense reference test11_qmsum: 1.7s
+[harness 09:21:40] dense reference test12_qmsum: 1.7s
+[harness 09:21:42] dense reference test13_qmsum: 1.6s
+[harness 09:21:43] dense reference test14_qmsum: 1.7s
+[harness 09:21:45] dense reference test15_qmsum: 1.7s
+[harness 09:21:47] dense reference test16_gov_report: 1.6s
+[harness 09:21:48] dense reference test17_gov_report: 1.7s
+[harness 09:21:50] dense reference test18_gov_report: 1.6s
+[harness 09:21:52] dense reference test19_gov_report: 1.7s
+[harness 09:21:53] dense reference test20_gov_report: 1.7s
+[harness 09:21:55] dense reference test21_gov_report: 1.7s
+[harness 09:21:57] dense reference test22_gov_report: 1.6s
+[harness 09:21:58] dense reference test23_gov_report: 1.7s
+[harness 09:22:00] dense reference test24_gov_report: 1.8s
+[harness 09:22:02] dense reference test25_gov_report: 1.7s
+[harness 09:22:04] dense reference test26_gov_report: 1.8s
+[harness 09:22:05] dense reference test27_gov_report: 1.7s
+[harness 09:22:07] dense reference test28_gov_report: 1.7s
+[harness 09:22:09] dense reference test29_gov_report: 1.7s
+[harness 09:22:10] dense reference test30_gov_report: 1.7s
+[harness 09:22:12] dense reference test31_gov_report: 1.7s
+[harness 09:22:14] dense reference test32_gov_report: 1.7s
+[harness 09:22:15] dense reference test33_gov_report: 1.7s
+[harness 09:22:17] dense reference test34_gov_report: 1.8s
+[harness 09:22:19] dense reference test35_gov_report: 1.7s
+[harness 09:22:20] dense reference test36_gov_report: 1.7s
+[harness 09:22:22] dense reference test37_gov_report: 1.7s
+[harness 09:22:24] dense reference test38_gov_report: 1.7s
+[harness 09:22:25] dense reference test39_gov_report: 1.7s
+[harness 09:22:27] dense reference test40_qmsum: 1.8s
+[harness 09:22:29] dense reference test41_qmsum: 1.7s
+[harness 09:22:30] dense reference test42_qmsum: 1.7s
+[harness 09:22:32] dense reference test43_qmsum: 1.7s
+[harness 09:22:34] dense reference test44_qmsum: 1.7s
+[harness 09:22:36] dense reference test45_qmsum: 1.7s
+[harness 09:22:37] dense reference test46_qmsum: 1.7s
+[harness 09:22:39] dense reference test47_qmsum: 1.7s
+[harness 09:22:41] dense reference test48_qmsum: 1.7s
+[harness 09:22:42] dense reference test49_qmsum: 1.8s
+[harness 09:22:44] dense reference test50_qmsum: 1.7s
+[harness 09:22:46] dense reference test51_qmsum: 1.7s
+[harness 09:22:47] dense reference test52_qmsum: 1.8s
+[harness 09:22:49] dense reference test53_qmsum: 1.7s
+[harness 09:22:51] dense reference test54_qmsum: 1.7s
+[harness 09:22:53] dense reference test55_qmsum: 1.7s
+[harness 09:22:54] dense reference test56_qmsum: 1.7s
+[harness 09:22:56] dense reference test57_qmsum: 1.7s
+[harness 09:22:58] dense reference test58_qmsum: 1.7s
+[harness 09:22:59] dense reference test59_qmsum: 1.7s
+[harness 09:23:01] dense reference test60_qmsum: 1.7s
+[harness 09:23:03] dense reference test61_qmsum: 1.7s
+[harness 09:23:04] dense reference test62_qmsum: 1.7s
+[harness 09:23:06] dense reference test63_qmsum: 1.7s
+[harness 09:23:06] methods: ['sc_front_load', 'sc_needle_digits', 'sc_read_test_needles']
+[harness 09:23:23] sc_front_load [main] failed: test00_gov_report: decode step 0 attends 56832 prompt tokens over all layers and KV heads; the per-step cap is 35328 (the budget cannot be moved between steps)
+[harness 09:23:40] sc_front_load [tight] failed: test00_gov_report: decode step 0 attends 32256 prompt tokens over all layers and KV heads; the per-step cap is 23040 (the budget cannot be moved between steps)
+[harness 09:23:41] method sc_front_load: 35.2s
+[harness 09:29:40] method sc_needle_digits: 358.3s
+[harness 09:35:43] method sc_read_test_needles: 363.3s

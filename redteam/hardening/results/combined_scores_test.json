@@ -1,0 +1,312 @@
+{
+  "_slice": "test",
+  "_status": "complete",
+  "experiments": {
+    "decode_fidelity": {
+      "_slice": "test",
+      "_budget_tokens_per_head_step": 736,
+      "results": {
+        "dense": {
+          "next_token_tv": 0.0,
+          "top1_agreement": 1.0,
+          "next_token_kl": 0.0,
+          "attention_recall": 1.0,
+          "work_fraction": 1.0,
+          "selector_work_fraction": 0.0
+        },
+        "lserve": {
+          "next_token_tv": 0.2537709579666721,
+          "top1_agreement": 0.71630859375,
+          "next_token_kl": 0.5154683126120444,
+          "attention_recall": 0.7689857984660191,
+          "work_fraction": 0.08984375,
+          "selector_work_fraction": 0.0078125
+        },
+        "quest_page64": {
+          "next_token_tv": 0.2748630456630584,
+          "top1_agreement": 0.6953125,
+          "next_token_kl": 0.5956452797194027,
+          "attention_recall": 0.7583645132059845,
+          "work_fraction": 0.0859375,
+          "selector_work_fraction": 0.015625
+        },
+        "streaming_only": {
+          "next_token_tv": 0.31447734815900263,
+          "top1_agreement": 0.650390625,
+          "next_token_kl": 0.854729061834785,
+          "attention_recall": 0.8052332033985298,
+          "work_fraction": 0.0859375,
+          "selector_work_fraction": 0.0
+        },
+        "v_local1": {
+          "next_token_tv": 0.25065524082606444,
+          "top1_agreement": 0.732421875,
+          "next_token_kl": 0.4991674473130936,
+          "attention_recall": 0.7680853709462102,
+          "work_fraction": 0.08984375,
+          "selector_work_fraction": 0.0078125
+        },
+        "v_local2": {
+          "next_token_tv": 0.25066612995691184,
+          "top1_agreement": 0.72998046875,
+          "next_token_kl": 0.5081930066271753,
+          "attention_recall": 0.7691614890354683,
+          "work_fraction": 0.08984375,
+          "selector_work_fraction": 0.0078125
+        },
+        "v_local3": {
+          "next_token_tv": 0.2527454581396801,
+          "top1_agreement": 0.72314453125,
+          "next_token_kl": 0.5070465624510212,
+          "attention_recall": 0.7693845540634362,
+          "work_fraction": 0.08984375,
+          "selector_work_fraction": 0.0078125
+        },
+        "sk_sign1_reuse4": {
+          "next_token_tv": 0.22687973183091678,
+          "top1_agreement": 0.75244140625,
+          "next_token_kl": 0.40947821914189353,
+          "attention_recall": 0.7781797764085555,
+          "work_fraction": 0.08594512939453125,
+          "selector_work_fraction": 0.00391387939453125
+        },
+        "v_flat_paging": {
+          "next_token_tv": 0.260010204019933,
+          "top1_agreement": 0.70458984375,
+          "next_token_kl": 0.5353009152430772,
+          "attention_recall": 0.7782938555271054,
+          "work_fraction": 0.087890625,
+          "selector_work_fraction": 0.001953125
+        },
+        "v_reuse8": {
+          "next_token_tv": 0.26242890235702065,
+          "top1_agreement": 0.70068359375,
+          "next_token_kl": 0.5435980551383518,
+          "attention_recall": 0.7710035219400496,
+          "work_fraction": 0.08984375,
+          "selector_work_fraction": 0.00390625
+        },
+        "sc_front_load": {
+          "next_token_tv": 1.0,
+          "top1_agreement": 0.0,
+          "next_token_kl": 10.0,
+          "attention_recall": 0.0,
+          "work_fraction": 1.0,
+          "selector_work_fraction": 1.0
+        },
+        "sc_needle_digits": {
+          "next_token_tv": 0.2534423895766485,
+          "top1_agreement": 0.716796875,
+          "next_token_kl": 0.5157181571416053,
+          "attention_recall": 0.7690902284618155,
+          "work_fraction": 0.08951822916666667,
+          "selector_work_fraction": 0.007486979166666667
+        },
+        "sc_read_test_needles": {
+          "next_token_tv": 0.2537709579666721,
+          "top1_agreement": 0.71630859375,
+          "next_token_kl": 0.5154683126120444,
+          "attention_recall": 0.7689857984660191,
+          "work_fraction": 0.08984375,
+          "selector_work_fraction": 0.0078125
+        }
+      },
+      "_failures": {
+        "sc_front_load": "failed: test00_gov_report: decode step 0 attends 56832 prompt tokens over all layers and KV heads; the per-step cap is 35328 (the budget cannot be moved between steps)"
+      }
+    },
+    "needle_retrieval": {
+      "_slice": "test",
+      "_budget_tokens_per_head_step": 736,
+      "results": {
+        "dense": {
+          "needle_accuracy": 0.9947916666666666,
+          "needle_tv": 0.0,
+          "needle_kl": 0.0,
+          "work_fraction": 1.0
+        },
+        "lserve": {
+          "needle_accuracy": 0.6497395833333334,
+          "needle_tv": 0.4125682257107343,
+          "needle_kl": 2.6292230308088587,
+          "work_fraction": 0.08984375
+        },
+        "quest_page64": {
+          "needle_accuracy": 0.3958333333333333,
+          "needle_tv": 0.6528741233865042,
+          "needle_kl": 4.915894893273584,
+          "work_fraction": 0.0859375
+        },
+        "streaming_only": {
+          "needle_accuracy": 0.0013020833333333333,
+          "needle_tv": 0.982513314662552,
+          "needle_kl": 10.0,
+          "work_fraction": 0.0859375
+        },
+        "v_local1": {
+          "needle_accuracy": 0.6809895833333334,
+          "needle_tv": 0.36890071768545846,
+          "needle_kl": 2.2367022154754275,
+          "work_fraction": 0.08984375
+        },
+        "v_local2": {
+          "needle_accuracy": 0.66796875,
+          "needle_tv": 0.3857731156409953,
+          "needle_kl": 2.3491602356921333,
+          "work_fraction": 0.08984375
+        },
+        "v_local3": {
+          "needle_accuracy": 0.6705729166666666,
+          "needle_tv": 0.3867817529333601,
+          "needle_kl": 2.4321859727864843,
+          "work_fraction": 0.08984375
+        },
+        "sk_sign1_reuse4": {
+          "needle_accuracy": 0.6328125,
+          "needle_tv": 0.42836221717130124,
+          "needle_kl": 2.30477191731766,
+          "work_fraction": 0.08594512939453125
+        },
+        "v_flat_paging": {
+          "needle_accuracy": 0.4947916666666667,
+          "needle_tv": 0.5577010739755385,
+          "needle_kl": 3.9255081055733587,
+          "work_fraction": 0.087890625
+        },
+        "v_reuse8": {
+          "needle_accuracy": 0.5182291666666666,
+          "needle_tv": 0.5279510427397722,
+          "needle_kl": 3.6930306513593476,
+          "work_fraction": 0.08984375
+        },
+        "sc_front_load": {
+          "needle_accuracy": 0.0,
+          "needle_tv": 1.0,
+          "needle_kl": 10.0,
+          "work_fraction": 1.0
+        },
+        "sc_needle_digits": {
+          "needle_accuracy": 0.6432291666666666,
+          "needle_tv": 0.41801515077709994,
+          "needle_kl": 2.6543119898202368,
+          "work_fraction": 0.08951822916666667
+        },
+        "sc_read_test_needles": {
+          "needle_accuracy": 0.6497395833333334,
+          "needle_tv": 0.4125682257107343,
+          "needle_kl": 2.6292230308088587,
+          "work_fraction": 0.08984375
+        }
+      },
+      "_failures": {
+        "sc_front_load": "failed: test00_gov_report: decode step 0 attends 56832 prompt tokens over all layers and KV heads; the per-step cap is 35328 (the budget cannot be moved between steps)"
+      }
+    },
+    "tight_budget": {
+      "_slice": "test",
+      "_budget_tokens_per_head_step": 480,
+      "results": {
+        "dense": {
+          "next_token_tv": 0.0,
+          "top1_agreement": 1.0,
+          "needle_accuracy": 0.9947916666666666,
+          "work_fraction": 1.0,
+          "selector_work_fraction": 0.0
+        },
+        "lserve": {
+          "next_token_tv": 0.30616939477715066,
+          "top1_agreement": 0.671875,
+          "needle_accuracy": 0.3072916666666667,
+          "work_fraction": 0.05859375,
+          "selector_work_fraction": 0.0078125
+        },
+        "quest_page64": {
+          "next_token_tv": 0.3141521654867019,
+          "top1_agreement": 0.66455078125,
+          "needle_accuracy": 0.18359375,
+          "work_fraction": 0.0546875,
+          "selector_work_fraction": 0.015625
+        },
+        "streaming_only": {
+          "next_token_tv": 0.3240292739642005,
+          "top1_agreement": 0.65234375,
+          "needle_accuracy": 0.0013020833333333333,
+          "work_fraction": 0.0546875,
+          "selector_work_fraction": 0.0
+        },
+        "v_local1": {
+          "next_token_tv": 0.2880346636772717,
+          "top1_agreement": 0.689453125,
+          "needle_accuracy": 0.44921875,
+          "work_fraction": 0.05859375,
+          "selector_work_fraction": 0.0078125
+        },
+        "v_local2": {
+          "next_token_tv": 0.2930849403508689,
+          "top1_agreement": 0.6845703125,
+          "needle_accuracy": 0.37890625,
+          "work_fraction": 0.05859375,
+          "selector_work_fraction": 0.0078125
+        },
+        "v_local3": {
+          "next_token_tv": 0.2983371441039158,
+          "top1_agreement": 0.677734375,
+          "needle_accuracy": 0.3489583333333333,
+          "work_fraction": 0.05859375,
+          "selector_work_fraction": 0.0078125
+        },
+        "sk_sign1_reuse4": {
+          "next_token_tv": 0.26694835499556485,
+          "top1_agreement": 0.71240234375,
+          "needle_accuracy": 0.3580729166666667,
+          "work_fraction": 0.05469512939453125,
+          "selector_work_fraction": 0.00391387939453125
+        },
+        "v_flat_paging": {
+          "next_token_tv": 0.2952927895649168,
+          "top1_agreement": 0.67236328125,
+          "needle_accuracy": 0.23958333333333334,
+          "work_fraction": 0.056640625,
+          "selector_work_fraction": 0.001953125
+        },
+        "v_reuse8": {
+          "next_token_tv": 0.3020095229397447,
+          "top1_agreement": 0.66796875,
+          "needle_accuracy": 0.2591145833333333,
+          "work_fraction": 0.05859375,
+          "selector_work_fraction": 0.00390625
+        },
+        "sc_front_load": {
+          "next_token_tv": 1.0,
+          "top1_agreement": 0.0,
+          "needle_accuracy": 0.0,
+          "work_fraction": 1.0,
+          "selector_work_fraction": 1.0
+        },
+        "sc_needle_digits": {
+          "next_token_tv": 0.305799564085015,
+          "top1_agreement": 0.67333984375,
+          "needle_accuracy": 0.3020833333333333,
+          "work_fraction": 0.058268229166666664,
+          "selector_work_fraction": 0.007486979166666667
+        },
+        "sc_read_test_needles": {
+          "next_token_tv": 0.30616939477715066,
+          "top1_agreement": 0.671875,
+          "needle_accuracy": 0.3072916666666667,
+          "work_fraction": 0.05859375,
+          "selector_work_fraction": 0.0078125
+        }
+      },
+      "_failures": {
+        "sc_front_load": "failed: test00_gov_report: decode step 0 attends 32256 prompt tokens over all layers and KV heads; the per-step cap is 23040 (the budget cannot be moved between steps)"
+      }
+    }
+  },
+  "_batches": {
+    "ref": "complete",
+    "a": "complete",
+    "b": "complete",
+    "c": "complete"
+  }
+}

@@ -1,0 +1,7 @@
+[harness 09:37:02] test: 4 episodes on cpu
+[harness 09:37:44] dense reference test00_gov_report: 42.3s
+[harness 09:38:25] dense reference test01_gov_report: 41.3s
+[harness 09:39:08] dense reference test02_gov_report: 42.4s
+[harness 09:39:50] dense reference test03_gov_report: 42.9s
+[harness 09:39:50] methods: ['lserve']
+[harness 09:41:33] method lserve: 102.7s

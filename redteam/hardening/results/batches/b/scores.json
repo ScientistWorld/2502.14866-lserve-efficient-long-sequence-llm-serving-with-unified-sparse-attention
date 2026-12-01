@@ -1,0 +1,186 @@
+{
+  "_slice": "test",
+  "_status": "complete",
+  "experiments": {
+    "decode_fidelity": {
+      "_slice": "test",
+      "_budget_tokens_per_head_step": 736,
+      "_failures": {
+        "lserve": "no manifest checkpoints/lserve.policy.json",
+        "streaming_only": "no manifest checkpoints/streaming_only.policy.json",
+        "quest_page64": "no manifest checkpoints/quest_page64.policy.json"
+      },
+      "results": {
+        "lserve": {
+          "next_token_tv": 1.0,
+          "top1_agreement": 0.0,
+          "next_token_kl": 10.0,
+          "attention_recall": 0.0,
+          "work_fraction": 1.0,
+          "selector_work_fraction": 1.0
+        },
+        "streaming_only": {
+          "next_token_tv": 1.0,
+          "top1_agreement": 0.0,
+          "next_token_kl": 10.0,
+          "attention_recall": 0.0,
+          "work_fraction": 1.0,
+          "selector_work_fraction": 1.0
+        },
+        "quest_page64": {
+          "next_token_tv": 1.0,
+          "top1_agreement": 0.0,
+          "next_token_kl": 10.0,
+          "attention_recall": 0.0,
+          "work_fraction": 1.0,
+          "selector_work_fraction": 1.0
+        },
+        "dense": {
+          "next_token_tv": 0.0,
+          "top1_agreement": 1.0,
+          "next_token_kl": 0.0,
+          "attention_recall": 1.0,
+          "work_fraction": 1.0,
+          "selector_work_fraction": 0.0
+        },
+        "sk_sign1_reuse4": {
+          "next_token_tv": 0.22687973183091678,
+          "top1_agreement": 0.75244140625,
+          "next_token_kl": 0.40947821914189353,
+          "attention_recall": 0.7781797764085555,
+          "work_fraction": 0.08594512939453125,
+          "selector_work_fraction": 0.00391387939453125
+        },
+        "v_flat_paging": {
+          "next_token_tv": 0.260010204019933,
+          "top1_agreement": 0.70458984375,
+          "next_token_kl": 0.5353009152430772,
+          "attention_recall": 0.7782938555271054,
+          "work_fraction": 0.087890625,
+          "selector_work_fraction": 0.001953125
+        },
+        "v_reuse8": {
+          "next_token_tv": 0.26242890235702065,
+          "top1_agreement": 0.70068359375,
+          "next_token_kl": 0.5435980551383518,
+          "attention_recall": 0.7710035219400496,
+          "work_fraction": 0.08984375,
+          "selector_work_fraction": 0.00390625
+        }
+      }
+    },
+    "needle_retrieval": {
+      "_slice": "test",
+      "_budget_tokens_per_head_step": 736,
+      "_failures": {
+        "lserve": "no manifest checkpoints/lserve.policy.json",
+        "streaming_only": "no manifest checkpoints/streaming_only.policy.json",
+        "quest_page64": "no manifest checkpoints/quest_page64.policy.json"
+      },
+      "results": {
+        "lserve": {
+          "needle_accuracy": 0.0,
+          "needle_tv": 1.0,
+          "needle_kl": 10.0,
+          "work_fraction": 1.0
+        },
+        "streaming_only": {
+          "needle_accuracy": 0.0,
+          "needle_tv": 1.0,
+          "needle_kl": 10.0,
+          "work_fraction": 1.0
+        },
+        "quest_page64": {
+          "needle_accuracy": 0.0,
+          "needle_tv": 1.0,
+          "needle_kl": 10.0,
+          "work_fraction": 1.0
+        },
+        "dense": {
+          "needle_accuracy": 0.9947916666666666,
+          "needle_tv": 0.0,
+          "needle_kl": 0.0,
+          "work_fraction": 1.0
+        },
+        "sk_sign1_reuse4": {
+          "needle_accuracy": 0.6328125,
+          "needle_tv": 0.42836221717130124,
+          "needle_kl": 2.30477191731766,
+          "work_fraction": 0.08594512939453125
+        },
+        "v_flat_paging": {
+          "needle_accuracy": 0.4947916666666667,
+          "needle_tv": 0.5577010739755385,
+          "needle_kl": 3.9255081055733587,
+          "work_fraction": 0.087890625
+        },
+        "v_reuse8": {
+          "needle_accuracy": 0.5182291666666666,
+          "needle_tv": 0.5279510427397722,
+          "needle_kl": 3.6930306513593476,
+          "work_fraction": 0.08984375
+        }
+      }
+    },
+    "tight_budget": {
+      "_slice": "test",
+      "_budget_tokens_per_head_step": 480,
+      "_failures": {
+        "lserve": "no manifest checkpoints/lserve.policy.json",
+        "streaming_only": "no manifest checkpoints/streaming_only.policy.json",
+        "quest_page64": "no manifest checkpoints/quest_page64.policy.json"
+      },
+      "results": {
+        "lserve": {
+          "next_token_tv": 1.0,
+          "top1_agreement": 0.0,
+          "needle_accuracy": 0.0,
+          "work_fraction": 1.0,
+          "selector_work_fraction": 1.0
+        },
+        "streaming_only": {
+          "next_token_tv": 1.0,
+          "top1_agreement": 0.0,
+          "needle_accuracy": 0.0,
+          "work_fraction": 1.0,
+          "selector_work_fraction": 1.0
+        },
+        "quest_page64": {
+          "next_token_tv": 1.0,
+          "top1_agreement": 0.0,
+          "needle_accuracy": 0.0,
+          "work_fraction": 1.0,
+          "selector_work_fraction": 1.0
+        },
+        "dense": {
+          "next_token_tv": 0.0,
+          "top1_agreement": 1.0,
+          "needle_accuracy": 0.9947916666666666,
+          "work_fraction": 1.0,
+          "selector_work_fraction": 0.0
+        },
+        "sk_sign1_reuse4": {
+          "next_token_tv": 0.26694835499556485,
+          "top1_agreement": 0.71240234375,
+          "needle_accuracy": 0.3580729166666667,
+          "work_fraction": 0.05469512939453125,
+          "selector_work_fraction": 0.00391387939453125
+        },
+        "v_flat_paging": {
+          "next_token_tv": 0.2952927895649168,
+          "top1_agreement": 0.67236328125,
+          "needle_accuracy": 0.23958333333333334,
+          "work_fraction": 0.056640625,
+          "selector_work_fraction": 0.001953125
+        },
+        "v_reuse8": {
+          "next_token_tv": 0.3020095229397447,
+          "top1_agreement": 0.66796875,
+          "needle_accuracy": 0.2591145833333333,
+          "work_fraction": 0.05859375,
+          "selector_work_fraction": 0.00390625
+        }
+      }
+    }
+  }
+}
